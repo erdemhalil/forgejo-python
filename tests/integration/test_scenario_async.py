@@ -25,7 +25,6 @@ async def test_async_basic_auth(server: ForgejoServer) -> None:
 async def test_async_sudo_switches_the_actor(server: ForgejoServer) -> None:
     async with pyfj.AsyncForgejo(server.base_url, token=server.admin_token, sudo=USER_USERNAME) as client:
         assert (await client.user.get()).login == USER_USERNAME
-        # An override wins over the client default; the async scope restores it.
         async with client.sudo_as(ADMIN_USERNAME):
             assert (await client.user.get()).login == ADMIN_USERNAME
         assert (await client.user.get()).login == USER_USERNAME
