@@ -30,5 +30,6 @@ Initial release. Requires Python 3.11+, pydantic 2.7+, and httpx 0.28.1+.
 - Resource namespaces, keyword-only arguments, lazy `Paginated[T]` lists, and typed exceptions.
 - Multipart uploads, `str`/`bytes` responses, and the `client.request(...)` escape hatch.
 
-[0.2.0]: https://github.com/erdemhalil/forgejo-python/releases/tag/v0.2.0
+[Unreleased]: https://github.com/erdemhalil/forgejo-python/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/erdemhalil/forgejo-python/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/erdemhalil/forgejo-python/releases/tag/v0.1.0
