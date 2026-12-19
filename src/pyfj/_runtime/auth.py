@@ -1,18 +1,13 @@
 """Credential and header assembly.
 
-``Auth`` is the resolved credential configuration of a client. It is built
-once at construction time and turns each request into headers:
-
-- ``token`` → ``Authorization: token <value>`` (an existing ``token `` prefix
-  is tolerated and not duplicated);
-- ``basic`` → ``Authorization: Basic <base64(user:pass)>``;
-- ``otp`` → ``X-FORGEJO-OTP``.
-
-``token`` and ``basic`` are mutually exclusive; constructing ``Auth`` with
-both raises :class:`ValueError`.
-
-Impersonation is not a credential: the ``Sudo`` header is composed by the
-client from its client-scoped sudo state (see ``pyfj._runtime.client``).
+``Auth`` is the resolved credential configuration of a client, built once at
+construction time: ``token`` → ``Authorization: token <value>``, ``basic`` →
+``Authorization: Basic <base64(user:pass)>``, ``otp`` → ``X-FORGEJO-OTP``.
+The credential mapping is specified in ``docs/development/architecture.md``
+("Authentication"). ``token`` and ``basic`` are mutually exclusive;
+constructing ``Auth`` with both raises :class:`ValueError`. Impersonation is
+not a credential: the ``Sudo`` header is composed by the client from its
+client-scoped sudo state (see ``pyfj._runtime.client``).
 """
 
 from __future__ import annotations

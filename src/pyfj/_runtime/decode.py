@@ -3,19 +3,8 @@
 Frozen generated-code hook: generated code calls ``decode(response, Model)``,
 ``decode(response, list[Model])``, or ``decode(response, <scalar>)``;
 ``decode`` expects a 2xx response (the client request hooks raise for everything
-else). The overloads below are the contract generated code binds to.
-
-Supported ``model`` arguments:
-
-- a pydantic model class → validates the JSON body to that model;
-- ``list[Model]`` → validates a JSON array to a list of models;
-- ``bool``, ``int``, ``float`` → validates a JSON scalar;
-- ``list[str]`` and ``dict[str, str | int | float | bool]`` → validates a JSON
-  array or object of scalars (integers must not be JSON booleans);
-- ``str`` → the response text (``text/*``, ``text/html``);
-- ``bytes`` → the raw response body (``application/zip``,
-  ``application/octet-stream``, ``application/gzip``);
-- ``None`` → ``None`` (204/205 operations).
+else). The overloads below are the contract generated code binds to, and the
+supported shapes mirror the Spec quirk table in ``docs/development/codegen.md``.
 
 Anything else, an undecodable JSON body, or a body that fails validation raises
 :class:`~pyfj._runtime.errors.DecodeError`.
