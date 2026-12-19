@@ -1,0 +1,33 @@
+# Dependabot: one grouped PR per ecosystem, weekly.
+#
+# ruff is intentionally absent: it is a deliberate dev tool and is updated
+# manually, so its bump never rides along with a dependency batch.
+
+version: 2
+updates:
+  # Workflow actions (checkout, setup-uv, artifact upload/download).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      # All action bumps in one PR; they are few and CI-verifiable.
+      actions:
+        patterns:
+          - "*"
+    open-pull-requests-limit: 5
+
+  # uv.lock dependencies (runtime plus the dev/docs dependency-groups).
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      # Minor and patch together; majors get their own PR for review.
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    open-pull-requests-limit: 5
