@@ -36,8 +36,10 @@ from pyfj._runtime import (
 # ``pyfj.APIError`` is the runtime exception (the documented error surface);
 # the Spec's ``APIError`` model stays importable as ``pyfj.models.APIError``.
 # The generated model list is filtered so the name appears exactly once.
-__all__ = [
-    *(name for name in _model_exports if name != "APIError"),
+# Built as comprehension + literal because starred unpacks are not string
+# elements (ruff PLE0604).
+__all__ = [name for name in _model_exports if name != "APIError"]
+__all__ += [
     "API_PATH",
     "APIError",
     "AsyncForgejo",
