@@ -114,6 +114,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 import httpx2
 from pydantic import BaseModel
+from typing_extensions import override
 
 from pyfj._runtime.auth import Auth
 from pyfj._runtime.decode import _decode_list
@@ -373,6 +374,7 @@ class Forgejo(_BaseClient[httpx2.Client]):
     _httpx2_class = httpx2.Client
 
     @classmethod
+    @override
     def _create_client(
         cls,
         *,
@@ -529,6 +531,7 @@ class AsyncForgejo(_BaseClient[httpx2.AsyncClient]):
     _httpx2_class = httpx2.AsyncClient
 
     @classmethod
+    @override
     def _create_client(
         cls,
         *,

@@ -232,7 +232,7 @@ def load_registry(path: str | Path) -> Registry:
 
 def operation_verb(operation_id: str) -> str | None:
     """Return the first verb token of ``operation_id`` (``adminCronRun`` -> ``run``)."""
-    tokens: list[str] = _CAMEL_TOKEN.findall(operation_id)
+    tokens = [match.group(0) for match in _CAMEL_TOKEN.finditer(operation_id)]
     for token in tokens:
         lowered = token.lower()
         if lowered in ACTION_VERBS or lowered in _STANDARD_VERBS:
