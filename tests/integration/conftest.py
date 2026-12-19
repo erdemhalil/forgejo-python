@@ -20,6 +20,7 @@ from harness import (
     Seed,
     build_method_index,
     docker_available,
+    dump_forgejo_logs,
     start_forgejo,
 )
 
@@ -67,7 +68,7 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
 
 
 @pytest.fixture(scope="session")
-def server() -> Iterator[ForgejoServer]:
+def server(request: pytest.FixtureRequest) -> Iterator[ForgejoServer]:
     """A booted, seeded Forgejo container shared by the whole session."""
     if not docker_available():
         pytest.skip(DOCKER_SKIP_REASON)
@@ -75,6 +76,15 @@ def server() -> Iterator[ForgejoServer]:
     try:
         yield booted
     finally:
+        # Dump before stop(): stop() removes the container, destroying the log
+        # stream, and the ordering of session-fixture teardown versus
+        # pytest_sessionfinish varies by pytest version — the fixture teardown
+        # is the only point where the container reliably still exists, so the
+        # dump lives here rather than in pytest_sessionfinish. Gate on
+        # testsfailed (call-phase failures only; teardown-time failures are
+        # not yet counted by pytest at this point).
+        if request.session.testsfailed:
+            dump_forgejo_logs(booted)
         booted.stop()
 
 

@@ -51,6 +51,10 @@ coverage.xml
 .pytest_cache/
 cover/
 
+# Forgejo container logs dumped by the integration harness on test failure
+# (CI uploads this directory as an artifact; see tests/integration/harness.py)
+forgejo-logs/
+
 # Translations
 *.mo
 *.pot
