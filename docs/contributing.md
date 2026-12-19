@@ -36,7 +36,18 @@ uv run pytest -m integration     # Docker and a Forgejo container
 uv run zensical build --strict   # documentation changes
 ```
 
-CI runs the same checks plus a Python 3.11–3.14 matrix, codegen drift, and the docs build.
+CI runs the same checks plus a Python 3.11–3.14 matrix, codegen drift, and the docs build. The unit job also reports test coverage for the runtime and the generator (not the generated surface), and the integration job uploads the Forgejo container's logs as an artifact when it fails. Workflows are path-filtered: documentation-only changes skip lint, type, and test jobs, and a PR that touches only docs runs the docs checks alone.
+
+## Releases
+
+Releases are cut from `main`:
+
+```bash
+uv run python scripts/release.py 0.3.0        # bump version, release the changelog section, commit, tag
+git push origin main v0.3.0                   # publishes to PyPI (irreversible) and creates the GitHub Release
+```
+
+The script verifies a clean tree and the previous version for the changelog's compare links; pass `--push` to let it push as well. A twice-monthly scheduled workflow checks Codeberg for newer Forgejo releases and opens an issue when the vendored spec falls behind.
 
 ## Generated code
 
