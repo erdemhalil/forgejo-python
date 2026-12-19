@@ -1,6 +1,6 @@
 [project]
 name = "forgejo-python"
-version = "0.1.0"
+version = "0.2.0"
 description = "A modern Python client for the Forgejo API"
 readme = "README.md"
 authors = [{ name = "Erdem Halil", email = "erdem-2001@windowslive.com" }]
