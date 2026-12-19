@@ -177,6 +177,7 @@ def _container(image: str) -> DockerContainer:
         .with_env("FORGEJO__quota__ENABLED", "true")
         .with_env("FORGEJO__repository__ENABLE_FLAGS", "true")
         .with_env("FORGEJO__migrations__ALLOW_LOCALNETWORKS", "true")
+        .with_env("FORGEJO__migrations__ALLOW_UNENCRYPTED", "true")
         .with_env("FORGEJO__service__DISABLE_REGISTRATION", "false")
         .with_env("FORGEJO__webhook__ALLOWED_HOST_LIST", "*")
         .with_env("FORGEJO__attachment__ENABLED", "true")
@@ -1031,12 +1032,16 @@ class Seed:
         return self._cache_put(cache_key, deploy_key.id)
 
     def user_key_for(self, key: str = "default") -> int:
-        """Create (once) a public key on the regular user and return its id."""
+        """Create (once) a public key on the regular user and return its id.
+
+        Forgejo 17 rejects token authentication for public-key management, so
+        the key is created through the Basic-auth user client.
+        """
         cache_key = f"user-key:{key}"
         cached = self._cache_get(cache_key)
         if cached is not None:
             return cast("int", cached)
-        key_model = self.user_client.user.keys.create(
+        key_model = self.basic_user_client.user.keys.create(
             title=self.name("user-key", key), key=self.ssh_key_for(f"user:{key}")
         )
         assert key_model.id is not None
