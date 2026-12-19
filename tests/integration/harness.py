@@ -5,8 +5,8 @@ a session-scoped Forgejo container, readiness polling, admin/token seeding via
 the ``forgejo admin`` CLI, and a lazily-seeded :class:`Seed` used by the smoke
 registry and the scenario suite.
 
-Forgejo runtime notes discovered by this suite (observed on Forgejo 16;
-re-verify against 17 when the container suite next runs):
+Forgejo runtime notes discovered by this suite (observed on Forgejo 16 and
+re-verified against 17.0.4):
 
 - Empty list responses are sometimes JSON ``null`` instead of ``[]``
   (issue/comment reactions, issue templates, some Actions job lists); pyfj
