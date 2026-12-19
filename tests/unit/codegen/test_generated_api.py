@@ -39,10 +39,10 @@ def test_completeness_over_the_real_spec(real_naming: Naming, real_spec: Spec) -
     expected = {operation.operation_id for path in real_spec.paths for operation in path.operations}
     generated = {endpoint.operation.operation_id for endpoint in real_naming.endpoints}
     excluded = {operation.operation_id for operation, _ in real_naming.exclusions}
-    assert len(expected) == 506
+    assert len(expected) == 512
     assert generated | excluded == expected
     assert generated & excluded == set()
-    assert len(generated) == 505
+    assert len(generated) == 511
     assert excluded == {"getActionsRun"}
 
 
@@ -51,8 +51,8 @@ def test_top_level_namespace_counts(real_naming: Naming) -> None:
     for endpoint in real_naming.endpoints:
         counts[endpoint.namespace[0]] = counts.get(endpoint.namespace[0], 0) + 1
     assert counts == {
-        "repos": 264,
-        "user": 66,
+        "repos": 269,
+        "user": 67,
         "users": 17,
         "orgs": 53,
         "teams": 12,

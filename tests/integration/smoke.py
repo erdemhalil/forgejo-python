@@ -36,12 +36,13 @@ if TYPE_CHECKING:
 #: from the Spec). The smoke test uses them to assert the documented outcome
 #: of every exercised operation rather than only that the call did not raise.
 RETURNS_NONE = frozenset(
-    {  # 147
+    {  # 152
         "activitypubInstanceActorInbox",
         "activitypubRepositoryInbox",
         "activitypubPersonInbox",
         "deleteAdminRunner",
         "adminCronRun",
+        "adminCreateUserAccessToken",
         "adminDeleteHook",
         "adminDeleteQuotaGroup",
         "adminAddRuleToQuotaGroup",
@@ -167,6 +168,8 @@ RETURNS_NONE = frozenset(
         "createUserVariable",
         "deleteUserVariable",
         "userCurrentActivityPubFollow",
+        "userCreateOAuth2Application",
+        "userCreateToken",
         "userDeleteOAuth2Application",
         "userUpdateAvatar",
         "userDeleteAvatar",
@@ -181,9 +184,11 @@ RETURNS_NONE = frozenset(
         "userCurrentCheckStarring",
         "userCurrentPutStar",
         "userCurrentDeleteStar",
+        "userGetOAuth2Application",
         "userUnblockUser",
         "userCheckFollowing",
         "userDeleteAccessToken",
+        "userUpdateOAuth2Application",
     }
 )
 
@@ -759,6 +764,27 @@ def _delete_time(m: Callable[..., object], s: Seed) -> object:
     return m(repo.owner, repo.name, issue.index, entry.id)
 
 
+def _post_issue_reaction(m: Callable[..., object], s: Seed) -> object:
+    """Exercise ``issuePostIssueReaction`` on a fresh issue.
+
+    Posting a reaction that already exists panics Forgejo 17.0.4 (a nil
+    pointer in the duplicate-response path), so the entry posts on a fresh
+    issue instead of the shared baseline issue.
+    """
+    repo = s.repo_for("reaction-post")
+    issue = s.issue(repo, "post-reaction")
+    return m(repo.owner, repo.name, issue.index, content="+1")
+
+
+def _post_comment_reaction(m: Callable[..., object], s: Seed) -> object:
+    """Exercise ``issuePostCommentReaction`` on a fresh comment."""
+    repo = s.repo_for("comment-reaction-post")
+    issue = s.issue(repo, "post-reaction")
+    comment = s.admin.repos.issues.comments.create(repo.owner, repo.name, issue.index, body="reaction")
+    assert comment.id is not None
+    return m(repo.owner, repo.name, comment.id, content="+1")
+
+
 def _delete_reaction(m: Callable[..., object], s: Seed) -> object:
     """Exercise ``issueDeleteIssueReaction`` on a fresh reaction."""
     repo = s.repo_for("reaction-delete")
@@ -835,6 +861,32 @@ def _create_user_token(m: Callable[..., object], s: Seed) -> object:
     del m
     method = build_method_index(s.basic_user_client)["userCreateToken"]
     return method(s.user, name=s.name("token", "users"), scopes=["all"])
+
+
+def _post_issue_key(m: Callable[..., object], s: Seed) -> object:
+    """Exercise ``userCurrentPostKey`` through the Basic client.
+
+    Forgejo 17 rejects token authentication for public-key management (upstream
+    ``api_keys_test.go`` pins 401 for any token and 201 for Basic auth), so the
+    method is located on the Basic-auth client like the token endpoints.
+    """
+    del m
+    method = build_method_index(s.basic_user_client)["userCurrentPostKey"]
+    return method(key=s.ssh_key_for("user-post"), title=s.name("user-key", "posted"), read_only=True)
+
+
+def _get_user_key(m: Callable[..., object], s: Seed) -> object:
+    """Exercise ``userCurrentGetKey`` through the Basic client."""
+    del m
+    method = build_method_index(s.basic_user_client)["userCurrentGetKey"]
+    return method(s.user_key_for("base"))
+
+
+def _delete_user_key(m: Callable[..., object], s: Seed) -> object:
+    """Exercise ``userCurrentDeleteKey`` through the Basic client."""
+    del m
+    method = build_method_index(s.basic_user_client)["userCurrentDeleteKey"]
+    return method(s.user_key_for("delete"))
 
 
 def _delete_user_token(m: Callable[..., object], s: Seed) -> object:
@@ -1598,7 +1650,7 @@ _REPOS = {
         name="renamed-comment.txt",
     ),
     "issueGetCommentReactions": _list_comment_reactions,
-    "issuePostCommentReaction": lambda m, s: m(*s.repo.args, s.comment_id, content="+1"),
+    "issuePostCommentReaction": _post_comment_reaction,
     "issueDeleteCommentReaction": _delete_comment_reaction,
     "repoListPinnedIssues": lambda m, s: m(*s.repo.args),
     "issueGetIssue": lambda m, s: m(*s.repo.args, s.issue_index),
@@ -1642,7 +1694,7 @@ _REPOS = {
     "unpinIssue": _pin_then_unpin,
     "moveIssuePin": _move_pin,
     "issueGetIssueReactions": _list_issue_reactions,
-    "issuePostIssueReaction": lambda m, s: m(*s.repo.args, s.issue_index, content="+1"),
+    "issuePostIssueReaction": _post_issue_reaction,
     "issueDeleteIssueReaction": _delete_reaction,
     "issueDeleteStopWatch": _delete_stopwatch,
     "issueStartStopWatch": lambda m, s: m(*s.repo.args, s.issue_index),
@@ -1896,13 +1948,9 @@ _USER = {
     "userDeleteHook": _delete_user_hook,
     "userEditHook": lambda m, s: m(s.hook_for("base"), active=True),
     "userCurrentListKeys": lambda m, s: m(),
-    "userCurrentPostKey": lambda m, s: m(
-        key=s.ssh_key_for("user-post"),
-        title=s.name("user-key", "posted"),
-        read_only=True,
-    ),
-    "userCurrentGetKey": lambda m, s: m(s.user_key_for("base")),
-    "userCurrentDeleteKey": lambda m, s: m(s.user_key_for("delete")),
+    "userCurrentPostKey": _post_issue_key,
+    "userCurrentGetKey": _get_user_key,
+    "userCurrentDeleteKey": _delete_user_key,
     "userListBlockedUsers": _list_blocked_user,
     "orgListCurrentUserOrgs": lambda m, s: m(),
     "userGetQuota": lambda m, s: m(),

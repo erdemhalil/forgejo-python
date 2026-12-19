@@ -19,7 +19,7 @@ class CreateUserOption(BaseModel):
             'systems. When omitted, the user\'s creation timestamp will be set to "now".'
         ),
     )
-    email: str
+    email: str | None = None
     full_name: str | None = None
     login_name: str | None = None
     must_change_password: bool | None = None

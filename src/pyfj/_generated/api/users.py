@@ -788,7 +788,7 @@ class UsersTokens:
         name: str,
         repositories: builtins.list[RepoTargetOption] | None = None,
         scopes: builtins.list[str] | None = None,
-    ) -> AccessToken:
+    ) -> None:
         """
         Generate an access token for the specified user.
 
@@ -799,7 +799,7 @@ class UsersTokens:
             scopes:
 
         Returns:
-            AccessToken represents an API access token.
+            No content.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -815,7 +815,7 @@ class UsersTokens:
         ).model_dump(mode="json", by_alias=True, exclude_none=True)
 
         _response = self._client._request("POST", f"/users/{username}/tokens", json=_payload)
-        return decode(_response, AccessToken)
+        return decode(_response, None)
 
     def delete(self, username: str, token: str) -> None:
         """
@@ -880,7 +880,7 @@ class AsyncUsersTokens:
         name: str,
         repositories: builtins.list[RepoTargetOption] | None = None,
         scopes: builtins.list[str] | None = None,
-    ) -> AccessToken:
+    ) -> None:
         """
         Generate an access token for the specified user.
 
@@ -891,7 +891,7 @@ class AsyncUsersTokens:
             scopes:
 
         Returns:
-            AccessToken represents an API access token.
+            No content.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -907,7 +907,7 @@ class AsyncUsersTokens:
         ).model_dump(mode="json", by_alias=True, exclude_none=True)
 
         _response = await self._client._request("POST", f"/users/{username}/tokens", json=_payload)
-        return decode(_response, AccessToken)
+        return decode(_response, None)
 
     async def delete(self, username: str, token: str) -> None:
         """

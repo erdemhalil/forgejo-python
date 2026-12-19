@@ -18,6 +18,7 @@ class MigrateRepoOptionsService(StrEnum):
     CODEBASE = "codebase"
     FORGEJO = "forgejo"
     PAGURE = "pagure"
+    BITBUCKETDC = "bitbucketdc"
 
 
 class MigrateRepoOptions(BaseModel):

@@ -193,6 +193,38 @@ operation = "activitypubInstanceActor"
 kind = "infrastructure"
 reason = "ActivityPub federation is disabled in the harness; the observed @context array-vs-string mismatch is recorded but not re-verified while federation is off."
 
+# Forgejo 17 additions (spec bump 16.0.4 -> 17.0.4)
+
+[[skips]]
+operation = "RerunActionRun"
+kind = "infrastructure"
+reason = "Requires a completed Actions workflow run to rerun; no Actions runner is registered in the harness."
+
+[[skips]]
+operation = "repoGetActionJob"
+kind = "infrastructure"
+reason = "Requires a workflow run with jobs so a job id exists; no Actions runner is registered in the harness."
+
+[[skips]]
+operation = "repoRerunActionJob"
+kind = "infrastructure"
+reason = "Requires a completed Actions job to rerun; no Actions runner is registered in the harness."
+
+[[skips]]
+operation = "lockIssue"
+kind = "pending"
+reason = "New in Forgejo 17; exercisable by locking a seeded issue, not written yet."
+
+[[skips]]
+operation = "unlockIssue"
+kind = "pending"
+reason = "New in Forgejo 17; exercisable after locking a seeded issue, not written yet."
+
+[[skips]]
+operation = "userListActionsSecrets"
+kind = "pending"
+reason = "New in Forgejo 17; exercisable once the harness seeds a user-level Actions secret, not written yet."
+
 [[skips]]
 operation = "getNodeInfo"
 kind = "infrastructure"

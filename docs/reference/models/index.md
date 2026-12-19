@@ -15,6 +15,7 @@ Every model, enum, and type alias generated from the Spec, alphabetically.
 - [`ActionArtifact`](action_artifact.md#pyfj._generated.models.action_artifact.ActionArtifact) — ActionArtifact represents an artifact of a workflow run
 - [`ActionRun`](action_run.md#pyfj._generated.models.action_run.ActionRun) — ActionRun represents an action run
 - [`ActionRunJob`](action_run_job.md#pyfj._generated.models.action_run_job.ActionRunJob) — ActionRunJob represents a job of a run
+- [`ActionRunJobStep`](action_run_job_step.md#pyfj._generated.models.action_run_job_step.ActionRunJobStep) — ActionRunJobStep is a step in a workflow job's execution. The slice on ActionRunJob.Steps always includes
 - [`ActionRunner`](action_runner.md#pyfj._generated.models.action_runner.ActionRunner) — ActionRunner represents a runner
 - [`ActionRunnerStatus`](action_runner.md#pyfj._generated.models.action_runner.ActionRunnerStatus) — Status indicates whether this runner is offline, or active, for example.
 - [`ActionTask`](action_task.md#pyfj._generated.models.action_task.ActionTask) — ActionTask represents a ActionTask
@@ -177,6 +178,7 @@ Every model, enum, and type alias generated from the Spec, alphabetically.
 - [`IssueFormFieldType`](issue_form_field_type.md#pyfj._generated.models.issue_form_field_type.IssueFormFieldType) — Alias for `str`.
 - [`IssueFormFieldVisible`](issue_form_field_visible.md#pyfj._generated.models.issue_form_field_visible.IssueFormFieldVisible) — Alias for `str`.
 - [`IssueLabelsOption`](issue_labels_option.md#pyfj._generated.models.issue_labels_option.IssueLabelsOption) — IssueLabelsOption a collection of labels
+- [`IssueLockOption`](issue_lock_option.md#pyfj._generated.models.issue_lock_option.IssueLockOption) — !!! abstract "Usage Documentation"
 - [`IssueMeta`](issue_meta.md#pyfj._generated.models.issue_meta.IssueMeta) — IssueMeta basic issue information
 - [`IssueTemplate`](issue_template.md#pyfj._generated.models.issue_template.IssueTemplate) — IssueTemplate represents an issue template for a repository
 - [`IssueTemplateLabels`](issue_template_labels.md#pyfj._generated.models.issue_template_labels.IssueTemplateLabels) — Type alias for `list[str]`.

@@ -1,11 +1,11 @@
 ---
 title: "API reference"
-description: "Clients, namespaces, and models generated from the Forgejo 16 Spec."
+description: "Clients, namespaces, and models generated from the Forgejo 17 Spec."
 ---
 
 # API reference
 
-The generated surface, straight from the vendored Forgejo 16 Spec.
+The generated surface, straight from the vendored Forgejo 17 Spec.
 
 - [Clients](clients.md) — `Forgejo` and `AsyncForgejo`.
 - [Errors and pagination](runtime.md) — the exception hierarchy and `Paginated`/`AsyncPaginated`.

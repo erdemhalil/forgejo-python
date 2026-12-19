@@ -5,7 +5,8 @@ a session-scoped Forgejo container, readiness polling, admin/token seeding via
 the ``forgejo admin`` CLI, and a lazily-seeded :class:`Seed` used by the smoke
 registry and the scenario suite.
 
-Forgejo 16 runtime notes discovered by this suite:
+Forgejo runtime notes discovered by this suite (observed on Forgejo 16 and
+re-verified against 17.0.4):
 
 - Empty list responses are sometimes JSON ``null`` instead of ``[]``
   (issue/comment reactions, issue templates, some Actions job lists); pyfj
@@ -54,8 +55,8 @@ if TYPE_CHECKING:
 
 T = TypeVar("T")
 
-DEFAULT_IMAGE = "codeberg.org/forgejo/forgejo:16"
-MIRROR_IMAGE = "data.forgejo.org/forgejo/forgejo:16"
+DEFAULT_IMAGE = "codeberg.org/forgejo/forgejo:17"
+MIRROR_IMAGE = "data.forgejo.org/forgejo/forgejo:17"
 CONTAINER_PORT = 3000
 READY_TIMEOUT_SECONDS = 240.0
 READY_POLL_INTERVAL = 0.25
@@ -176,6 +177,7 @@ def _container(image: str) -> DockerContainer:
         .with_env("FORGEJO__quota__ENABLED", "true")
         .with_env("FORGEJO__repository__ENABLE_FLAGS", "true")
         .with_env("FORGEJO__migrations__ALLOW_LOCALNETWORKS", "true")
+        .with_env("FORGEJO__migrations__ALLOW_UNENCRYPTED", "true")
         .with_env("FORGEJO__service__DISABLE_REGISTRATION", "false")
         .with_env("FORGEJO__webhook__ALLOWED_HOST_LIST", "*")
         .with_env("FORGEJO__attachment__ENABLED", "true")
@@ -1030,12 +1032,16 @@ class Seed:
         return self._cache_put(cache_key, deploy_key.id)
 
     def user_key_for(self, key: str = "default") -> int:
-        """Create (once) a public key on the regular user and return its id."""
+        """Create (once) a public key on the regular user and return its id.
+
+        Forgejo 17 rejects token authentication for public-key management, so
+        the key is created through the Basic-auth user client.
+        """
         cache_key = f"user-key:{key}"
         cached = self._cache_get(cache_key)
         if cached is not None:
             return cast("int", cached)
-        key_model = self.user_client.user.keys.create(
+        key_model = self.basic_user_client.user.keys.create(
             title=self.name("user-key", key), key=self.ssh_key_for(f"user:{key}")
         )
         assert key_model.id is not None
@@ -1047,11 +1053,18 @@ class Seed:
         cached = self._cache_get(cache_key)
         if cached is not None:
             return cast("int", cached)
-        application = self.admin.user.applications.oauth2.create(
-            name=self.name("oauth", key),
+        name = self.name("oauth", key)
+        # Forgejo 17 stopped returning the created application; list and match.
+        self.admin.user.applications.oauth2.create(
+            name=name,
             redirect_uris=["http://127.0.0.1:1/callback"],
             confidential_client=True,
         )
+        application = next(
+            (app for app in self.admin.user.applications.oauth2.list() if app.name == name),
+            None,
+        )
+        assert application is not None
         assert application.id is not None
         return self._cache_put(cache_key, application.id)
 

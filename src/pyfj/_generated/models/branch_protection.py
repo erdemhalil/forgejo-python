@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict
 
 
 class BranchProtection(BaseModel):
@@ -18,7 +18,7 @@ class BranchProtection(BaseModel):
     block_on_official_review_requests: bool | None = None
     block_on_outdated_branch: bool | None = None
     block_on_rejected_reviews: bool | None = None
-    branch_name: str | None = Field(default=None, description="Deprecated: true")
+    branch_name: str | None = None
     created_at: datetime | None = None
     dismiss_stale_approvals: bool | None = None
     enable_approvals_whitelist: bool | None = None

@@ -73,7 +73,7 @@ class Teams:
             includes_all_repositories:
             name:
             permission:
-            units:
+            units: Deprecated: This variable should be replaced by UnitsMap and will be dropped in later versions.
             units_map:
 
         Returns:
@@ -165,7 +165,7 @@ class AsyncTeams:
             includes_all_repositories:
             name:
             permission:
-            units:
+            units: Deprecated: This variable should be replaced by UnitsMap and will be dropped in later versions.
             units_map:
 
         Returns:
@@ -341,6 +341,7 @@ class TeamsMembers:
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
+            ConflictError: 409. APIForbiddenError is a forbidden error response.
 
         Operation ID: orgAddTeamMember
         """
@@ -424,6 +425,7 @@ class AsyncTeamsMembers:
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
+            ConflictError: 409. APIForbiddenError is a forbidden error response.
 
         Operation ID: orgAddTeamMember
         """

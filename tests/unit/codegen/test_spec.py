@@ -22,17 +22,17 @@ def _write_spec(tmp_path: Path, data: object) -> Path:
 
 def test_loads_the_vendored_spec(real_spec: Spec) -> None:
     assert real_spec.title == "Forgejo API"
-    assert real_spec.version == "16.0.4+gitea-1.22.0"
+    assert real_spec.version == "17.0.4+gitea-1.22.0"
     assert real_spec.base_path == "/api/v1"
-    assert len(real_spec.definitions) == 246
-    assert len(real_spec.responses) == 174
+    assert len(real_spec.definitions) == 248
+    assert len(real_spec.responses) == 175
     assert len(real_spec.parameters) == 0
-    assert sum(len(path.operations) for path in real_spec.paths) == 506
+    assert sum(len(path.operations) for path in real_spec.paths) == 512
 
 
 def test_operation_ids_are_unique(real_spec: Spec) -> None:
     ids = [operation.operation_id for path in real_spec.paths for operation in path.operations]
-    assert len(ids) == len(set(ids)) == 506
+    assert len(ids) == len(set(ids)) == 512
 
 
 def test_resolves_all_three_reference_sections(mini_spec: Spec) -> None:
