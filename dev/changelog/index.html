@@ -767,6 +767,7 @@
 <h3 id="changed">Changed</h3>
 <ul>
 <li><strong>Breaking:</strong> HTTP transport moved from <code>httpx</code> to <code>httpx2</code>. Requires <code>httpx2 2.0+</code>. Injected clients, raw <code>request(...)</code> responses, and <code>APIError.response</code> / <code>decode(...)</code> inputs are now <code>httpx2</code> types; rebuild injected <code>httpx.Client</code> / <code>AsyncClient</code> objects as <code>httpx2.Client</code> / <code>httpx2.AsyncClient</code> and update <code>except httpx.*</code> clauses. TLS verification now uses the OS trust store via <code>truststore</code> (<code>SSL_CERT_FILE</code>/<code>SSL_CERT_DIR</code> honored; <code>verify=</code> still explicit); network loggers are <code>httpx2</code> and <code>httpcore2.*</code>.</li>
+<li>Dev dependencies bumped to current versions (<code>pytest 9.2</code>, <code>pytest-asyncio 1.5</code>, <code>ruff 0.17</code>, <code>ty 1.5</code>). Ruff lint selection now uses <code>extend-select</code> (defaults plus the curated set); ty is strict by default (<code>all = "error"</code>) with the soundness rules it gained in 1.x active, <code>possibly-unresolved-reference</code> at warn, and <code>str | None</code> truthiness relaxed only in the codegen tooling and tests.</li>
 </ul>
 <h2 id="010-2026-09-14"><a href="https://github.com/erdemhalil/forgejo-python/releases/tag/v0.1.0">0.1.0</a> - 2026-09-14</h2>
 <p>Initial release. Requires Python 3.11+, pydantic 2.7+, and httpx 0.28.1+.</p>
