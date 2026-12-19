@@ -71,6 +71,8 @@ jobs:
         uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: false
+          # No checkout here; mute setup-uv's benign "Empty workdir" warning.
+          ignore-empty-workdir: true
 
       - name: Download the distributions
         uses: actions/download-artifact@v8
