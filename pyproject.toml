@@ -29,8 +29,10 @@ Issues = "https://github.com/erdemhalil/forgejo-python/issues"
 Changelog = "https://github.com/erdemhalil/forgejo-python/blob/main/CHANGELOG.md"
 
 [build-system]
-# uv_build 0.13+ writes pax-format sdists, which PyPI will require going forward.
-requires = ["uv_build>=0.13.0,<0.14.0"]
+# uv_build 0.13+ writes pax-format sdists, which PyPI requires going forward.
+# Match the bundled-backend range of the uv version in use so `uv build` never
+# needs to download the backend (uv 0.14+ resolves older uv_build separately).
+requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
