@@ -91,9 +91,6 @@ class Misc:
         """
         Returns the nodeinfo of the Forgejo application.
 
-        Returns:
-            NodeInfo.
-
         Operation ID: getNodeInfo
         """
         _response = self._client._request("GET", "/nodeinfo")
@@ -129,9 +126,6 @@ class Misc:
     def version(self) -> ServerVersion:
         """
         Returns the version of the running application.
-
-        Returns:
-            ServerVersion.
 
         Operation ID: getVersion
         """
@@ -202,9 +196,6 @@ class AsyncMisc:
         """
         Returns the nodeinfo of the Forgejo application.
 
-        Returns:
-            NodeInfo.
-
         Operation ID: getNodeInfo
         """
         _response = await self._client._request("GET", "/nodeinfo")
@@ -241,9 +232,6 @@ class AsyncMisc:
         """
         Returns the version of the running application.
 
-        Returns:
-            ServerVersion.
-
         Operation ID: getVersion
         """
         _response = await self._client._request("GET", "/version")
@@ -276,9 +264,6 @@ class MiscGitignoreTemplates:
         """
         Returns a list of all gitignore templates.
 
-        Returns:
-            GitignoreTemplateList.
-
         Operation ID: listGitignoresTemplates
         """
         _response = self._client._request("GET", "/gitignore/templates")
@@ -290,9 +275,6 @@ class MiscGitignoreTemplates:
 
         Args:
             name: name of the template
-
-        Returns:
-            GitignoreTemplateInfo.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -313,9 +295,6 @@ class AsyncMiscGitignoreTemplates:
         """
         Returns a list of all gitignore templates.
 
-        Returns:
-            GitignoreTemplateList.
-
         Operation ID: listGitignoresTemplates
         """
         _response = await self._client._request("GET", "/gitignore/templates")
@@ -327,9 +306,6 @@ class AsyncMiscGitignoreTemplates:
 
         Args:
             name: name of the template
-
-        Returns:
-            GitignoreTemplateInfo.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -366,9 +342,6 @@ class MiscLabelTemplates:
         """
         Returns a list of all label templates.
 
-        Returns:
-            LabelTemplateList.
-
         Operation ID: listLabelTemplates
         """
         _response = self._client._request("GET", "/label/templates")
@@ -380,9 +353,6 @@ class MiscLabelTemplates:
 
         Args:
             name: name of the template
-
-        Returns:
-            LabelTemplateInfo.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -403,9 +373,6 @@ class AsyncMiscLabelTemplates:
         """
         Returns a list of all label templates.
 
-        Returns:
-            LabelTemplateList.
-
         Operation ID: listLabelTemplates
         """
         _response = await self._client._request("GET", "/label/templates")
@@ -417,9 +384,6 @@ class AsyncMiscLabelTemplates:
 
         Args:
             name: name of the template
-
-        Returns:
-            LabelTemplateInfo.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -440,9 +404,6 @@ class MiscLicenses:
         """
         Returns a list of all license templates.
 
-        Returns:
-            LicenseTemplateList.
-
         Operation ID: listLicenseTemplates
         """
         _response = self._client._request("GET", "/licenses")
@@ -454,9 +415,6 @@ class MiscLicenses:
 
         Args:
             name: name of the license
-
-        Returns:
-            LicenseTemplateInfo.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -477,9 +435,6 @@ class AsyncMiscLicenses:
         """
         Returns a list of all license templates.
 
-        Returns:
-            LicenseTemplateList.
-
         Operation ID: listLicenseTemplates
         """
         _response = await self._client._request("GET", "/licenses")
@@ -491,9 +446,6 @@ class AsyncMiscLicenses:
 
         Args:
             name: name of the license
-
-        Returns:
-            LicenseTemplateInfo.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -661,9 +613,6 @@ class MiscOrg:
             template: Whether the repository is template
             trust_model: TrustModel of the repository
 
-        Returns:
-            Repository.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -734,9 +683,6 @@ class AsyncMiscOrg:
             template: Whether the repository is template
             trust_model: TrustModel of the repository
 
-        Returns:
-            Repository.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -779,9 +725,6 @@ class MiscRepositories:
         Args:
             id: id of the repo to get
 
-        Returns:
-            Repository.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -803,9 +746,6 @@ class AsyncMiscRepositories:
 
         Args:
             id: id of the repo to get
-
-        Returns:
-            Repository.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.

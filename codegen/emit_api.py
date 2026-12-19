@@ -5,12 +5,9 @@ assignment, plus the reviewed ``codegen/naming-report.md``. Rendering is
 deterministic; the runner finishes with ``ruff format`` so the tree is
 formatted with the repository's configuration.
 
-Generated modules import only from ``pyfj._runtime``,
-``pyfj._generated.models``, and the standard library. Namespace methods call
-the frozen ``_request`` / ``_paginate`` hooks and ``decode``; they never touch
-httpx2 directly. Response shapes outside ``decode``'s overloads (booleans,
-string lists, maps) are parsed with an inline JSON step that raises
-:class:`~pyfj._runtime.DecodeError` on failure.
+Generated modules import only from ``pyfj._runtime``, ``pyfj._generated.models``,
+and the standard library. Namespace methods call the frozen ``_request`` /
+``_paginate`` hooks and ``decode``; they never touch httpx2 directly.
 """
 
 from __future__ import annotations
@@ -156,6 +153,8 @@ class ResponsePlan:
     description: str | None
     models: tuple[NamedRef, ...] = ()
     element: NamedRef | None = None
+    schema_name: str | None = None
+    named_reusable: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -269,6 +268,8 @@ def _plan_endpoint(name: EndpointName, ir: IR, aliases: _Aliases) -> EndpointPla
             description=response.description,
             models=response.models,
             element=response.element,
+            schema_name=response.schema_name,
+            named_reusable=response.named_reusable,
         )
     reserved = {"page", "limit"} if page_limit else set()
     body = _body_plan(operation, param_names | reserved, ir)
@@ -399,7 +400,16 @@ def _response_plan(operation: Operation, ir: IR, aliases: _Aliases) -> ResponseP
         return _no_content_plan(success[0], operation)
     resolved = _resolve_alias(typed.type, ir)
     returns_none = any(response.status in {204, 205} for response in success)
-    plan = _typed_response_plan(resolved, typed, operation, ir, aliases)
+    schema_name = typed.ref_name or (typed.type.name if isinstance(typed.type, NamedRef) else None)
+    plan = _typed_response_plan(
+        resolved,
+        typed,
+        operation,
+        ir,
+        aliases,
+        schema_name=schema_name,
+        named_reusable=typed.ref_name is not None,
+    )
     if returns_none and plan.annotation != "None":
         plan = ResponsePlan(
             annotation=f"{plan.annotation} | None",
@@ -407,6 +417,8 @@ def _response_plan(operation: Operation, ir: IR, aliases: _Aliases) -> ResponseP
             description=plan.description,
             models=plan.models,
             element=plan.element,
+            schema_name=plan.schema_name,
+            named_reusable=plan.named_reusable,
         )
     return plan
 
@@ -422,7 +434,14 @@ def _no_content_plan(response: Response, operation: Operation) -> ResponsePlan:
 
 
 def _typed_response_plan(
-    type_expr: TypeExpr, response: Response, operation: Operation, ir: IR, aliases: _Aliases
+    type_expr: TypeExpr,
+    response: Response,
+    operation: Operation,
+    ir: IR,
+    aliases: _Aliases,
+    *,
+    schema_name: str | None = None,
+    named_reusable: bool = False,
 ) -> ResponsePlan:
     if isinstance(type_expr, NamedRef):
         if type_expr.kind != "model":
@@ -433,6 +452,8 @@ def _typed_response_plan(
             decode=aliases.model(type_expr.name),
             description=response.description,
             models=(type_expr,),
+            schema_name=schema_name or type_expr.name,
+            named_reusable=named_reusable,
         )
     if isinstance(type_expr, ListType):
         item = _resolve_alias(type_expr.item, ir)
@@ -444,6 +465,8 @@ def _typed_response_plan(
                 description=response.description,
                 models=(item,),
                 element=item,
+                schema_name=schema_name,
+                named_reusable=named_reusable,
             )
         if isinstance(item, ScalarType) and item.kind in _DECODABLE_SCALARS:
             name = _annotation(item)
@@ -451,6 +474,8 @@ def _typed_response_plan(
                 annotation=f"builtins.list[{name}]",
                 decode=f"list[{name}]",
                 description=response.description,
+                schema_name=schema_name,
+                named_reusable=named_reusable,
             )
     if (
         isinstance(type_expr, MapType)
@@ -462,10 +487,18 @@ def _typed_response_plan(
             annotation=f"dict[str, {name}]",
             decode=f"dict[str, {name}]",
             description=response.description,
+            schema_name=schema_name,
+            named_reusable=named_reusable,
         )
     if isinstance(type_expr, ScalarType) and (type_expr.kind == "bytes" or type_expr.kind in _DECODABLE_SCALARS):
         name = _annotation(type_expr)
-        return ResponsePlan(annotation=name, decode=name, description=response.description)
+        return ResponsePlan(
+            annotation=name,
+            decode=name,
+            description=response.description,
+            schema_name=schema_name,
+            named_reusable=named_reusable,
+        )
     message = f"{operation.operation_id}: unsupported response type {type_expr!r}"
     raise ValueError(message)
 
@@ -896,14 +929,35 @@ def _doc_returns(plan: EndpointPlan) -> list[str]:
     """The Spec's description of the response; the return type lives in the method annotation.
 
     ``None`` responses get a generic sentence instead of the Spec's schema boilerplate
-    ("APIEmpty is an empty response").
+    ("APIEmpty is an empty response"). Descriptions that merely restate the response
+    schema's name ("NodeInfo.", "UserList." for an unwrapped list alias) are dropped:
+    the signature annotation already renders the type in the rendered docs.
     """
     if plan.response.annotation == "None":
         return ["No content."]
     description = _strip_html(plan.response.description or "").strip().rstrip(".")
-    if not description:
+    if not description or _restates_type(description, plan.response):
         return []
     return [f"{description}."]
+
+
+def _restates_type(description: str, response: ResponsePlan) -> bool:
+    """Whether the description is boilerplate: a bare schema or response name.
+
+    The vendored Spec propagates schema and reusable-response names into response
+    descriptions ("NodeInfo.", "UserList." for an unwrapped list alias, "PullComment."
+    through a chain of named reusable responses); a single CamelCase token there is a
+    name, never prose.
+    """
+    if response.schema_name and description.lower() == response.schema_name.lower():
+        return True
+    if response.named_reusable and _CAMEL_TOKEN_RE.fullmatch(description):
+        return True
+    return description.lower() in {token.lower() for token in _TYPE_TOKEN_RE.findall(response.annotation)}
+
+
+_CAMEL_TOKEN_RE = re.compile(r"[A-Z][A-Za-z0-9]*")
+_TYPE_TOKEN_RE = re.compile(r"[A-Z][A-Za-z0-9]*")
 
 
 def _doc_raises(operation: Operation) -> list[str]:

@@ -84,9 +84,6 @@ class User:
         """
         Get the authenticated user.
 
-        Returns:
-            User.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -125,9 +122,6 @@ class User:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            UserList.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -161,9 +155,6 @@ class User:
             armored_signature:
             key_id: An Signature for a GPG key token
 
-        Returns:
-            GPGKey.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -187,9 +178,6 @@ class User:
         Args:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            BlockedUserList.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -227,9 +215,6 @@ class User:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            StopWatchList.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -246,9 +231,6 @@ class User:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            RepositoryList.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -264,9 +246,6 @@ class User:
         Args:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            TeamList.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -292,9 +271,6 @@ class User:
             before: Only show times updated before the given time. This is a timestamp in RFC 3339 format
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            TrackedTimeList.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -354,9 +330,6 @@ class AsyncUser:
         """
         Get the authenticated user.
 
-        Returns:
-            User.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -395,9 +368,6 @@ class AsyncUser:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            UserList.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -431,9 +401,6 @@ class AsyncUser:
             armored_signature:
             key_id: An Signature for a GPG key token
 
-        Returns:
-            GPGKey.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -457,9 +424,6 @@ class AsyncUser:
         Args:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            BlockedUserList.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -497,9 +461,6 @@ class AsyncUser:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            StopWatchList.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -516,9 +477,6 @@ class AsyncUser:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            RepositoryList.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -534,9 +492,6 @@ class AsyncUser:
         Args:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            TeamList.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -562,9 +517,6 @@ class AsyncUser:
             before: Only show times updated before the given time. This is a timestamp in RFC 3339 format
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            TrackedTimeList.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -951,9 +903,6 @@ class UserActionsSecrets:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            SecretList.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -1024,9 +973,6 @@ class AsyncUserActionsSecrets:
         Args:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            SecretList.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -1099,9 +1045,6 @@ class UserActionsVariables:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            VariableList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -1118,9 +1061,6 @@ class UserActionsVariables:
 
         Args:
             variablename: name of the variable
-
-        Returns:
-            ActionVariable.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -1228,9 +1168,6 @@ class AsyncUserActionsVariables:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            VariableList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -1249,9 +1186,6 @@ class AsyncUserActionsVariables:
 
         Args:
             variablename: name of the variable
-
-        Returns:
-            ActionVariable.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -1805,9 +1739,6 @@ class UserEmails:
         """
         List all email addresses of the current user.
 
-        Returns:
-            EmailList.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -1823,9 +1754,6 @@ class UserEmails:
 
         Args:
             emails: email addresses to add
-
-        Returns:
-            EmailList.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -1878,9 +1806,6 @@ class AsyncUserEmails:
         """
         List all email addresses of the current user.
 
-        Returns:
-            EmailList.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -1896,9 +1821,6 @@ class AsyncUserEmails:
 
         Args:
             emails: email addresses to add
-
-        Returns:
-            EmailList.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -1954,9 +1876,6 @@ class UserFollowing:
         Args:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            UserList.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -2041,9 +1960,6 @@ class AsyncUserFollowing:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            UserList.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2127,9 +2043,6 @@ class UserGpgKeys:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            GPGKeyList.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2145,9 +2058,6 @@ class UserGpgKeys:
         Args:
             armored_public_key: An armored GPG key to add
             armored_signature:
-
-        Returns:
-            GPGKey.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -2171,9 +2081,6 @@ class UserGpgKeys:
 
         Args:
             id: id of key to get
-
-        Returns:
-            GPGKey.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -2220,9 +2127,6 @@ class AsyncUserGpgKeys:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            GPGKeyList.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2238,9 +2142,6 @@ class AsyncUserGpgKeys:
         Args:
             armored_public_key: An armored GPG key to add
             armored_signature:
-
-        Returns:
-            GPGKey.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -2264,9 +2165,6 @@ class AsyncUserGpgKeys:
 
         Args:
             id: id of key to get
-
-        Returns:
-            GPGKey.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -2345,9 +2243,6 @@ class UserHooks:
             events:
             type:
 
-        Returns:
-            Hook.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2372,9 +2267,6 @@ class UserHooks:
 
         Args:
             id: id of the hook to get
-
-        Returns:
-            Hook.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -2405,9 +2297,6 @@ class UserHooks:
             branch_filter:
             config:
             events:
-
-        Returns:
-            Hook.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -2501,9 +2390,6 @@ class AsyncUserHooks:
             events:
             type:
 
-        Returns:
-            Hook.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2528,9 +2414,6 @@ class AsyncUserHooks:
 
         Args:
             id: id of the hook to get
-
-        Returns:
-            Hook.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -2561,9 +2444,6 @@ class AsyncUserHooks:
             branch_filter:
             config:
             events:
-
-        Returns:
-            Hook.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -2632,9 +2512,6 @@ class UserKeys:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            PublicKeyList.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2653,9 +2530,6 @@ class UserKeys:
             key: An armored SSH key to add
             read_only: Describe if the key has only read access or read/write
             title: Title of the key to add
-
-        Returns:
-            PublicKey.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -2679,9 +2553,6 @@ class UserKeys:
 
         Args:
             id: id of key to get
-
-        Returns:
-            PublicKey.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -2735,9 +2606,6 @@ class AsyncUserKeys:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            PublicKeyList.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2756,9 +2624,6 @@ class AsyncUserKeys:
             key: An armored SSH key to add
             read_only: Describe if the key has only read access or read/write
             title: Title of the key to add
-
-        Returns:
-            PublicKey.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -2782,9 +2647,6 @@ class AsyncUserKeys:
 
         Args:
             id: id of key to get
-
-        Returns:
-            PublicKey.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -2827,9 +2689,6 @@ class UserQuota:
         """
         Get quota information for the authenticated user.
 
-        Returns:
-            QuotaInfo.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2847,9 +2706,6 @@ class UserQuota:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            QuotaUsedArtifactList.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2865,9 +2721,6 @@ class UserQuota:
         Args:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            QuotaUsedAttachmentList.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -2909,9 +2762,6 @@ class UserQuota:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            QuotaUsedPackageList.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2930,9 +2780,6 @@ class AsyncUserQuota:
     async def get(self) -> QuotaInfo:
         """
         Get quota information for the authenticated user.
-
-        Returns:
-            QuotaInfo.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -2956,9 +2803,6 @@ class AsyncUserQuota:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            QuotaUsedArtifactList.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2981,9 +2825,6 @@ class AsyncUserQuota:
         Args:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            QuotaUsedAttachmentList.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -3024,9 +2865,6 @@ class AsyncUserQuota:
         Args:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            QuotaUsedPackageList.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -3080,9 +2918,6 @@ class UserRepos:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            RepositoryList.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -3126,9 +2961,6 @@ class UserRepos:
             readme: Readme of the repository to create
             template: Whether the repository is template
             trust_model: TrustModel of the repository
-
-        Returns:
-            Repository.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -3200,9 +3032,6 @@ class AsyncUserRepos:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            RepositoryList.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -3249,9 +3078,6 @@ class AsyncUserRepos:
             template: Whether the repository is template
             trust_model: TrustModel of the repository
 
-        Returns:
-            Repository.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -3290,9 +3116,6 @@ class UserSettings:
     def get(self) -> UserSettingsModel:
         """
         Get current user's account settings.
-
-        Returns:
-            UserSettings.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -3335,9 +3158,6 @@ class UserSettings:
             pronouns:
             theme:
             website:
-
-        Returns:
-            UserSettings.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -3390,9 +3210,6 @@ class AsyncUserSettings:
         """
         Get current user's account settings.
 
-        Returns:
-            UserSettings.
-
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -3434,9 +3251,6 @@ class AsyncUserSettings:
             pronouns:
             theme:
             website:
-
-        Returns:
-            UserSettings.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -3492,9 +3306,6 @@ class UserStarred:
         Args:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            RepositoryList.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -3581,9 +3392,6 @@ class AsyncUserStarred:
         Args:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            RepositoryList.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.

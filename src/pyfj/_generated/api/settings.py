@@ -28,9 +28,6 @@ class Settings:
         """
         Get instance's global settings for api.
 
-        Returns:
-            GeneralAPISettings.
-
         Operation ID: getGeneralAPISettings
         """
         _response = self._client._request("GET", "/settings/api")
@@ -39,9 +36,6 @@ class Settings:
     def attachment(self) -> GeneralAttachmentSettings:
         """
         Get instance's global settings for Attachment.
-
-        Returns:
-            GeneralAttachmentSettings.
 
         Operation ID: getGeneralAttachmentSettings
         """
@@ -52,9 +46,6 @@ class Settings:
         """
         Get instance's global settings for repositories.
 
-        Returns:
-            GeneralRepoSettings.
-
         Operation ID: getGeneralRepositorySettings
         """
         _response = self._client._request("GET", "/settings/repository")
@@ -63,9 +54,6 @@ class Settings:
     def ui(self) -> GeneralUISettings:
         """
         Get instance's global settings for ui.
-
-        Returns:
-            GeneralUISettings.
 
         Operation ID: getGeneralUISettings
         """
@@ -83,9 +71,6 @@ class AsyncSettings:
         """
         Get instance's global settings for api.
 
-        Returns:
-            GeneralAPISettings.
-
         Operation ID: getGeneralAPISettings
         """
         _response = await self._client._request("GET", "/settings/api")
@@ -94,9 +79,6 @@ class AsyncSettings:
     async def attachment(self) -> GeneralAttachmentSettings:
         """
         Get instance's global settings for Attachment.
-
-        Returns:
-            GeneralAttachmentSettings.
 
         Operation ID: getGeneralAttachmentSettings
         """
@@ -107,9 +89,6 @@ class AsyncSettings:
         """
         Get instance's global settings for repositories.
 
-        Returns:
-            GeneralRepoSettings.
-
         Operation ID: getGeneralRepositorySettings
         """
         _response = await self._client._request("GET", "/settings/repository")
@@ -118,9 +97,6 @@ class AsyncSettings:
     async def ui(self) -> GeneralUISettings:
         """
         Get instance's global settings for ui.
-
-        Returns:
-            GeneralUISettings.
 
         Operation ID: getGeneralUISettings
         """

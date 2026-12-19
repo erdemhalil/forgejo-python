@@ -68,9 +68,6 @@ class Packages:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            PackageList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -131,9 +128,6 @@ class Packages:
             name: name of the package
             version: version of the package
 
-        Returns:
-            Package.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -172,9 +166,6 @@ class Packages:
             type: type of the package
             name: name of the package
             version: version of the package
-
-        Returns:
-            PackageFileList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -232,9 +223,6 @@ class AsyncPackages:
             q: name filter
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            PackageList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -298,9 +286,6 @@ class AsyncPackages:
             name: name of the package
             version: version of the package
 
-        Returns:
-            Package.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -339,9 +324,6 @@ class AsyncPackages:
             type: type of the package
             name: name of the package
             version: version of the package
-
-        Returns:
-            PackageFileList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.

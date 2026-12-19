@@ -76,9 +76,6 @@ class Admin:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            OrganizationList.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
 
@@ -108,9 +105,6 @@ class AsyncAdmin:
         Args:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            OrganizationList.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -452,9 +446,6 @@ class AdminCron:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            CronList.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
 
@@ -494,9 +485,6 @@ class AsyncAdminCron:
         Args:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            CronList.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -538,9 +526,6 @@ class AdminEmails:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            EmailList.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
 
@@ -556,9 +541,6 @@ class AdminEmails:
             q: keyword
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            EmailList.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -584,9 +566,6 @@ class AsyncAdminEmails:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            EmailList.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
 
@@ -608,9 +587,6 @@ class AsyncAdminEmails:
             q: keyword
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            EmailList.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -666,9 +642,6 @@ class AdminHooks:
             events:
             type:
 
-        Returns:
-            Hook.
-
         Operation ID: adminCreateHook
         """
         _payload = CreateHookOption(
@@ -689,9 +662,6 @@ class AdminHooks:
 
         Args:
             id: id of the hook to get
-
-        Returns:
-            Hook.
 
         Operation ID: adminGetHook
         """
@@ -718,9 +688,6 @@ class AdminHooks:
             branch_filter:
             config:
             events:
-
-        Returns:
-            Hook.
 
         Operation ID: adminEditHook
         """
@@ -802,9 +769,6 @@ class AsyncAdminHooks:
             events:
             type:
 
-        Returns:
-            Hook.
-
         Operation ID: adminCreateHook
         """
         _payload = CreateHookOption(
@@ -825,9 +789,6 @@ class AsyncAdminHooks:
 
         Args:
             id: id of the hook to get
-
-        Returns:
-            Hook.
 
         Operation ID: adminGetHook
         """
@@ -854,9 +815,6 @@ class AsyncAdminHooks:
             branch_filter:
             config:
             events:
-
-        Returns:
-            Hook.
 
         Operation ID: adminEditHook
         """
@@ -926,9 +884,6 @@ class AdminQuotaGroups:
         """
         List the available quota groups.
 
-        Returns:
-            QuotaGroupList.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
 
@@ -949,9 +904,6 @@ class AdminQuotaGroups:
         Args:
             name: Name of the quota group to create
             rules: Rules to add to the newly created group. If a rule does not exist, it will be created.
-
-        Returns:
-            QuotaGroup.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -975,9 +927,6 @@ class AdminQuotaGroups:
 
         Args:
             quotagroup: quota group to query
-
-        Returns:
-            QuotaGroup.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -1022,9 +971,6 @@ class AsyncAdminQuotaGroups:
         """
         List the available quota groups.
 
-        Returns:
-            QuotaGroupList.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
 
@@ -1045,9 +991,6 @@ class AsyncAdminQuotaGroups:
         Args:
             name: Name of the quota group to create
             rules: Rules to add to the newly created group. If a rule does not exist, it will be created.
-
-        Returns:
-            QuotaGroup.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -1071,9 +1014,6 @@ class AsyncAdminQuotaGroups:
 
         Args:
             quotagroup: quota group to query
-
-        Returns:
-            QuotaGroup.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -1221,9 +1161,6 @@ class AdminQuotaGroupsUsers:
         Args:
             quotagroup: quota group to list members of
 
-        Returns:
-            UserList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -1292,9 +1229,6 @@ class AsyncAdminQuotaGroupsUsers:
         Args:
             quotagroup: quota group to list members of
 
-        Returns:
-            UserList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -1360,9 +1294,6 @@ class AdminQuotaRules:
         """
         List the available quota rules.
 
-        Returns:
-            QuotaRuleInfoList.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
 
@@ -1385,9 +1316,6 @@ class AdminQuotaRules:
             limit: The limit set by the rule
             name: Name of the rule to create
             subjects: The subjects affected by the rule
-
-        Returns:
-            QuotaRuleInfo.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -1413,9 +1341,6 @@ class AdminQuotaRules:
         Args:
             quotarule: quota rule to query
 
-        Returns:
-            QuotaRuleInfo.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -1440,9 +1365,6 @@ class AdminQuotaRules:
             quotarule: Quota rule to change
             limit: The limit set by the rule
             subjects: The subjects affected by the rule
-
-        Returns:
-            QuotaRuleInfo.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -1491,9 +1413,6 @@ class AsyncAdminQuotaRules:
         """
         List the available quota rules.
 
-        Returns:
-            QuotaRuleInfoList.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
 
@@ -1516,9 +1435,6 @@ class AsyncAdminQuotaRules:
             limit: The limit set by the rule
             name: Name of the rule to create
             subjects: The subjects affected by the rule
-
-        Returns:
-            QuotaRuleInfo.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -1544,9 +1460,6 @@ class AsyncAdminQuotaRules:
         Args:
             quotarule: quota rule to query
 
-        Returns:
-            QuotaRuleInfo.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -1571,9 +1484,6 @@ class AsyncAdminQuotaRules:
             quotarule: Quota rule to change
             limit: The limit set by the rule
             subjects: The subjects affected by the rule
-
-        Returns:
-            QuotaRuleInfo.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -1735,9 +1645,6 @@ class AdminUnadopted:
             limit: page size of results
             pattern: pattern of repositories to search for
 
-        Returns:
-            StringSlice.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
 
@@ -1808,9 +1715,6 @@ class AsyncAdminUnadopted:
             page: page number of results to return (1-based)
             limit: page size of results
             pattern: pattern of repositories to search for
-
-        Returns:
-            StringSlice.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -1894,9 +1798,6 @@ class AdminUsers:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            UserList.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
 
@@ -1942,9 +1843,6 @@ class AdminUsers:
             source_id:
             username:
             visibility:
-
-        Returns:
-            User.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -2020,9 +1918,6 @@ class AdminUsers:
             source_id:
             visibility:
             website:
-
-        Returns:
-            User.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -2131,9 +2026,6 @@ class AdminUsers:
             visibility: possible values are `public` (default), `limited` or `private`
             website:
 
-        Returns:
-            Organization.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -2213,9 +2105,6 @@ class AdminUsers:
             template: Whether the repository is template
             trust_model: TrustModel of the repository
 
-        Returns:
-            Repository.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2276,9 +2165,6 @@ class AsyncAdminUsers:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            UserList.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
 
@@ -2324,9 +2210,6 @@ class AsyncAdminUsers:
             source_id:
             username:
             visibility:
-
-        Returns:
-            User.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -2402,9 +2285,6 @@ class AsyncAdminUsers:
             source_id:
             visibility:
             website:
-
-        Returns:
-            User.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -2513,9 +2393,6 @@ class AsyncAdminUsers:
             visibility: possible values are `public` (default), `limited` or `private`
             website:
 
-        Returns:
-            Organization.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -2595,9 +2472,6 @@ class AsyncAdminUsers:
             template: Whether the repository is template
             trust_model: TrustModel of the repository
 
-        Returns:
-            Repository.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2638,9 +2512,6 @@ class AdminUsersEmails:
 
         Args:
             username: username of user to get email addresses of
-
-        Returns:
-            EmailList.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2689,9 +2560,6 @@ class AsyncAdminUsersEmails:
 
         Args:
             username: username of user to get email addresses of
-
-        Returns:
-            EmailList.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2743,9 +2611,6 @@ class AdminUsersKeys:
             key: An armored SSH key to add
             read_only: Describe if the key has only read access or read/write
             title: Title of the key to add
-
-        Returns:
-            PublicKey.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2799,9 +2664,6 @@ class AsyncAdminUsersKeys:
             read_only: Describe if the key has only read access or read/write
             title: Title of the key to add
 
-        Returns:
-            PublicKey.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -2850,9 +2712,6 @@ class AdminUsersQuota:
 
         Args:
             username: username of user to query
-
-        Returns:
-            QuotaInfo.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -2904,9 +2763,6 @@ class AsyncAdminUsersQuota:
 
         Args:
             username: username of user to query
-
-        Returns:
-            QuotaInfo.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -2960,9 +2816,6 @@ class AdminUsersTokens:
             username: username of user
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            AccessTokenList.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -3052,9 +2905,6 @@ class AsyncAdminUsersTokens:
             username: username of user
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            AccessTokenList.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.

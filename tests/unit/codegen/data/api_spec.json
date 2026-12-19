@@ -76,7 +76,7 @@
           {"name": "limit", "in": "query", "type": "integer", "format": "int64"},
           {"name": "state", "in": "query", "type": "string", "enum": ["open", "closed"]}
         ],
-        "responses": {"200": {"description": "A page of things.", "schema": {"type": "array", "items": {"$ref": "#/definitions/Thing"}}}}
+        "responses": {"200": {"description": "ThingList.", "schema": {"$ref": "#/definitions/ThingList"}}}
       },
       "post": {
         "operationId": "widgetCreate",

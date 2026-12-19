@@ -52,9 +52,6 @@ class Notifications:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            NotificationThreadList.
-
         Operation ID: notifyGetList
         """
         _query: dict[str, object] = {
@@ -147,9 +144,6 @@ class AsyncNotifications:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            NotificationThreadList.
-
         Operation ID: notifyGetList
         """
         _query: dict[str, object] = {
@@ -224,9 +218,6 @@ class NotificationsThreads:
         Args:
             id: id of notification thread
 
-        Returns:
-            NotificationThread.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -271,9 +262,6 @@ class AsyncNotificationsThreads:
 
         Args:
             id: id of notification thread
-
-        Returns:
-            NotificationThread.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.

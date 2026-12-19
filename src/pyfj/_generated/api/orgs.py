@@ -82,9 +82,6 @@ class Orgs:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            OrganizationList.
-
         Operation ID: orgGetAll
         """
         return self._client._paginate("GET", "/orgs", model=Organization, page=page, limit=limit)
@@ -114,9 +111,6 @@ class Orgs:
             visibility: possible values are `public` (default), `limited` or `private`
             website:
 
-        Returns:
-            Organization.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -143,9 +137,6 @@ class Orgs:
 
         Args:
             org: name of the organization to get
-
-        Returns:
-            Organization.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -179,9 +170,6 @@ class Orgs:
             repo_admin_change_team_access:
             visibility: possible values are `public`, `limited` or `private`
             website:
-
-        Returns:
-            Organization.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -248,9 +236,6 @@ class Orgs:
             org: name of the org
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            BlockedUserList.
 
         Operation ID: orgListBlockedUsers
         """
@@ -325,9 +310,6 @@ class AsyncOrgs:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            OrganizationList.
-
         Operation ID: orgGetAll
         """
         return await self._client._paginate("GET", "/orgs", model=Organization, page=page, limit=limit)
@@ -357,9 +339,6 @@ class AsyncOrgs:
             visibility: possible values are `public` (default), `limited` or `private`
             website:
 
-        Returns:
-            Organization.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -386,9 +365,6 @@ class AsyncOrgs:
 
         Args:
             org: name of the organization to get
-
-        Returns:
-            Organization.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -422,9 +398,6 @@ class AsyncOrgs:
             repo_admin_change_team_access:
             visibility: possible values are `public`, `limited` or `private`
             website:
-
-        Returns:
-            Organization.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -497,9 +470,6 @@ class AsyncOrgs:
             org: name of the org
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            BlockedUserList.
 
         Operation ID: orgListBlockedUsers
         """
@@ -905,9 +875,6 @@ class OrgsActionsSecrets:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            SecretList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -976,9 +943,6 @@ class AsyncOrgsActionsSecrets:
             org: name of the organization
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            SecretList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -1049,9 +1013,6 @@ class OrgsActionsVariables:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            VariableList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -1069,9 +1030,6 @@ class OrgsActionsVariables:
         Args:
             org: name of the organization
             variablename: name of the variable
-
-        Returns:
-            ActionVariable.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -1181,9 +1139,6 @@ class AsyncOrgsActionsVariables:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            VariableList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -1201,9 +1156,6 @@ class AsyncOrgsActionsVariables:
         Args:
             org: name of the organization
             variablename: name of the variable
-
-        Returns:
-            ActionVariable.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -1315,9 +1267,6 @@ class OrgsActivities:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            ActivityFeedsList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -1352,9 +1301,6 @@ class AsyncOrgsActivities:
             date: the date of the activities to be found
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            ActivityFeedsList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -1514,9 +1460,6 @@ class OrgsHooks:
             events:
             type:
 
-        Returns:
-            Hook.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -1541,9 +1484,6 @@ class OrgsHooks:
         Args:
             org: name of the organization
             id: id of the hook to get
-
-        Returns:
-            Hook.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -1575,9 +1515,6 @@ class OrgsHooks:
             branch_filter:
             config:
             events:
-
-        Returns:
-            Hook.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -1672,9 +1609,6 @@ class AsyncOrgsHooks:
             events:
             type:
 
-        Returns:
-            Hook.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -1699,9 +1633,6 @@ class AsyncOrgsHooks:
         Args:
             org: name of the organization
             id: id of the hook to get
-
-        Returns:
-            Hook.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -1733,9 +1664,6 @@ class AsyncOrgsHooks:
             branch_filter:
             config:
             events:
-
-        Returns:
-            Hook.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -1805,9 +1733,6 @@ class OrgsLabels:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            LabelList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -1838,9 +1763,6 @@ class OrgsLabels:
             is_archived:
             name:
 
-        Returns:
-            Label.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -1865,9 +1787,6 @@ class OrgsLabels:
         Args:
             org: name of the organization
             id: id of the label to get
-
-        Returns:
-            Label.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -1899,9 +1818,6 @@ class OrgsLabels:
             exclusive:
             is_archived:
             name:
-
-        Returns:
-            Label.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -1968,9 +1884,6 @@ class AsyncOrgsLabels:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            LabelList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -2003,9 +1916,6 @@ class AsyncOrgsLabels:
             is_archived:
             name:
 
-        Returns:
-            Label.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -2030,9 +1940,6 @@ class AsyncOrgsLabels:
         Args:
             org: name of the organization
             id: id of the label to get
-
-        Returns:
-            Label.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -2064,9 +1971,6 @@ class AsyncOrgsLabels:
             exclusive:
             is_archived:
             name:
-
-        Returns:
-            Label.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -2124,9 +2028,6 @@ class OrgsMembers:
             org: name of the organization
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            UserList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -2190,9 +2091,6 @@ class AsyncOrgsMembers:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            UserList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -2254,9 +2152,6 @@ class OrgsPublicMembers:
             org: name of the organization
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            UserList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -2340,9 +2235,6 @@ class AsyncOrgsPublicMembers:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            UserList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -2423,9 +2315,6 @@ class OrgsQuota:
         Args:
             org: name of the organization
 
-        Returns:
-            QuotaInfo.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -2443,9 +2332,6 @@ class OrgsQuota:
             org: name of the organization
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            QuotaUsedArtifactList.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2471,9 +2357,6 @@ class OrgsQuota:
             org: name of the organization
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            QuotaUsedAttachmentList.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2517,9 +2400,6 @@ class OrgsQuota:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            QuotaUsedPackageList.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -2543,9 +2423,6 @@ class AsyncOrgsQuota:
 
         Args:
             org: name of the organization
-
-        Returns:
-            QuotaInfo.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2571,9 +2448,6 @@ class AsyncOrgsQuota:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            QuotaUsedArtifactList.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -2598,9 +2472,6 @@ class AsyncOrgsQuota:
             org: name of the organization
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            QuotaUsedAttachmentList.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2650,9 +2521,6 @@ class AsyncOrgsQuota:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            QuotaUsedPackageList.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -2678,9 +2546,6 @@ class OrgsRepos:
             org: name of the organization
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            RepositoryList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -2724,9 +2589,6 @@ class OrgsRepos:
             template: Whether the repository is template
             trust_model: TrustModel of the repository
 
-        Returns:
-            Repository.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2767,9 +2629,6 @@ class AsyncOrgsRepos:
             org: name of the organization
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            RepositoryList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -2813,9 +2672,6 @@ class AsyncOrgsRepos:
             template: Whether the repository is template
             trust_model: TrustModel of the repository
 
-        Returns:
-            Repository.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2857,9 +2713,6 @@ class OrgsTeams:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            TeamList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -2891,9 +2744,6 @@ class OrgsTeams:
             permission:
             units: Deprecated: This variable should be replaced by UnitsMap and will be dropped in later versions.
             units_map:
-
-        Returns:
-            Team.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -2962,9 +2812,6 @@ class AsyncOrgsTeams:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            TeamList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -2996,9 +2843,6 @@ class AsyncOrgsTeams:
             permission:
             units: Deprecated: This variable should be replaced by UnitsMap and will be dropped in later versions.
             units_map:
-
-        Returns:
-            Team.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.

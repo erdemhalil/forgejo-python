@@ -9,16 +9,11 @@ emitter relies on:
   ``T | None`` with a ``None`` default; required properties are bare ``T``.
   Spec-level ``default`` values are recorded in :class:`codegen.spec.Schema`
   but intentionally not applied to model fields.
-- **Scalar, array, and alias definitions** (``StateType``, ``Duration``,
-  ``IssueTemplateLabels``, ``CreatePullReviewCommentOptions``) become type
-  aliases, not models; object definitions become pydantic models.
-- **Inline enums and inline object properties** become named types owned by
-  the module of the surrounding definition (``CreateHookOptionType``,
-  ``QuotaUsedAttachmentContainedIn``); their names are globally unique and a
-  collision fails the build rather than silently renaming.
-- **Inline response objects** (three search endpoints carry a titled inline
-  object) become top-level models named after ``title``; a collision with a
-  definition fails the build.
+- Scalar, array, and alias definitions become type aliases, not models;
+  object definitions become pydantic models.
+- Inline enums, inline object properties, and titled inline response objects
+  become named types owned by the surrounding module; name collisions fail
+  the build rather than silently renaming.
 """
 
 from __future__ import annotations
@@ -263,6 +258,7 @@ class Response:
     status: int | None
     description: str | None
     type: TypeExpr | None
+    ref_name: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -687,7 +683,9 @@ class _Builder:
                 response.schema, where=where, operation_id=operation.operation_id, status=response.status
             )
         )
-        return Response(status=response.status, description=response.description, type=type_expr)
+        return Response(
+            status=response.status, description=response.description, type=type_expr, ref_name=response.ref_name
+        )
 
     def _operation_schema_type(
         self,

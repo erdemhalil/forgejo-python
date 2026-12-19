@@ -40,9 +40,6 @@ class Teams:
         Args:
             id: id of the team to get
 
-        Returns:
-            Team.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -75,9 +72,6 @@ class Teams:
             permission:
             units: Deprecated: This variable should be replaced by UnitsMap and will be dropped in later versions.
             units_map:
-
-        Returns:
-            Team.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -132,9 +126,6 @@ class AsyncTeams:
         Args:
             id: id of the team to get
 
-        Returns:
-            Team.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -167,9 +158,6 @@ class AsyncTeams:
             permission:
             units: Deprecated: This variable should be replaced by UnitsMap and will be dropped in later versions.
             units_map:
-
-        Returns:
-            Team.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -231,9 +219,6 @@ class TeamsActivities:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            ActivityFeedsList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -269,9 +254,6 @@ class AsyncTeamsActivities:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            ActivityFeedsList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -299,9 +281,6 @@ class TeamsMembers:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            UserList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -316,9 +295,6 @@ class TeamsMembers:
         Args:
             id: id of the team
             username: username of the member to list
-
-        Returns:
-            User.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -383,9 +359,6 @@ class AsyncTeamsMembers:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            UserList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -400,9 +373,6 @@ class AsyncTeamsMembers:
         Args:
             id: id of the team
             username: username of the member to list
-
-        Returns:
-            User.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -467,9 +437,6 @@ class TeamsRepos:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            RepositoryList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -485,9 +452,6 @@ class TeamsRepos:
             id: id of the team
             org: organization that owns the repo to list
             repo: name of the repo to list
-
-        Returns:
-            Repository.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -557,9 +521,6 @@ class AsyncTeamsRepos:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            RepositoryList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -575,9 +536,6 @@ class AsyncTeamsRepos:
             id: id of the team
             org: organization that owns the repo to list
             repo: name of the repo to list
-
-        Returns:
-            Repository.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
