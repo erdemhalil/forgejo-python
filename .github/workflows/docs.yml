@@ -2,9 +2,21 @@ name: Docs
 
 on:
   push:
+    # Not paths-filtered: the deploy job must run on every push to main and
+    # on tags to keep the dev alias and versioned docs fresh.
     branches: [main]
     tags: ["v*"]
   pull_request:
+    paths:
+      - docs/**
+      - mkdocs.yml
+      - src/**
+      - scripts/gen_docs.py
+      - CONTRIBUTING.md
+      - CHANGELOG.md
+      - pyproject.toml
+      - uv.lock
+      - .github/workflows/docs.yml
   workflow_dispatch:
 
 concurrency:

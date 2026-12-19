@@ -3,7 +3,15 @@ name: Code checks
 on:
   push:
     branches: [main]
+    # Lint/format/typecheck/codegen don't change on docs-only edits;
+    # docs-drift in docs.yml still covers those.
+    paths-ignore:
+      - docs/**
+      - "**/*.md"
   pull_request:
+    paths-ignore:
+      - docs/**
+      - "**/*.md"
 
 concurrency:
   group: code-checks-${{ github.ref }}

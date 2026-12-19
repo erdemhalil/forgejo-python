@@ -37,9 +37,11 @@ import contextlib
 import os
 import re
 import secrets
+import sys
 import time
 from dataclasses import dataclass
 from functools import cached_property
+from pathlib import Path
 from typing import TYPE_CHECKING, Literal, TypeVar, cast
 
 import httpx2
@@ -141,6 +143,29 @@ class ForgejoServer:
         except Exception as exc:  # noqa: BLE001 - best-effort diagnostics
             return f"<could not read container logs: {exc}>"
         return (stdout + b"\n" + stderr).decode("utf-8", errors="replace")
+
+
+#: Log-file contract with CI: container logs are dumped to ``forgejo-logs/`` at
+#: the repository root, and the tests workflow uploads that exact directory on
+#: failure. Changing either side requires changing both.
+_LOG_DIR = Path(__file__).resolve().parents[2] / "forgejo-logs"
+
+
+def dump_forgejo_logs(server: ForgejoServer) -> None:
+    """Write the container's stdout+stderr logs to ``forgejo-logs/`` (repo root).
+
+    Best-effort diagnostics for the CI artifact upload; never raises so a dump
+    failure cannot mask the test failure that triggered it.
+    """
+    try:
+        text = server.logs()
+        stamp = time.strftime("%Y%m%d-%H%M%S")
+        path = _LOG_DIR / f"forgejo-{server.run_id}-{stamp}.log"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        sys.stdout.write(f"Forgejo container logs written to {path}\n")
+    except Exception as exc:  # noqa: BLE001 - diagnostics must never mask failures
+        sys.stdout.write(f"could not dump Forgejo container logs: {exc}\n")
 
 
 def _container(image: str) -> DockerContainer:

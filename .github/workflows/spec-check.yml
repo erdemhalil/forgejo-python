@@ -1,0 +1,80 @@
+name: Spec check
+
+# GitHub cron cannot express "every two weeks"; 0 6 1,15 * * approximates it
+# by running on the 1st and the 15th of each month.
+on:
+  schedule:
+    - cron: "0 6 1,15 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@v7
+
+      # Twice-monthly approximation of a biweekly check: cron cannot express
+      # "every two weeks", so this runs on the 1st and 15th instead.
+      - name: Detect newer Forgejo release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          # Latest stable Forgejo release from Codeberg. Pair each release's
+          # tag_name with its prerelease flag (field order in the response is
+          # stable, so the two greps align 1:1 through paste).
+          curl -sS "https://codeberg.org/api/v1/repos/forgejo/forgejo/releases?limit=20" \
+            -o "$RUNNER_TEMP/releases.json"
+          latest="$(
+            paste \
+              <(grep -o '"tag_name": *"[^"]*"' "$RUNNER_TEMP/releases.json" \
+                  | grep -Eo 'v[0-9]+\.[0-9]+\.[0-9]+') \
+              <(grep -o '"prerelease": *[a-z]*' "$RUNNER_TEMP/releases.json" \
+                  | sed 's/.*: *//') \
+            | awk '$2 == "false" { print $1 }' \
+            | sort -V | tail -1 | sed 's/^v//'
+          )"
+          [ -n "$latest" ] || { echo "no stable release found" >&2; exit 1; }
+
+          # Vendored spec version: leading X.Y.Z of spec["info"]["version"].
+          vendored="$(
+            grep -o '"version": *"[0-9]*\.[0-9]*\.[0-9]*+' spec/openapi.json \
+              | head -1 | grep -o '[0-9]*\.[0-9]*\.[0-9]*'
+          )"
+          [ -n "$vendored" ] || { echo "could not parse spec version" >&2; exit 1; }
+
+          if [ "$(printf '%s\n%s\n' "$latest" "$vendored" | sort -V | tail -1)" != "$latest" ] \
+            || [ "$latest" = "$vendored" ]; then
+            echo "spec is up to date ($vendored)"
+            exit 0
+          fi
+
+          if gh issue list --state open --search "in:title Forgejo $latest is out" | grep -q .; then
+            echo "issue for $latest already exists"
+            exit 0
+          fi
+
+          gh issue create \
+            --title "Forgejo $latest is out — spec bump available" \
+            --body "$(cat <<EOF
+          A newer stable Forgejo release (\`$latest\`) is out; \`spec/openapi.json\` is vendored from \`$vendored\`.
+
+          Release: https://codeberg.org/forgejo/forgejo/releases/tag/v$latest
+
+          The spec is vendored from an instance running the exact release: \`https://v$(echo "$latest" | cut -d. -f1).next.forgejo.org/swagger.v1.json\` serves the generated spec — verify its \`info.version\` matches \`$latest+gitea-...\` before bumping.
+
+          Bump steps:
+          - Replace \`spec/openapi.json\` with the spec from that instance.
+          - Run \`uv run python -m codegen\` and commit generated changes together with the vendored spec.
+          - Regenerate docs with \`uv run python scripts/gen_docs.py\`.
+          - Update the spec-version pins in \`tests/unit/codegen/test_spec.py\` and \`docs/development/codegen.md\`.
+          - Review \`codegen/naming-report.md\` — a naming-report change is a public API change.
+          EOF
+          )"
