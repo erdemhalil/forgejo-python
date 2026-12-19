@@ -4,7 +4,7 @@ description: pyfj's public surface, runtime behaviour, and the policies that con
 
 # pyfj architecture
 
-pyfj is a fully typed Python client for the Forgejo API: complete coverage of the vendored Forgejo 16 Spec, async-first with a complete sync mirror, generated from the Spec and tested against a real Forgejo container. It is published on PyPI as `forgejo-python`; the import name stays `pyfj`.
+pyfj is a fully typed Python client for the Forgejo API: complete coverage of the vendored Forgejo 17 Spec, async-first with a complete sync mirror, generated from the Spec and tested against a real Forgejo container. It is published on PyPI as `forgejo-python`; the import name stays `pyfj`.
 
 This is the reference for what pyfj is: its public surface, runtime behaviour, and the policies that constrain both. The generator is specified in [codegen.md](codegen.md).
 

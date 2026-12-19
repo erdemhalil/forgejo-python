@@ -36,6 +36,7 @@ from pyfj._generated.models.register_runner_options import RegisterRunnerOptions
 from pyfj._generated.models.register_runner_response import RegisterRunnerResponse
 from pyfj._generated.models.registration_token import RegistrationToken
 from pyfj._generated.models.repository import Repository
+from pyfj._generated.models.secret import Secret
 from pyfj._generated.models.stop_watch import StopWatch
 from pyfj._generated.models.team import Team
 from pyfj._generated.models.tracked_time import TrackedTime
@@ -673,7 +674,7 @@ class UserActionsRunners:
         Args:
             description: Description of the runner to register.
             ephemeral: Register as ephemeral runner
-                https://forgejo.org/docs/latest/admin/actions/security/#ephemeral-runner
+                https://forgejo.org/docs/latest/admin/actions/security/#ephemeral-runners
             name: Name of the runner to register. The name of the runner does not have to be unique.
 
         Returns:
@@ -830,7 +831,7 @@ class AsyncUserActionsRunners:
         Args:
             description: Description of the runner to register.
             ephemeral: Register as ephemeral runner
-                https://forgejo.org/docs/latest/admin/actions/security/#ephemeral-runner
+                https://forgejo.org/docs/latest/admin/actions/security/#ephemeral-runners
             name: Name of the runner to register. The name of the runner does not have to be unique.
 
         Returns:
@@ -942,6 +943,25 @@ class UserActionsSecrets:
     def __init__(self, client: _RuntimeForgejo) -> None:
         self._client = client
 
+    def list(self, *, page: int | None = None, limit: int | None = None) -> Paginated[Secret]:
+        """
+        List actions secrets of the current user.
+
+        Args:
+            page: 1-based page to start iteration at.
+            limit: Page size; the instance caps it server-side.
+
+        Returns:
+            SecretList.
+
+        Raises:
+            UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
+            NotFoundError: 404. APINotFound is a not found error response.
+
+        Operation ID: userListActionsSecrets
+        """
+        return self._client._paginate("GET", "/user/actions/secrets", model=Secret, page=page, limit=limit)
+
     def update(self, secretname: str, *, data: str) -> None:
         """
         Create or Update a secret value in a user scope.
@@ -996,6 +1016,25 @@ class AsyncUserActionsSecrets:
 
     def __init__(self, client: _RuntimeAsyncForgejo) -> None:
         self._client = client
+
+    async def list(self, *, page: int | None = None, limit: int | None = None) -> AsyncPaginated[Secret]:
+        """
+        List actions secrets of the current user.
+
+        Args:
+            page: 1-based page to start iteration at.
+            limit: Page size; the instance caps it server-side.
+
+        Returns:
+            SecretList.
+
+        Raises:
+            UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
+            NotFoundError: 404. APINotFound is a not found error response.
+
+        Operation ID: userListActionsSecrets
+        """
+        return await self._client._paginate("GET", "/user/actions/secrets", model=Secret, page=page, limit=limit)
 
     async def update(self, secretname: str, *, data: str) -> None:
         """
@@ -1401,7 +1440,7 @@ class UserApplicationsOauth2:
             limit: Page size; the instance caps it server-side.
 
         Returns:
-            OAuth2ApplicationList.
+            OAuth2ApplicationList represents a list of OAuth2 applications.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -1419,7 +1458,7 @@ class UserApplicationsOauth2:
         confidential_client: bool | None = None,
         name: str | None = None,
         redirect_uris: builtins.list[str] | None = None,
-    ) -> OAuth2Application:
+    ) -> None:
         """
         Creates a new OAuth2 application.
 
@@ -1429,7 +1468,7 @@ class UserApplicationsOauth2:
             redirect_uris:
 
         Returns:
-            OAuth2Application.
+            No content.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -1445,9 +1484,9 @@ class UserApplicationsOauth2:
         ).model_dump(mode="json", by_alias=True, exclude_none=True)
 
         _response = self._client._request("POST", "/user/applications/oauth2", json=_payload)
-        return decode(_response, OAuth2Application)
+        return decode(_response, None)
 
-    def get(self, id: int) -> OAuth2Application:
+    def get(self, id: int) -> None:
         """
         Get an OAuth2 application.
 
@@ -1455,7 +1494,7 @@ class UserApplicationsOauth2:
             id: Application ID to be found
 
         Returns:
-            OAuth2Application.
+            No content.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -1465,7 +1504,7 @@ class UserApplicationsOauth2:
         Operation ID: userGetOAuth2Application
         """
         _response = self._client._request("GET", f"/user/applications/oauth2/{id}")
-        return decode(_response, OAuth2Application)
+        return decode(_response, None)
 
     def update(
         self,
@@ -1474,7 +1513,7 @@ class UserApplicationsOauth2:
         confidential_client: bool | None = None,
         name: str | None = None,
         redirect_uris: builtins.list[str] | None = None,
-    ) -> OAuth2Application:
+    ) -> None:
         """
         Update an OAuth2 application, this includes regenerating the client secret.
 
@@ -1485,7 +1524,7 @@ class UserApplicationsOauth2:
             redirect_uris:
 
         Returns:
-            OAuth2Application.
+            No content.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -1501,7 +1540,7 @@ class UserApplicationsOauth2:
         ).model_dump(mode="json", by_alias=True, exclude_none=True)
 
         _response = self._client._request("PATCH", f"/user/applications/oauth2/{id}", json=_payload)
-        return decode(_response, OAuth2Application)
+        return decode(_response, None)
 
     def delete(self, id: int) -> None:
         """
@@ -1539,7 +1578,7 @@ class AsyncUserApplicationsOauth2:
             limit: Page size; the instance caps it server-side.
 
         Returns:
-            OAuth2ApplicationList.
+            OAuth2ApplicationList represents a list of OAuth2 applications.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -1557,7 +1596,7 @@ class AsyncUserApplicationsOauth2:
         confidential_client: bool | None = None,
         name: str | None = None,
         redirect_uris: builtins.list[str] | None = None,
-    ) -> OAuth2Application:
+    ) -> None:
         """
         Creates a new OAuth2 application.
 
@@ -1567,7 +1606,7 @@ class AsyncUserApplicationsOauth2:
             redirect_uris:
 
         Returns:
-            OAuth2Application.
+            No content.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -1583,9 +1622,9 @@ class AsyncUserApplicationsOauth2:
         ).model_dump(mode="json", by_alias=True, exclude_none=True)
 
         _response = await self._client._request("POST", "/user/applications/oauth2", json=_payload)
-        return decode(_response, OAuth2Application)
+        return decode(_response, None)
 
-    async def get(self, id: int) -> OAuth2Application:
+    async def get(self, id: int) -> None:
         """
         Get an OAuth2 application.
 
@@ -1593,7 +1632,7 @@ class AsyncUserApplicationsOauth2:
             id: Application ID to be found
 
         Returns:
-            OAuth2Application.
+            No content.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -1603,7 +1642,7 @@ class AsyncUserApplicationsOauth2:
         Operation ID: userGetOAuth2Application
         """
         _response = await self._client._request("GET", f"/user/applications/oauth2/{id}")
-        return decode(_response, OAuth2Application)
+        return decode(_response, None)
 
     async def update(
         self,
@@ -1612,7 +1651,7 @@ class AsyncUserApplicationsOauth2:
         confidential_client: bool | None = None,
         name: str | None = None,
         redirect_uris: builtins.list[str] | None = None,
-    ) -> OAuth2Application:
+    ) -> None:
         """
         Update an OAuth2 application, this includes regenerating the client secret.
 
@@ -1623,7 +1662,7 @@ class AsyncUserApplicationsOauth2:
             redirect_uris:
 
         Returns:
-            OAuth2Application.
+            No content.
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -1639,7 +1678,7 @@ class AsyncUserApplicationsOauth2:
         ).model_dump(mode="json", by_alias=True, exclude_none=True)
 
         _response = await self._client._request("PATCH", f"/user/applications/oauth2/{id}", json=_payload)
-        return decode(_response, OAuth2Application)
+        return decode(_response, None)
 
     async def delete(self, id: int) -> None:
         """

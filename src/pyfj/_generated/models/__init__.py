@@ -6,6 +6,7 @@ from pyfj._generated.models.access_token import AccessToken
 from pyfj._generated.models.action_artifact import ActionArtifact
 from pyfj._generated.models.action_run import ActionRun
 from pyfj._generated.models.action_run_job import ActionRunJob
+from pyfj._generated.models.action_run_job_step import ActionRunJobStep
 from pyfj._generated.models.action_runner import ActionRunner, ActionRunnerStatus
 from pyfj._generated.models.action_task import ActionTask
 from pyfj._generated.models.action_task_response import ActionTaskResponse
@@ -143,6 +144,7 @@ from pyfj._generated.models.issue_form_field import IssueFormField
 from pyfj._generated.models.issue_form_field_type import IssueFormFieldType
 from pyfj._generated.models.issue_form_field_visible import IssueFormFieldVisible
 from pyfj._generated.models.issue_labels_option import IssueLabelsOption
+from pyfj._generated.models.issue_lock_option import IssueLockOption
 from pyfj._generated.models.issue_meta import IssueMeta
 from pyfj._generated.models.issue_template import IssueTemplate
 from pyfj._generated.models.issue_template_labels import IssueTemplateLabels
@@ -270,6 +272,7 @@ __all__ = [
     "ActionArtifact",
     "ActionRun",
     "ActionRunJob",
+    "ActionRunJobStep",
     "ActionRunner",
     "ActionRunnerStatus",
     "ActionTask",
@@ -407,6 +410,7 @@ __all__ = [
     "IssueFormFieldType",
     "IssueFormFieldVisible",
     "IssueLabelsOption",
+    "IssueLockOption",
     "IssueMeta",
     "IssueTemplate",
     "IssueTemplateLabels",

@@ -16,7 +16,7 @@ The generator turns the vendored Spec into pyfj's typed surface. This document s
 
 ## Inputs
 
-- `spec/openapi.json` — Swagger 2.0, Forgejo 16.0.4.
+- `spec/openapi.json` — Swagger 2.0, Forgejo 17.0.4.
 - `codegen/mapping.toml` — curated overrides:
 
 ```toml

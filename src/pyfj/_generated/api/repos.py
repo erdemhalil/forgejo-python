@@ -82,6 +82,7 @@ from pyfj._generated.models.issue_config import IssueConfig
 from pyfj._generated.models.issue_config_validation import IssueConfigValidation
 from pyfj._generated.models.issue_deadline import IssueDeadline
 from pyfj._generated.models.issue_labels_option import IssueLabelsOption
+from pyfj._generated.models.issue_lock_option import IssueLockOption
 from pyfj._generated.models.issue_meta import IssueMeta
 from pyfj._generated.models.issue_template import IssueTemplate
 from pyfj._generated.models.label import Label
@@ -601,7 +602,15 @@ class Repos:
         _response = self._client._request("GET", f"/repos/{owner}/{repo}/assignees")
         return decode(_response, list[User])
 
-    def compare(self, owner: str, repo: str, basehead: str) -> Compare:
+    def compare(
+        self,
+        owner: str,
+        repo: str,
+        basehead: str,
+        *,
+        verification: bool | None = None,
+        files: bool | None = None,
+    ) -> Compare:
         """
         Get commit comparison information.
 
@@ -609,13 +618,17 @@ class Repos:
             owner: owner of the repo
             repo: name of the repo
             basehead: compare two branches or commits
+            verification: include verification status for each commit
+            files: include which files changed by a commit
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
         Operation ID: repoCompareDiff
         """
-        _response = self._client._request("GET", f"/repos/{owner}/{repo}/compare/{basehead}")
+        _query: dict[str, object] = {"verification": verification, "files": files}
+
+        _response = self._client._request("GET", f"/repos/{owner}/{repo}/compare/{basehead}", params=_query)
         return decode(_response, Compare)
 
     def convert(self, owner: str, repo: str) -> Repository:
@@ -1477,7 +1490,15 @@ class AsyncRepos:
         _response = await self._client._request("GET", f"/repos/{owner}/{repo}/assignees")
         return decode(_response, list[User])
 
-    async def compare(self, owner: str, repo: str, basehead: str) -> Compare:
+    async def compare(
+        self,
+        owner: str,
+        repo: str,
+        basehead: str,
+        *,
+        verification: bool | None = None,
+        files: bool | None = None,
+    ) -> Compare:
         """
         Get commit comparison information.
 
@@ -1485,13 +1506,17 @@ class AsyncRepos:
             owner: owner of the repo
             repo: name of the repo
             basehead: compare two branches or commits
+            verification: include verification status for each commit
+            files: include which files changed by a commit
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
         Operation ID: repoCompareDiff
         """
-        _response = await self._client._request("GET", f"/repos/{owner}/{repo}/compare/{basehead}")
+        _query: dict[str, object] = {"verification": verification, "files": files}
+
+        _response = await self._client._request("GET", f"/repos/{owner}/{repo}/compare/{basehead}", params=_query)
         return decode(_response, Compare)
 
     async def convert(self, owner: str, repo: str) -> Repository:
@@ -2263,13 +2288,55 @@ class ReposActionsJobs:
     def __init__(self, client: _RuntimeForgejo) -> None:
         self._client = client
 
-    def logs(self, owner: str, repo: str, job_id: int, *, attempt: int | None = None) -> str:
+    def get(self, owner: str, repo: str, job_id: int) -> ActionRunJob:
+        """
+        Get a single workflow run job, including its step list.
+
+        Returns the workflow job plus the ordered list of steps that make up its execution. The `number` field on each
+        step is the value accepted by the `?step=` filter on the job-logs endpoint; `number=0` is always "Set up job"
+        and the last index is always "Complete job", with the workflow's real steps in between. A job that has never
+        been picked up by a runner returns the job metadata with `steps` omitted.
+
+        Args:
+            owner: owner of the repo
+            repo: name of the repo
+            job_id: ID of the workflow job
+
+        Returns:
+            ActionRunJob is a single workflow run job.
+
+        Raises:
+            UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
+            ForbiddenError: 403. APIForbiddenError is a forbidden error response.
+            NotFoundError: 404. APINotFound is a not found error response.
+
+        Operation ID: repoGetActionJob
+        """
+        _response = self._client._request("GET", f"/repos/{owner}/{repo}/actions/jobs/{job_id}")
+        return decode(_response, ActionRunJob)
+
+    def logs(
+        self,
+        owner: str,
+        repo: str,
+        job_id: int,
+        *,
+        attempt: int | None = None,
+        step: int | None = None,
+        q: str | None = None,
+        qi: bool | None = None,
+        format: Literal["text", "ndjson"] | None = None,
+    ) -> str:
         """
         Download the plaintext logs of an action job.
 
         Returns the plaintext log for the job. By default the log for the most recent attempt is returned
         (ActionRunJob.TaskID tracks the latest task). Pass `?attempt=N` to fetch the log for a specific historical
-        attempt; the value matches the `attempt` field returned by the job listing endpoints.
+        attempt; the value matches the `attempt` field returned by the job listing endpoints. Pass `?step=N` to narrow
+        to a single step (using the `number` field from `GET /actions/jobs/{job_id}`), `?q=` to substring-filter lines,
+        and `?format=ndjson` for NDJSON output (one `{time, content}` object per line). When `q` or `format=ndjson` is
+        set the response drops `Accept-Ranges` and does not support `Range:` since the total length isn't known until
+        the scan finishes.
 
         Args:
             owner: owner of the repo
@@ -2277,9 +2344,20 @@ class ReposActionsJobs:
             job_id: ID of the workflow job
             attempt: 1-based attempt number matching the value of `attempt` in the job listing; omit to fetch the latest
                 attempt of the job
+            step: Step number to filter to. Use the `number` field from `GET
+                /repos/{owner}/{repo}/actions/jobs/{job_id}` - 0 is the "Set up job" entry, the last index is the
+                "Complete job" entry, real steps are in between. Returns only that step's slice of the log. Range
+                requests still work over the slice.
+            q: Substring filter applied to each line's content (the part after the timestamp prefix). Plain string match
+                - regex is not supported. Setting `q` drops `Accept-Ranges` and disables `Range:` support; the full
+                filtered body is always returned.
+            qi: Case-insensitive substring match (only meaningful when `q` is set).
+            format: Response shape. `text` (default) returns log content as plaintext lines. `ndjson` returns one
+                `{"time":"...","content":"..."}` object per emitted line, separated by `\n` (content-type
+                `application/x-ndjson`). `format=ndjson` drops `Accept-Ranges` and disables `Range:` support.
 
         Returns:
-            Plaintext log content.
+            Plaintext log content (or NDJSON when `format=ndjson`).
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -2288,10 +2366,35 @@ class ReposActionsJobs:
 
         Operation ID: repoGetActionJobLogs
         """
-        _query: dict[str, object] = {"attempt": attempt}
+        _query: dict[str, object] = {"attempt": attempt, "step": step, "q": q, "qi": qi, "format": format}
 
         _response = self._client._request("GET", f"/repos/{owner}/{repo}/actions/jobs/{job_id}/logs", params=_query)
         return decode(_response, str)
+
+    def rerun(self, owner: str, repo: str, job_id: int) -> None:
+        """
+        Rerun a completed workflow job and its dependent jobs.
+
+        Rerun a particular workflow job and all jobs that depend on it. The workflow job must have completed (succeeded,
+        failed, cancelled or skipped) for the operation to succeed. Otherwise, an error is returned.
+
+        Args:
+            owner: owner of the repo
+            repo: name of the repo
+            job_id: ID of the workflow job
+
+        Returns:
+            No content.
+
+        Raises:
+            BadRequestError: 400. APIError is error format response.
+            ForbiddenError: 403. APIForbiddenError is a forbidden error response.
+            NotFoundError: 404. APINotFound is a not found error response.
+
+        Operation ID: repoRerunActionJob
+        """
+        _response = self._client._request("POST", f"/repos/{owner}/{repo}/actions/jobs/{job_id}/rerun")
+        return decode(_response, None)
 
 
 class AsyncReposActionsJobs:
@@ -2300,13 +2403,55 @@ class AsyncReposActionsJobs:
     def __init__(self, client: _RuntimeAsyncForgejo) -> None:
         self._client = client
 
-    async def logs(self, owner: str, repo: str, job_id: int, *, attempt: int | None = None) -> str:
+    async def get(self, owner: str, repo: str, job_id: int) -> ActionRunJob:
+        """
+        Get a single workflow run job, including its step list.
+
+        Returns the workflow job plus the ordered list of steps that make up its execution. The `number` field on each
+        step is the value accepted by the `?step=` filter on the job-logs endpoint; `number=0` is always "Set up job"
+        and the last index is always "Complete job", with the workflow's real steps in between. A job that has never
+        been picked up by a runner returns the job metadata with `steps` omitted.
+
+        Args:
+            owner: owner of the repo
+            repo: name of the repo
+            job_id: ID of the workflow job
+
+        Returns:
+            ActionRunJob is a single workflow run job.
+
+        Raises:
+            UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
+            ForbiddenError: 403. APIForbiddenError is a forbidden error response.
+            NotFoundError: 404. APINotFound is a not found error response.
+
+        Operation ID: repoGetActionJob
+        """
+        _response = await self._client._request("GET", f"/repos/{owner}/{repo}/actions/jobs/{job_id}")
+        return decode(_response, ActionRunJob)
+
+    async def logs(
+        self,
+        owner: str,
+        repo: str,
+        job_id: int,
+        *,
+        attempt: int | None = None,
+        step: int | None = None,
+        q: str | None = None,
+        qi: bool | None = None,
+        format: Literal["text", "ndjson"] | None = None,
+    ) -> str:
         """
         Download the plaintext logs of an action job.
 
         Returns the plaintext log for the job. By default the log for the most recent attempt is returned
         (ActionRunJob.TaskID tracks the latest task). Pass `?attempt=N` to fetch the log for a specific historical
-        attempt; the value matches the `attempt` field returned by the job listing endpoints.
+        attempt; the value matches the `attempt` field returned by the job listing endpoints. Pass `?step=N` to narrow
+        to a single step (using the `number` field from `GET /actions/jobs/{job_id}`), `?q=` to substring-filter lines,
+        and `?format=ndjson` for NDJSON output (one `{time, content}` object per line). When `q` or `format=ndjson` is
+        set the response drops `Accept-Ranges` and does not support `Range:` since the total length isn't known until
+        the scan finishes.
 
         Args:
             owner: owner of the repo
@@ -2314,9 +2459,20 @@ class AsyncReposActionsJobs:
             job_id: ID of the workflow job
             attempt: 1-based attempt number matching the value of `attempt` in the job listing; omit to fetch the latest
                 attempt of the job
+            step: Step number to filter to. Use the `number` field from `GET
+                /repos/{owner}/{repo}/actions/jobs/{job_id}` - 0 is the "Set up job" entry, the last index is the
+                "Complete job" entry, real steps are in between. Returns only that step's slice of the log. Range
+                requests still work over the slice.
+            q: Substring filter applied to each line's content (the part after the timestamp prefix). Plain string match
+                - regex is not supported. Setting `q` drops `Accept-Ranges` and disables `Range:` support; the full
+                filtered body is always returned.
+            qi: Case-insensitive substring match (only meaningful when `q` is set).
+            format: Response shape. `text` (default) returns log content as plaintext lines. `ndjson` returns one
+                `{"time":"...","content":"..."}` object per emitted line, separated by `\n` (content-type
+                `application/x-ndjson`). `format=ndjson` drops `Accept-Ranges` and disables `Range:` support.
 
         Returns:
-            Plaintext log content.
+            Plaintext log content (or NDJSON when `format=ndjson`).
 
         Raises:
             UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
@@ -2325,12 +2481,37 @@ class AsyncReposActionsJobs:
 
         Operation ID: repoGetActionJobLogs
         """
-        _query: dict[str, object] = {"attempt": attempt}
+        _query: dict[str, object] = {"attempt": attempt, "step": step, "q": q, "qi": qi, "format": format}
 
         _response = await self._client._request(
             "GET", f"/repos/{owner}/{repo}/actions/jobs/{job_id}/logs", params=_query
         )
         return decode(_response, str)
+
+    async def rerun(self, owner: str, repo: str, job_id: int) -> None:
+        """
+        Rerun a completed workflow job and its dependent jobs.
+
+        Rerun a particular workflow job and all jobs that depend on it. The workflow job must have completed (succeeded,
+        failed, cancelled or skipped) for the operation to succeed. Otherwise, an error is returned.
+
+        Args:
+            owner: owner of the repo
+            repo: name of the repo
+            job_id: ID of the workflow job
+
+        Returns:
+            No content.
+
+        Raises:
+            BadRequestError: 400. APIError is error format response.
+            ForbiddenError: 403. APIForbiddenError is a forbidden error response.
+            NotFoundError: 404. APINotFound is a not found error response.
+
+        Operation ID: repoRerunActionJob
+        """
+        _response = await self._client._request("POST", f"/repos/{owner}/{repo}/actions/jobs/{job_id}/rerun")
+        return decode(_response, None)
 
 
 class ReposActionsRunners:
@@ -2391,7 +2572,7 @@ class ReposActionsRunners:
             repo: name of the repo
             description: Description of the runner to register.
             ephemeral: Register as ephemeral runner
-                https://forgejo.org/docs/latest/admin/actions/security/#ephemeral-runner
+                https://forgejo.org/docs/latest/admin/actions/security/#ephemeral-runners
             name: Name of the runner to register. The name of the runner does not have to be unique.
 
         Returns:
@@ -2558,7 +2739,7 @@ class AsyncReposActionsRunners:
             repo: name of the repo
             description: Description of the runner to register.
             ephemeral: Register as ephemeral runner
-                https://forgejo.org/docs/latest/admin/actions/security/#ephemeral-runner
+                https://forgejo.org/docs/latest/admin/actions/security/#ephemeral-runners
             name: Name of the runner to register. The name of the runner does not have to be unique.
 
         Returns:
@@ -2893,6 +3074,31 @@ class ReposActionsRuns:
         _response = self._client._request("GET", f"/repos/{owner}/{repo}/actions/runs/{run_id}/logs")
         return decode(_response, bytes)
 
+    def rerun(self, owner: str, repo: str, run_id: int) -> None:
+        """
+        Rerun a finished (succeeded, failed, cancelled or skipped) workflow run.
+
+        Rerun a particular workflow run. The workflow run must have completed (succeeded, failed, cancelled or skipped)
+        for the operation to succeed. Otherwise, an error is returned.
+
+        Args:
+            owner: owner of the repo
+            repo: name of the repo
+            run_id: ID of the workflow run
+
+        Returns:
+            No content.
+
+        Raises:
+            BadRequestError: 400. APIError is error format response.
+            ForbiddenError: 403. APIForbiddenError is a forbidden error response.
+            NotFoundError: 404. APINotFound is a not found error response.
+
+        Operation ID: RerunActionRun
+        """
+        _response = self._client._request("POST", f"/repos/{owner}/{repo}/actions/runs/{run_id}/rerun")
+        return decode(_response, None)
+
 
 class AsyncReposActionsRuns:
     """The ``repos.actions.runs`` namespace."""
@@ -3119,6 +3325,31 @@ class AsyncReposActionsRuns:
         """
         _response = await self._client._request("GET", f"/repos/{owner}/{repo}/actions/runs/{run_id}/logs")
         return decode(_response, bytes)
+
+    async def rerun(self, owner: str, repo: str, run_id: int) -> None:
+        """
+        Rerun a finished (succeeded, failed, cancelled or skipped) workflow run.
+
+        Rerun a particular workflow run. The workflow run must have completed (succeeded, failed, cancelled or skipped)
+        for the operation to succeed. Otherwise, an error is returned.
+
+        Args:
+            owner: owner of the repo
+            repo: name of the repo
+            run_id: ID of the workflow run
+
+        Returns:
+            No content.
+
+        Raises:
+            BadRequestError: 400. APIError is error format response.
+            ForbiddenError: 403. APIForbiddenError is a forbidden error response.
+            NotFoundError: 404. APINotFound is a not found error response.
+
+        Operation ID: RerunActionRun
+        """
+        _response = await self._client._request("POST", f"/repos/{owner}/{repo}/actions/runs/{run_id}/rerun")
+        return decode(_response, None)
 
 
 class ReposActionsSecrets:
@@ -3599,6 +3830,7 @@ class ReposActionsWorkflows:
             DispatchWorkflowRun is a Workflow Run after dispatching.
 
         Raises:
+            BadRequestError: 400. APIError is error format response.
             NotFoundError: 404. APINotFound is a not found error response.
 
         Operation ID: DispatchWorkflow
@@ -3646,6 +3878,7 @@ class AsyncReposActionsWorkflows:
             DispatchWorkflowRun is a Workflow Run after dispatching.
 
         Raises:
+            BadRequestError: 400. APIError is error format response.
             NotFoundError: 404. APINotFound is a not found error response.
 
         Operation ID: DispatchWorkflow
@@ -3963,7 +4196,7 @@ class ReposBranchProtections:
             block_on_official_review_requests:
             block_on_outdated_branch:
             block_on_rejected_reviews:
-            branch_name: Deprecated: true
+            branch_name:
             dismiss_stale_approvals:
             enable_approvals_whitelist:
             enable_merge_whitelist:
@@ -4287,7 +4520,7 @@ class AsyncReposBranchProtections:
             block_on_official_review_requests:
             block_on_outdated_branch:
             block_on_rejected_reviews:
-            branch_name: Deprecated: true
+            branch_name:
             dismiss_stale_approvals:
             enable_approvals_whitelist:
             enable_merge_whitelist:
@@ -4587,7 +4820,7 @@ class ReposBranches:
             owner: owner of the repo
             repo: name of the repo
             new_branch_name: Name of the branch to create
-            old_branch_name: Deprecated: true Name of the old branch to create from
+            old_branch_name: Name of the old branch to create from
             old_ref_name: Name of the old branch/tag/commit to create from
 
         Returns:
@@ -4729,7 +4962,7 @@ class AsyncReposBranches:
             owner: owner of the repo
             repo: name of the repo
             new_branch_name: Name of the branch to create
-            old_branch_name: Deprecated: true Name of the old branch to create from
+            old_branch_name: Name of the old branch to create from
             old_ref_name: Name of the old branch/tag/commit to create from
 
         Returns:
@@ -7804,6 +8037,7 @@ class ReposIssues:
         self.comments: ReposIssuesComments = ReposIssuesComments(client)
         self.dependencies: ReposIssuesDependencies = ReposIssuesDependencies(client)
         self.labels: ReposIssuesLabels = ReposIssuesLabels(client)
+        self.lock: ReposIssuesLock = ReposIssuesLock(client)
         self.reactions: ReposIssuesReactions = ReposIssuesReactions(client)
         self.stopwatch: ReposIssuesStopwatch = ReposIssuesStopwatch(client)
         self.subscriptions: ReposIssuesSubscriptions = ReposIssuesSubscriptions(client)
@@ -8169,7 +8403,7 @@ class ReposIssues:
         _response = self._client._request("DELETE", f"/repos/{owner}/{repo}/issues/{index}")
         return decode(_response, None)
 
-    def deadline(self, owner: str, repo: str, index: int, *, due_date: datetime) -> IssueDeadline:
+    def deadline(self, owner: str, repo: str, index: int, *, due_date: datetime | None = None) -> IssueDeadline:
         """
         Set an issue deadline. If set to null, the deadline is deleted. If using deadline only the date will be taken
         into account, and time of day ignored.
@@ -8189,9 +8423,10 @@ class ReposIssues:
 
         Operation ID: issueEditIssueDeadline
         """
-        _payload = EditDeadlineOption(
-            due_date=due_date,
-        ).model_dump(mode="json", by_alias=True, exclude_none=True)
+        if due_date is not None:
+            _payload = EditDeadlineOption(due_date=due_date).model_dump(mode="json", by_alias=True, exclude_none=True)
+        else:
+            _payload = None
 
         _response = self._client._request("POST", f"/repos/{owner}/{repo}/issues/{index}/deadline", json=_payload)
         return decode(_response, IssueDeadline)
@@ -8318,6 +8553,7 @@ class AsyncReposIssues:
         self.comments: AsyncReposIssuesComments = AsyncReposIssuesComments(client)
         self.dependencies: AsyncReposIssuesDependencies = AsyncReposIssuesDependencies(client)
         self.labels: AsyncReposIssuesLabels = AsyncReposIssuesLabels(client)
+        self.lock: AsyncReposIssuesLock = AsyncReposIssuesLock(client)
         self.reactions: AsyncReposIssuesReactions = AsyncReposIssuesReactions(client)
         self.stopwatch: AsyncReposIssuesStopwatch = AsyncReposIssuesStopwatch(client)
         self.subscriptions: AsyncReposIssuesSubscriptions = AsyncReposIssuesSubscriptions(client)
@@ -8685,7 +8921,7 @@ class AsyncReposIssues:
         _response = await self._client._request("DELETE", f"/repos/{owner}/{repo}/issues/{index}")
         return decode(_response, None)
 
-    async def deadline(self, owner: str, repo: str, index: int, *, due_date: datetime) -> IssueDeadline:
+    async def deadline(self, owner: str, repo: str, index: int, *, due_date: datetime | None = None) -> IssueDeadline:
         """
         Set an issue deadline. If set to null, the deadline is deleted. If using deadline only the date will be taken
         into account, and time of day ignored.
@@ -8705,9 +8941,10 @@ class AsyncReposIssues:
 
         Operation ID: issueEditIssueDeadline
         """
-        _payload = EditDeadlineOption(
-            due_date=due_date,
-        ).model_dump(mode="json", by_alias=True, exclude_none=True)
+        if due_date is not None:
+            _payload = EditDeadlineOption(due_date=due_date).model_dump(mode="json", by_alias=True, exclude_none=True)
+        else:
+            _payload = None
 
         _response = await self._client._request("POST", f"/repos/{owner}/{repo}/issues/{index}/deadline", json=_payload)
         return decode(_response, IssueDeadline)
@@ -10969,6 +11206,120 @@ class AsyncReposIssuesLabels:
         _response = await self._client._request(
             "DELETE", f"/repos/{owner}/{repo}/issues/{index}/labels/{identifier}", json=_payload
         )
+        return decode(_response, None)
+
+
+class ReposIssuesLock:
+    """The ``repos.issues.lock`` namespace."""
+
+    def __init__(self, client: _RuntimeForgejo) -> None:
+        self._client = client
+
+    def update(self, owner: str, repo: str, index: int, *, reason: str | None = None) -> None:
+        """
+        Lock an issue.
+
+        Args:
+            owner: owner of the repo
+            repo: name of the repo
+            index: index of the issue to lock
+            reason:
+
+        Returns:
+            No content.
+
+        Raises:
+            ForbiddenError: 403. APIForbiddenError is a forbidden error response.
+            NotFoundError: 404. APINotFound is a not found error response.
+            ConflictError: 409. APIConflict is a conflict empty response.
+
+        Operation ID: lockIssue
+        """
+        if reason is not None:
+            _payload = IssueLockOption(reason=reason).model_dump(mode="json", by_alias=True, exclude_none=True)
+        else:
+            _payload = None
+
+        _response = self._client._request("PUT", f"/repos/{owner}/{repo}/issues/{index}/lock", json=_payload)
+        return decode(_response, None)
+
+    def delete(self, owner: str, repo: str, index: int) -> None:
+        """
+        Unlock an issue.
+
+        Args:
+            owner: owner of the repo
+            repo: name of the repo
+            index: index of the issue to unlock
+
+        Returns:
+            No content.
+
+        Raises:
+            ForbiddenError: 403. APIForbiddenError is a forbidden error response.
+            NotFoundError: 404. APINotFound is a not found error response.
+            ConflictError: 409. APIConflict is a conflict empty response.
+
+        Operation ID: unlockIssue
+        """
+        _response = self._client._request("DELETE", f"/repos/{owner}/{repo}/issues/{index}/lock")
+        return decode(_response, None)
+
+
+class AsyncReposIssuesLock:
+    """The ``repos.issues.lock`` namespace."""
+
+    def __init__(self, client: _RuntimeAsyncForgejo) -> None:
+        self._client = client
+
+    async def update(self, owner: str, repo: str, index: int, *, reason: str | None = None) -> None:
+        """
+        Lock an issue.
+
+        Args:
+            owner: owner of the repo
+            repo: name of the repo
+            index: index of the issue to lock
+            reason:
+
+        Returns:
+            No content.
+
+        Raises:
+            ForbiddenError: 403. APIForbiddenError is a forbidden error response.
+            NotFoundError: 404. APINotFound is a not found error response.
+            ConflictError: 409. APIConflict is a conflict empty response.
+
+        Operation ID: lockIssue
+        """
+        if reason is not None:
+            _payload = IssueLockOption(reason=reason).model_dump(mode="json", by_alias=True, exclude_none=True)
+        else:
+            _payload = None
+
+        _response = await self._client._request("PUT", f"/repos/{owner}/{repo}/issues/{index}/lock", json=_payload)
+        return decode(_response, None)
+
+    async def delete(self, owner: str, repo: str, index: int) -> None:
+        """
+        Unlock an issue.
+
+        Args:
+            owner: owner of the repo
+            repo: name of the repo
+            index: index of the issue to unlock
+
+        Returns:
+            No content.
+
+        Raises:
+            ForbiddenError: 403. APIForbiddenError is a forbidden error response.
+            NotFoundError: 404. APINotFound is a not found error response.
+            ConflictError: 409. APIConflict is a conflict empty response.
+
+        Operation ID: unlockIssue
+        """
+        _response = await self._client._request("DELETE", f"/repos/{owner}/{repo}/issues/{index}/lock")
         return decode(_response, None)
 
 

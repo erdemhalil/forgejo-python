@@ -5,7 +5,8 @@ a session-scoped Forgejo container, readiness polling, admin/token seeding via
 the ``forgejo admin`` CLI, and a lazily-seeded :class:`Seed` used by the smoke
 registry and the scenario suite.
 
-Forgejo 16 runtime notes discovered by this suite:
+Forgejo runtime notes discovered by this suite (observed on Forgejo 16;
+re-verify against 17 when the container suite next runs):
 
 - Empty list responses are sometimes JSON ``null`` instead of ``[]``
   (issue/comment reactions, issue templates, some Actions job lists); pyfj
@@ -54,8 +55,8 @@ if TYPE_CHECKING:
 
 T = TypeVar("T")
 
-DEFAULT_IMAGE = "codeberg.org/forgejo/forgejo:16"
-MIRROR_IMAGE = "data.forgejo.org/forgejo/forgejo:16"
+DEFAULT_IMAGE = "codeberg.org/forgejo/forgejo:17"
+MIRROR_IMAGE = "data.forgejo.org/forgejo/forgejo:17"
 CONTAINER_PORT = 3000
 READY_TIMEOUT_SECONDS = 240.0
 READY_POLL_INTERVAL = 0.25
@@ -1047,11 +1048,18 @@ class Seed:
         cached = self._cache_get(cache_key)
         if cached is not None:
             return cast("int", cached)
-        application = self.admin.user.applications.oauth2.create(
-            name=self.name("oauth", key),
+        name = self.name("oauth", key)
+        # Forgejo 17 stopped returning the created application; list and match.
+        self.admin.user.applications.oauth2.create(
+            name=name,
             redirect_uris=["http://127.0.0.1:1/callback"],
             confidential_client=True,
         )
+        application = next(
+            (app for app in self.admin.user.applications.oauth2.list() if app.name == name),
+            None,
+        )
+        assert application is not None
         assert application.id is not None
         return self._cache_put(cache_key, application.id)
 

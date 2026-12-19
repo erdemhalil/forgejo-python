@@ -290,8 +290,8 @@ def test_real_spec_top_level_counts(real_naming: Naming) -> None:
     for endpoint in real_naming.endpoints:
         counts[endpoint.namespace[0]] = counts.get(endpoint.namespace[0], 0) + 1
     assert counts == {
-        "repos": 264,
-        "user": 66,
+        "repos": 269,
+        "user": 67,
         "users": 17,
         "orgs": 53,
         "teams": 12,
@@ -302,9 +302,9 @@ def test_real_spec_top_level_counts(real_naming: Naming) -> None:
         "activitypub": 11,
         "misc": 16,
     }
-    assert len(real_naming.endpoints) == 505
+    assert len(real_naming.endpoints) == 511
     assert len(real_naming.exclusions) == 1
-    assert len(real_naming.endpoints) + len(real_naming.exclusions) == 506
+    assert len(real_naming.endpoints) + len(real_naming.exclusions) == 512
 
 
 def test_real_spec_worked_examples(real_naming: Naming) -> None:

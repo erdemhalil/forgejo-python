@@ -4,7 +4,7 @@ description: Reach endpoints newer than the vendored Spec with raw client.reques
 
 # Escape hatch
 
-The generated surface tracks the vendored Forgejo 16 Spec. When an endpoint is newer than the Spec — or you need the raw response for another reason — `client.request(...)` sends it and hands you the `httpx2.Response`.
+The generated surface tracks the vendored Forgejo 17 Spec. When an endpoint is newer than the Spec — or you need the raw response for another reason — `client.request(...)` sends it and hands you the `httpx2.Response`.
 
 ## Raw requests
 

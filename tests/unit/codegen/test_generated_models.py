@@ -55,8 +55,8 @@ def _models_dir(repo_root: Path) -> Path:
 
 
 def test_all_definitions_are_emitted(real_ir: IR, repo_root: Path) -> None:
-    assert len(real_ir.definitions) == 246
-    assert len(real_ir.types) == 249  # 246 definitions + 3 inline response models
+    assert len(real_ir.definitions) == 248
+    assert len(real_ir.types) == 251  # 248 definitions + 3 inline response models
     committed = {path.stem for path in _models_dir(repo_root).glob("*.py")}
     assert committed == {type_def.module for type_def in real_ir.types} | {"__init__"}
 
@@ -140,7 +140,7 @@ def test_committed_init_reexports_every_generated_type(real_ir: IR, repo_root: P
 
 
 def test_models_import_and_parse_fixtures() -> None:
-    assert len(models.__all__) == 267
+    assert len(models.__all__) == 269
 
     repository = models.Repository.model_validate(
         {

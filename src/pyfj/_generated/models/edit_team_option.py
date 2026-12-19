@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from enum import StrEnum
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class EditTeamOptionPermission(StrEnum):
@@ -23,5 +23,8 @@ class EditTeamOption(BaseModel):
     includes_all_repositories: bool | None = None
     name: str
     permission: EditTeamOptionPermission | None = None
-    units: list[str] | None = None
+    units: list[str] | None = Field(
+        default=None,
+        description="Deprecated: This variable should be replaced by UnitsMap and will be dropped in later versions.",
+    )
     units_map: dict[str, str] | None = None

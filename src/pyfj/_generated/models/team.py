@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from enum import StrEnum
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from pyfj._generated.models.organization import Organization
 
@@ -29,5 +29,8 @@ class Team(BaseModel):
     name: str | None = None
     organization: Organization | None = None
     permission: TeamPermission | None = None
-    units: list[str] | None = None
+    units: list[str] | None = Field(
+        default=None,
+        description="Deprecated: This variable should be replaced by UnitsMap and will be dropped in later versions.",
+    )
     units_map: dict[str, str] | None = None

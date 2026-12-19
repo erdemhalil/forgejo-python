@@ -13,4 +13,4 @@ Import from `pyfj` or `pyfj.models` as `OAuth2Application`.
 
 | Namespace | Operations |
 |---|---|
-| [`user.applications.oauth2`](../namespaces/user/applications/oauth2/index.md) | [`create`](../namespaces/user/applications/oauth2/index.md#pyfj._generated.api.user.UserApplicationsOauth2.create) · [`get`](../namespaces/user/applications/oauth2/index.md#pyfj._generated.api.user.UserApplicationsOauth2.get) · [`list`](../namespaces/user/applications/oauth2/index.md#pyfj._generated.api.user.UserApplicationsOauth2.list) · [`update`](../namespaces/user/applications/oauth2/index.md#pyfj._generated.api.user.UserApplicationsOauth2.update) |
+| [`user.applications.oauth2`](../namespaces/user/applications/oauth2/index.md) | [`list`](../namespaces/user/applications/oauth2/index.md#pyfj._generated.api.user.UserApplicationsOauth2.list) |

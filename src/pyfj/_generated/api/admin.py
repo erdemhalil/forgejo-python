@@ -186,7 +186,7 @@ class AdminActionsRunners:
         Args:
             description: Description of the runner to register.
             ephemeral: Register as ephemeral runner
-                https://forgejo.org/docs/latest/admin/actions/security/#ephemeral-runner
+                https://forgejo.org/docs/latest/admin/actions/security/#ephemeral-runners
             name: Name of the runner to register. The name of the runner does not have to be unique.
 
         Returns:
@@ -337,7 +337,7 @@ class AsyncAdminActionsRunners:
         Args:
             description: Description of the runner to register.
             ephemeral: Register as ephemeral runner
-                https://forgejo.org/docs/latest/admin/actions/security/#ephemeral-runner
+                https://forgejo.org/docs/latest/admin/actions/security/#ephemeral-runners
             name: Name of the runner to register. The name of the runner does not have to be unique.
 
         Returns:
@@ -1915,7 +1915,7 @@ class AdminUsers:
         self,
         *,
         created_at: datetime | None = None,
-        email: str,
+        email: str | None = None,
         full_name: str | None = None,
         login_name: str | None = None,
         must_change_password: bool | None = None,
@@ -2297,7 +2297,7 @@ class AsyncAdminUsers:
         self,
         *,
         created_at: datetime | None = None,
-        email: str,
+        email: str | None = None,
         full_name: str | None = None,
         login_name: str | None = None,
         must_change_password: bool | None = None,
@@ -2981,7 +2981,7 @@ class AdminUsersTokens:
         name: str,
         repositories: builtins.list[RepoTargetOption] | None = None,
         scopes: builtins.list[str] | None = None,
-    ) -> AccessToken:
+    ) -> None:
         """
         Create an access token for the specified user.
 
@@ -2992,7 +2992,7 @@ class AdminUsersTokens:
             scopes:
 
         Returns:
-            AccessToken represents an API access token.
+            No content.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -3008,7 +3008,7 @@ class AdminUsersTokens:
         ).model_dump(mode="json", by_alias=True, exclude_none=True)
 
         _response = self._client._request("POST", f"/admin/users/{username}/tokens", json=_payload)
-        return decode(_response, AccessToken)
+        return decode(_response, None)
 
     def delete(self, username: str, token: str) -> None:
         """
@@ -3073,7 +3073,7 @@ class AsyncAdminUsersTokens:
         name: str,
         repositories: builtins.list[RepoTargetOption] | None = None,
         scopes: builtins.list[str] | None = None,
-    ) -> AccessToken:
+    ) -> None:
         """
         Create an access token for the specified user.
 
@@ -3084,7 +3084,7 @@ class AsyncAdminUsersTokens:
             scopes:
 
         Returns:
-            AccessToken represents an API access token.
+            No content.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -3100,7 +3100,7 @@ class AsyncAdminUsersTokens:
         ).model_dump(mode="json", by_alias=True, exclude_none=True)
 
         _response = await self._client._request("POST", f"/admin/users/{username}/tokens", json=_payload)
-        return decode(_response, AccessToken)
+        return decode(_response, None)
 
     async def delete(self, username: str, token: str) -> None:
         """

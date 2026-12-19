@@ -12,4 +12,4 @@ class EditDeadlineOption(BaseModel):
 
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
-    due_date: datetime
+    due_date: datetime | None = None

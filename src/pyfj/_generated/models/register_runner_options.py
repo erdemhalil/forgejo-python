@@ -14,7 +14,7 @@ class RegisterRunnerOptions(BaseModel):
     ephemeral: bool | None = Field(
         default=None,
         description=(
-            "Register as ephemeral runner https://forgejo.org/docs/latest/admin/actions/security/#ephemeral-runner"
+            "Register as ephemeral runner https://forgejo.org/docs/latest/admin/actions/security/#ephemeral-runners"
         ),
     )
     name: str = Field(description="Name of the runner to register. The name of the runner does not have to be unique.")

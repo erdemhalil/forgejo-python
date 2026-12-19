@@ -26,8 +26,8 @@ SPEC_PATH = REPO_ROOT / "spec" / "openapi.json"
 EXCLUSIONS_PATH = REPO_ROOT / "codegen" / "registry.toml"
 SKIPS_PATH = Path(__file__).with_name("skips.toml")
 
-EXPECTED_SPEC_OPERATIONS = 506
-EXPECTED_GENERATED_OPERATIONS = 505
+EXPECTED_SPEC_OPERATIONS = 512
+EXPECTED_GENERATED_OPERATIONS = 511
 EXPECTED_EXCLUSIONS = frozenset({"getActionsRun"})
 
 _HTTP_METHODS = ("get", "post", "put", "patch", "delete")

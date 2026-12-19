@@ -27,7 +27,7 @@ with Forgejo("https://codeberg.org", token="...") as client:
 
 ## What it is
 
-- **Complete**: every operation in the Forgejo 16 API is callable, generated from a vendored spec.
+- **Complete**: every operation in the Forgejo 17 API is callable, generated from a vendored spec.
 - **Typed**: pydantic v2 models for every schema, annotations everywhere, `py.typed`.
 - **Dual**: `Forgejo` (sync) and `AsyncForgejo` (async) over httpx2, identical surfaces.
 - **Ergonomic**: resource namespaces (`client.repos.issues.create(...)`), keyword arguments, lazy `Paginated[T]` lists, typed exceptions.

@@ -626,7 +626,7 @@ class OrgsActionsRunners:
             org: name of the organization
             description: Description of the runner to register.
             ephemeral: Register as ephemeral runner
-                https://forgejo.org/docs/latest/admin/actions/security/#ephemeral-runner
+                https://forgejo.org/docs/latest/admin/actions/security/#ephemeral-runners
             name: Name of the runner to register. The name of the runner does not have to be unique.
 
         Returns:
@@ -785,7 +785,7 @@ class AsyncOrgsActionsRunners:
             org: name of the organization
             description: Description of the runner to register.
             ephemeral: Register as ephemeral runner
-                https://forgejo.org/docs/latest/admin/actions/security/#ephemeral-runner
+                https://forgejo.org/docs/latest/admin/actions/security/#ephemeral-runners
             name: Name of the runner to register. The name of the runner does not have to be unique.
 
         Returns:
@@ -2889,7 +2889,7 @@ class OrgsTeams:
             includes_all_repositories:
             name:
             permission:
-            units:
+            units: Deprecated: This variable should be replaced by UnitsMap and will be dropped in later versions.
             units_map:
 
         Returns:
@@ -2994,7 +2994,7 @@ class AsyncOrgsTeams:
             includes_all_repositories:
             name:
             permission:
-            units:
+            units: Deprecated: This variable should be replaced by UnitsMap and will be dropped in later versions.
             units_map:
 
         Returns:

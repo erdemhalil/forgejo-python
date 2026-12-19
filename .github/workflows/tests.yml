@@ -43,8 +43,8 @@ jobs:
 
       - name: Pre-pull the Forgejo image
         run: |
-          docker pull "${PYFJ_TEST_IMAGE:-codeberg.org/forgejo/forgejo:16}" \
-            || docker pull data.forgejo.org/forgejo/forgejo:16
+          docker pull "${PYFJ_TEST_IMAGE:-codeberg.org/forgejo/forgejo:17}" \
+            || docker pull data.forgejo.org/forgejo/forgejo:17
 
       - name: Run integration tests
         run: uv run pytest -m integration
