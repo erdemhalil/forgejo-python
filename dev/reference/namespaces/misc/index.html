@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -13,6 +15,8 @@
         <link rel="canonical" href="https://erdemhalil.github.io/forgejo-python/dev/reference/namespaces/misc/">
       
       
+      
+      
         <link rel="prev" href="../admin/users/tokens/">
       
       
@@ -23,7 +27,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.svg">
-      <meta name="generator" content="zensical-0.0.62">
+      <meta name="generator" content="zensical-0.1.7">
     
     
       
@@ -34,12 +38,13 @@
       
         
       
-      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.ce62732f.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.eb881c21.min.css">
       
         
           
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.812a03bb.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -58,7 +63,7 @@
       
     
     
-    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -79,14 +84,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer" aria-label="Navigation"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#misc" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -109,9 +111,10 @@
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-braces" viewBox="0 0 24 24"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>
 
     </a>
-    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+    <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -173,9 +176,10 @@
     
       
       
-        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+        <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
         <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
   <button type="button" class="md-search__button">
@@ -447,20 +451,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   API reference
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -484,10 +489,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -511,10 +516,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -587,20 +592,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5_4">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5_4">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Namespaces
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -658,10 +664,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -729,10 +735,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -797,20 +803,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5_4_4">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5_4_4">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Misc
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -864,10 +871,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -921,10 +928,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -974,10 +981,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1027,10 +1034,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1080,10 +1087,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1133,10 +1140,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1186,18 +1193,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1251,10 +1259,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1326,10 +1334,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1379,10 +1387,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1502,10 +1510,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1555,10 +1563,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1616,10 +1624,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1697,10 +1705,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1760,18 +1768,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1821,10 +1830,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -2419,8 +2429,10 @@
 
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
+
   
   
     
@@ -2428,7 +2440,10 @@
     
     <a href="https://github.com/erdemhalil/forgejo-python/raw/main/docs/reference/namespaces/misc/index.md" title="View source of this page" class="md-content__button md-icon">
       
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-code-2" viewBox="0 0 24 24"><path d="M4 12.15V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3.35"/><path d="M14 2v5a1 1 0 0 0 1 1h5M5 16l-3 3 3 3M9 22l3-3-3-3"/></svg>
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-code-2" viewBox="0 0 24 24"><path d="M4 12.15V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3.35"/><path d="M14 2v5a1 1 0 0 0 1 1h5M5 16l-3 3 3 3M9 22l3-3-3-3"/></svg>
+      </span>
+      <span class="md-visually-hidden">View source of this page</span>
     </a>
   
 
@@ -2484,7 +2499,7 @@
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">gitignore</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;MiscGitignore&lt;/span&gt;" href="gitignore/#pyfj._generated.api.misc.MiscGitignore">MiscGitignore</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;MiscGitignore&lt;/span&gt;" href="gitignore/#pyfj._generated.api.misc.MiscGitignore">MiscGitignore</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.Misc(client)">client</span></span><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">gitignore</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="MiscGitignore (pyfj._generated.api.misc.MiscGitignore)" href="gitignore/#pyfj._generated.api.misc.MiscGitignore">MiscGitignore</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="MiscGitignore (pyfj._generated.api.misc.MiscGitignore)" href="gitignore/#pyfj._generated.api.misc.MiscGitignore">MiscGitignore</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.Misc(client)">client</span></span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2502,7 +2517,7 @@
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">label</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;MiscLabel&lt;/span&gt;" href="label/#pyfj._generated.api.misc.MiscLabel">MiscLabel</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;MiscLabel&lt;/span&gt;" href="label/#pyfj._generated.api.misc.MiscLabel">MiscLabel</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.Misc(client)">client</span></span><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">label</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="MiscLabel (pyfj._generated.api.misc.MiscLabel)" href="label/#pyfj._generated.api.misc.MiscLabel">MiscLabel</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="MiscLabel (pyfj._generated.api.misc.MiscLabel)" href="label/#pyfj._generated.api.misc.MiscLabel">MiscLabel</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.Misc(client)">client</span></span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2520,7 +2535,7 @@
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">licenses</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;MiscLicenses&lt;/span&gt;" href="licenses/#pyfj._generated.api.misc.MiscLicenses">MiscLicenses</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;MiscLicenses&lt;/span&gt;" href="licenses/#pyfj._generated.api.misc.MiscLicenses">MiscLicenses</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.Misc(client)">client</span></span><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">licenses</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="MiscLicenses (pyfj._generated.api.misc.MiscLicenses)" href="licenses/#pyfj._generated.api.misc.MiscLicenses">MiscLicenses</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="MiscLicenses (pyfj._generated.api.misc.MiscLicenses)" href="licenses/#pyfj._generated.api.misc.MiscLicenses">MiscLicenses</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.Misc(client)">client</span></span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2538,7 +2553,7 @@
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">markdown</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;MiscMarkdown&lt;/span&gt;" href="markdown/#pyfj._generated.api.misc.MiscMarkdown">MiscMarkdown</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;MiscMarkdown&lt;/span&gt;" href="markdown/#pyfj._generated.api.misc.MiscMarkdown">MiscMarkdown</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.Misc(client)">client</span></span><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">markdown</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="MiscMarkdown (pyfj._generated.api.misc.MiscMarkdown)" href="markdown/#pyfj._generated.api.misc.MiscMarkdown">MiscMarkdown</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="MiscMarkdown (pyfj._generated.api.misc.MiscMarkdown)" href="markdown/#pyfj._generated.api.misc.MiscMarkdown">MiscMarkdown</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.Misc(client)">client</span></span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2556,7 +2571,7 @@
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">org</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;MiscOrg&lt;/span&gt;" href="org/#pyfj._generated.api.misc.MiscOrg">MiscOrg</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;MiscOrg&lt;/span&gt;" href="org/#pyfj._generated.api.misc.MiscOrg">MiscOrg</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.Misc(client)">client</span></span><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">org</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="MiscOrg (pyfj._generated.api.misc.MiscOrg)" href="org/#pyfj._generated.api.misc.MiscOrg">MiscOrg</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="MiscOrg (pyfj._generated.api.misc.MiscOrg)" href="org/#pyfj._generated.api.misc.MiscOrg">MiscOrg</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.Misc(client)">client</span></span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2574,7 +2589,7 @@
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">repositories</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;MiscRepositories&lt;/span&gt;" href="repositories/#pyfj._generated.api.misc.MiscRepositories">MiscRepositories</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;MiscRepositories&lt;/span&gt;" href="repositories/#pyfj._generated.api.misc.MiscRepositories">MiscRepositories</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.Misc(client)">client</span></span><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">repositories</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="MiscRepositories (pyfj._generated.api.misc.MiscRepositories)" href="repositories/#pyfj._generated.api.misc.MiscRepositories">MiscRepositories</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="MiscRepositories (pyfj._generated.api.misc.MiscRepositories)" href="repositories/#pyfj._generated.api.misc.MiscRepositories">MiscRepositories</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.Misc(client)">client</span></span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2592,7 +2607,7 @@
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">topics</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;MiscTopics&lt;/span&gt;" href="topics/#pyfj._generated.api.misc.MiscTopics">MiscTopics</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;MiscTopics&lt;/span&gt;" href="topics/#pyfj._generated.api.misc.MiscTopics">MiscTopics</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.Misc(client)">client</span></span><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">topics</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="MiscTopics (pyfj._generated.api.misc.MiscTopics)" href="topics/#pyfj._generated.api.misc.MiscTopics">MiscTopics</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="MiscTopics (pyfj._generated.api.misc.MiscTopics)" href="topics/#pyfj._generated.api.misc.MiscTopics">MiscTopics</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.Misc(client)">client</span></span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2773,7 +2788,7 @@
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;UnprocessableEntityError&lt;/span&gt;" href="../../runtime/#pyfj.UnprocessableEntityError">UnprocessableEntityError</a></code>
+                  <code><a class="autorefs autorefs-internal" title="UnprocessableEntityError (pyfj._runtime.UnprocessableEntityError)" href="../../runtime/#pyfj.UnprocessableEntityError">UnprocessableEntityError</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2800,7 +2815,7 @@
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">nodeinfo</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;NodeInfo&lt;/span&gt;" href="../../models/node_info/#pyfj._generated.models.node_info.NodeInfo">NodeInfo</a></span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">nodeinfo</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="NodeInfo (pyfj._generated.models.node_info.NodeInfo)" href="../../models/node_info/#pyfj._generated.models.node_info.NodeInfo">NodeInfo</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2819,7 +2834,7 @@
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;NodeInfo&lt;/span&gt;" href="../../models/node_info/#pyfj._generated.models.node_info.NodeInfo">NodeInfo</a></code>
+                  <code><a class="autorefs autorefs-internal" title="NodeInfo (pyfj._generated.models.node_info.NodeInfo)" href="../../models/node_info/#pyfj._generated.models.node_info.NodeInfo">NodeInfo</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2930,7 +2945,7 @@
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;NotFoundError&lt;/span&gt;" href="../../runtime/#pyfj.NotFoundError">NotFoundError</a></code>
+                  <code><a class="autorefs autorefs-internal" title="NotFoundError (pyfj._runtime.NotFoundError)" href="../../runtime/#pyfj.NotFoundError">NotFoundError</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2957,7 +2972,7 @@
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">version</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;ServerVersion&lt;/span&gt;" href="../../models/server_version/#pyfj._generated.models.server_version.ServerVersion">ServerVersion</a></span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">version</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="ServerVersion (pyfj._generated.models.server_version.ServerVersion)" href="../../models/server_version/#pyfj._generated.models.server_version.ServerVersion">ServerVersion</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2976,7 +2991,7 @@
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;ServerVersion&lt;/span&gt;" href="../../models/server_version/#pyfj._generated.models.server_version.ServerVersion">ServerVersion</a></code>
+                  <code><a class="autorefs autorefs-internal" title="ServerVersion (pyfj._generated.models.server_version.ServerVersion)" href="../../models/server_version/#pyfj._generated.models.server_version.ServerVersion">ServerVersion</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3047,7 +3062,7 @@
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">gitignore</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;AsyncMiscGitignore&lt;/span&gt;" href="gitignore/#pyfj._generated.api.misc.AsyncMiscGitignore">AsyncMiscGitignore</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;AsyncMiscGitignore&lt;/span&gt;" href="gitignore/#pyfj._generated.api.misc.AsyncMiscGitignore">AsyncMiscGitignore</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.AsyncMisc(client)">client</span></span><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">gitignore</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="AsyncMiscGitignore (pyfj._generated.api.misc.AsyncMiscGitignore)" href="gitignore/#pyfj._generated.api.misc.AsyncMiscGitignore">AsyncMiscGitignore</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="AsyncMiscGitignore (pyfj._generated.api.misc.AsyncMiscGitignore)" href="gitignore/#pyfj._generated.api.misc.AsyncMiscGitignore">AsyncMiscGitignore</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.AsyncMisc(client)">client</span></span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -3065,7 +3080,7 @@
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">label</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;AsyncMiscLabel&lt;/span&gt;" href="label/#pyfj._generated.api.misc.AsyncMiscLabel">AsyncMiscLabel</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;AsyncMiscLabel&lt;/span&gt;" href="label/#pyfj._generated.api.misc.AsyncMiscLabel">AsyncMiscLabel</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.AsyncMisc(client)">client</span></span><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">label</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="AsyncMiscLabel (pyfj._generated.api.misc.AsyncMiscLabel)" href="label/#pyfj._generated.api.misc.AsyncMiscLabel">AsyncMiscLabel</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="AsyncMiscLabel (pyfj._generated.api.misc.AsyncMiscLabel)" href="label/#pyfj._generated.api.misc.AsyncMiscLabel">AsyncMiscLabel</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.AsyncMisc(client)">client</span></span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -3083,7 +3098,7 @@
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">licenses</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;AsyncMiscLicenses&lt;/span&gt;" href="licenses/#pyfj._generated.api.misc.AsyncMiscLicenses">AsyncMiscLicenses</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;AsyncMiscLicenses&lt;/span&gt;" href="licenses/#pyfj._generated.api.misc.AsyncMiscLicenses">AsyncMiscLicenses</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.AsyncMisc(client)">client</span></span><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">licenses</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="AsyncMiscLicenses (pyfj._generated.api.misc.AsyncMiscLicenses)" href="licenses/#pyfj._generated.api.misc.AsyncMiscLicenses">AsyncMiscLicenses</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="AsyncMiscLicenses (pyfj._generated.api.misc.AsyncMiscLicenses)" href="licenses/#pyfj._generated.api.misc.AsyncMiscLicenses">AsyncMiscLicenses</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.AsyncMisc(client)">client</span></span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -3101,7 +3116,7 @@
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">markdown</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;AsyncMiscMarkdown&lt;/span&gt;" href="markdown/#pyfj._generated.api.misc.AsyncMiscMarkdown">AsyncMiscMarkdown</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;AsyncMiscMarkdown&lt;/span&gt;" href="markdown/#pyfj._generated.api.misc.AsyncMiscMarkdown">AsyncMiscMarkdown</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.AsyncMisc(client)">client</span></span><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">markdown</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="AsyncMiscMarkdown (pyfj._generated.api.misc.AsyncMiscMarkdown)" href="markdown/#pyfj._generated.api.misc.AsyncMiscMarkdown">AsyncMiscMarkdown</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="AsyncMiscMarkdown (pyfj._generated.api.misc.AsyncMiscMarkdown)" href="markdown/#pyfj._generated.api.misc.AsyncMiscMarkdown">AsyncMiscMarkdown</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.AsyncMisc(client)">client</span></span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -3119,7 +3134,7 @@
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">org</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;AsyncMiscOrg&lt;/span&gt;" href="org/#pyfj._generated.api.misc.AsyncMiscOrg">AsyncMiscOrg</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;AsyncMiscOrg&lt;/span&gt;" href="org/#pyfj._generated.api.misc.AsyncMiscOrg">AsyncMiscOrg</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.AsyncMisc(client)">client</span></span><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">org</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="AsyncMiscOrg (pyfj._generated.api.misc.AsyncMiscOrg)" href="org/#pyfj._generated.api.misc.AsyncMiscOrg">AsyncMiscOrg</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="AsyncMiscOrg (pyfj._generated.api.misc.AsyncMiscOrg)" href="org/#pyfj._generated.api.misc.AsyncMiscOrg">AsyncMiscOrg</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.AsyncMisc(client)">client</span></span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -3137,7 +3152,7 @@
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">repositories</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;AsyncMiscRepositories&lt;/span&gt;" href="repositories/#pyfj._generated.api.misc.AsyncMiscRepositories">AsyncMiscRepositories</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;AsyncMiscRepositories&lt;/span&gt;" href="repositories/#pyfj._generated.api.misc.AsyncMiscRepositories">AsyncMiscRepositories</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.AsyncMisc(client)">client</span></span><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">repositories</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="AsyncMiscRepositories (pyfj._generated.api.misc.AsyncMiscRepositories)" href="repositories/#pyfj._generated.api.misc.AsyncMiscRepositories">AsyncMiscRepositories</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="AsyncMiscRepositories (pyfj._generated.api.misc.AsyncMiscRepositories)" href="repositories/#pyfj._generated.api.misc.AsyncMiscRepositories">AsyncMiscRepositories</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.AsyncMisc(client)">client</span></span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -3155,7 +3170,7 @@
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="n">topics</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;AsyncMiscTopics&lt;/span&gt;" href="topics/#pyfj._generated.api.misc.AsyncMiscTopics">AsyncMiscTopics</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;AsyncMiscTopics&lt;/span&gt;" href="topics/#pyfj._generated.api.misc.AsyncMiscTopics">AsyncMiscTopics</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.AsyncMisc(client)">client</span></span><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">topics</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="AsyncMiscTopics (pyfj._generated.api.misc.AsyncMiscTopics)" href="topics/#pyfj._generated.api.misc.AsyncMiscTopics">AsyncMiscTopics</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="AsyncMiscTopics (pyfj._generated.api.misc.AsyncMiscTopics)" href="topics/#pyfj._generated.api.misc.AsyncMiscTopics">AsyncMiscTopics</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.misc.AsyncMisc(client)">client</span></span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -3336,7 +3351,7 @@
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;UnprocessableEntityError&lt;/span&gt;" href="../../runtime/#pyfj.UnprocessableEntityError">UnprocessableEntityError</a></code>
+                  <code><a class="autorefs autorefs-internal" title="UnprocessableEntityError (pyfj._runtime.UnprocessableEntityError)" href="../../runtime/#pyfj.UnprocessableEntityError">UnprocessableEntityError</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3363,7 +3378,7 @@
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">nodeinfo</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;NodeInfo&lt;/span&gt;" href="../../models/node_info/#pyfj._generated.models.node_info.NodeInfo">NodeInfo</a></span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">nodeinfo</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="NodeInfo (pyfj._generated.models.node_info.NodeInfo)" href="../../models/node_info/#pyfj._generated.models.node_info.NodeInfo">NodeInfo</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -3382,7 +3397,7 @@
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;NodeInfo&lt;/span&gt;" href="../../models/node_info/#pyfj._generated.models.node_info.NodeInfo">NodeInfo</a></code>
+                  <code><a class="autorefs autorefs-internal" title="NodeInfo (pyfj._generated.models.node_info.NodeInfo)" href="../../models/node_info/#pyfj._generated.models.node_info.NodeInfo">NodeInfo</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3493,7 +3508,7 @@
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;NotFoundError&lt;/span&gt;" href="../../runtime/#pyfj.NotFoundError">NotFoundError</a></code>
+                  <code><a class="autorefs autorefs-internal" title="NotFoundError (pyfj._runtime.NotFoundError)" href="../../runtime/#pyfj.NotFoundError">NotFoundError</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3520,7 +3535,7 @@
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">version</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;ServerVersion&lt;/span&gt;" href="../../models/server_version/#pyfj._generated.models.server_version.ServerVersion">ServerVersion</a></span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">version</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="ServerVersion (pyfj._generated.models.server_version.ServerVersion)" href="../../models/server_version/#pyfj._generated.models.server_version.ServerVersion">ServerVersion</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -3539,7 +3554,7 @@
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;ServerVersion&lt;/span&gt;" href="../../models/server_version/#pyfj._generated.models.server_version.ServerVersion">ServerVersion</a></code>
+                  <code><a class="autorefs autorefs-internal" title="ServerVersion (pyfj._generated.models.server_version.ServerVersion)" href="../../models/server_version/#pyfj._generated.models.server_version.ServerVersion">ServerVersion</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3663,7 +3678,7 @@
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
@@ -3675,10 +3690,11 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["content.action.view","content.code.copy","content.tabs.link","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.prune","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../../assets/javascripts/workers/search.7d14d953.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["content.action.view","content.code.copy","content.tabs.link","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.prune","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.8dcc8e9c.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      
       
     
   </body>
