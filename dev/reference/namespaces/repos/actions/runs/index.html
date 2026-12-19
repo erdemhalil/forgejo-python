@@ -2379,6 +2379,8 @@
       
         
       
+        
+      
     
     
     
@@ -3936,6 +3938,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#pyfj._generated.api.repos.ReposActionsRuns.rerun" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        rerun
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4024,6 +4037,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         logs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pyfj._generated.api.repos.AsyncReposActionsRuns.rerun" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        rerun
       </span>
     </span>
   </a>
@@ -5644,6 +5668,164 @@ attempt of one job.</p>
 
 </div>
 
+<div class="doc doc-object doc-function">
+
+
+<h3 id="pyfj._generated.api.repos.ReposActionsRuns.rerun" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">rerun</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">rerun</span><span class="p">(</span><span class="n">owner</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">repo</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">run_id</span><span class="p">:</span> <span class="n"><span title="int">int</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Rerun a finished (succeeded, failed, cancelled or skipped) workflow run.</p>
+<p>Rerun a particular workflow run. The workflow run must have completed (succeeded, failed, cancelled or skipped)
+for the operation to succeed. Otherwise, an error is returned.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>owner</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>owner of the repo</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>repo</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>name of the repo</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>run_id</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID of the workflow run</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>No content.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;BadRequestError&lt;/span&gt;" href="../../../../runtime/#pyfj.BadRequestError">BadRequestError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <ol>
+<li>APIError is error format response.</li>
+</ol>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;ForbiddenError&lt;/span&gt;" href="../../../../runtime/#pyfj.ForbiddenError">ForbiddenError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <ol>
+<li>APIForbiddenError is a forbidden error response.</li>
+</ol>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;NotFoundError&lt;/span&gt;" href="../../../../runtime/#pyfj.NotFoundError">NotFoundError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <ol>
+<li>APINotFound is a not found error response.</li>
+</ol>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+        <p>Operation ID: RerunActionRun</p>
+
+
+    </div>
+
+</div>
+
 
 
   </div>
@@ -6941,6 +7123,164 @@ attempt of one job.</p>
       </tbody>
     </table>
         <p>Operation ID: repoGetActionRunLogs</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="pyfj._generated.api.repos.AsyncReposActionsRuns.rerun" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">rerun</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">rerun</span><span class="p">(</span><span class="n">owner</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">repo</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">run_id</span><span class="p">:</span> <span class="n"><span title="int">int</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Rerun a finished (succeeded, failed, cancelled or skipped) workflow run.</p>
+<p>Rerun a particular workflow run. The workflow run must have completed (succeeded, failed, cancelled or skipped)
+for the operation to succeed. Otherwise, an error is returned.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>owner</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>owner of the repo</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>repo</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>name of the repo</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>run_id</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID of the workflow run</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>No content.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;BadRequestError&lt;/span&gt;" href="../../../../runtime/#pyfj.BadRequestError">BadRequestError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <ol>
+<li>APIError is error format response.</li>
+</ol>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;ForbiddenError&lt;/span&gt;" href="../../../../runtime/#pyfj.ForbiddenError">ForbiddenError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <ol>
+<li>APIForbiddenError is a forbidden error response.</li>
+</ol>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;NotFoundError&lt;/span&gt;" href="../../../../runtime/#pyfj.NotFoundError">NotFoundError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <ol>
+<li>APINotFound is a not found error response.</li>
+</ol>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+        <p>Operation ID: RerunActionRun</p>
 
 
     </div>

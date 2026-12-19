@@ -600,6 +600,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#pyfj._generated.models.action_run_job.ActionRunJob.html_url" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        html_url
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#pyfj._generated.models.action_run_job.ActionRunJob.id" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -681,6 +692,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         status
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pyfj._generated.models.action_run_job.ActionRunJob.steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        steps
       </span>
     </span>
   </a>
@@ -818,6 +840,26 @@
 </h3>
 <div class="doc-signature highlight"><pre><span></span><code><span class="n">handle</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n"><span title="pydantic.Field">Field</span></span><span class="p">(</span>
     <span class="n"><span title="pydantic.Field(default)">default</span></span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n"><span title="pydantic.Field(description)">description</span></span><span class="o">=</span><span class="s2">"Opaque identifier that uniquely identifies a single attempt of a job."</span>
+<span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="pyfj._generated.models.action_run_job.ActionRunJob.html_url" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">html_url</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">html_url</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n"><span title="pydantic.Field">Field</span></span><span class="p">(</span>
+    <span class="n"><span title="pydantic.Field(default)">default</span></span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n"><span title="pydantic.Field(description)">description</span></span><span class="o">=</span><span class="s2">"HTMLURL is the URL where a user can view the job using their browser."</span>
 <span class="p">)</span>
 </code></pre></div>
 
@@ -975,6 +1017,27 @@
 
 
 
+<h3 id="pyfj._generated.models.action_run_job.ActionRunJob.steps" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">steps</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">steps</span><span class="p">:</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;ActionRunJobStep&lt;/span&gt;" href="../action_run_job_step/#pyfj._generated.models.action_run_job_step.ActionRunJobStep">ActionRunJobStep</a></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n"><span title="pydantic.Field">Field</span></span><span class="p">(</span>
+    <span class="n"><span title="pydantic.Field(default)">default</span></span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n"><span title="pydantic.Field(description)">description</span></span><span class="o">=</span><span class="s1">'the steps that make up this workflow job</span><span class="se">\'</span><span class="s1">s execution, including the "Set up job" entry (number=0) and "Complete job" tail. Only populated by endpoints that return a single job (e.g. GET /repos/</span><span class="si">{owner}</span><span class="s1">/</span><span class="si">{repo}</span><span class="s1">/actions/jobs/</span><span class="si">{job_id}</span><span class="s1">).'</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
 <h3 id="pyfj._generated.models.action_run_job.ActionRunJob.task_id" class="doc doc-heading">
             <span class="doc doc-object-name doc-attribute-name">task_id</span>
 
@@ -1018,6 +1081,10 @@
 <tr>
 <td><a href="../../namespaces/orgs/actions/runners/"><code>orgs.actions.runners</code></a></td>
 <td><a href="../../namespaces/orgs/actions/runners/#pyfj._generated.api.orgs.OrgsActionsRunners.jobs"><code>jobs</code></a></td>
+</tr>
+<tr>
+<td><a href="../../namespaces/repos/actions/jobs/"><code>repos.actions.jobs</code></a></td>
+<td><a href="../../namespaces/repos/actions/jobs/#pyfj._generated.api.repos.ReposActionsJobs.get"><code>get</code></a></td>
 </tr>
 <tr>
 <td><a href="../../namespaces/repos/actions/runners/"><code>repos.actions.runners</code></a></td>

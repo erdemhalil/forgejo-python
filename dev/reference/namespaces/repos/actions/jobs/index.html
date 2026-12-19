@@ -2379,6 +2379,8 @@
       
         
       
+        
+      
     
     
     
@@ -3860,10 +3862,32 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#pyfj._generated.api.repos.ReposActionsJobs.get" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        get
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#pyfj._generated.api.repos.ReposActionsJobs.logs" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         logs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pyfj._generated.api.repos.ReposActionsJobs.rerun" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        rerun
       </span>
     </span>
   </a>
@@ -3888,10 +3912,32 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#pyfj._generated.api.repos.AsyncReposActionsJobs.get" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        get
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#pyfj._generated.api.repos.AsyncReposActionsJobs.logs" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         logs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pyfj._generated.api.repos.AsyncReposActionsJobs.rerun" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        rerun
       </span>
     </span>
   </a>
@@ -4260,20 +4306,21 @@
 <div class="doc doc-object doc-function">
 
 
-<h3 id="pyfj._generated.api.repos.ReposActionsJobs.logs" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">logs</span>
+<h3 id="pyfj._generated.api.repos.ReposActionsJobs.get" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get</span>
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">logs</span><span class="p">(</span><span class="n">owner</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">repo</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">job_id</span><span class="p">:</span> <span class="n"><span title="int">int</span></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">attempt</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="str">str</span></span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">get</span><span class="p">(</span><span class="n">owner</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">repo</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">job_id</span><span class="p">:</span> <span class="n"><span title="int">int</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;ActionRunJob&lt;/span&gt;" href="../../../../models/action_run_job/#pyfj._generated.models.action_run_job.ActionRunJob">ActionRunJob</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
 
-        <p>Download the plaintext logs of an action job.</p>
-<p>Returns the plaintext log for the job. By default the log for the most recent attempt is returned
-(ActionRunJob.TaskID tracks the latest task). Pass <code>?attempt=N</code> to fetch the log for a specific historical
-attempt; the value matches the <code>attempt</code> field returned by the job listing endpoints.</p>
+        <p>Get a single workflow run job, including its step list.</p>
+<p>Returns the workflow job plus the ordered list of steps that make up its execution. The <code>number</code> field on each
+step is the value accepted by the <code>?step=</code> filter on the job-logs endpoint; <code>number=0</code> is always "Set up job"
+and the last index is always "Complete job", with the workflow's real steps in between. A job that has never
+been picked up by a runner returns the job metadata with <code>steps</code> omitted.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -4335,23 +4382,6 @@ attempt; the value matches the <code>attempt</code> field returned by the job li
                 <em>required</em>
             </td>
           </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>attempt</code>
-            </td>
-            <td>
-                  <code><span title="int">int</span> | None</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>1-based attempt number matching the value of <code>attempt</code> in the job listing; omit to fetch the latest
-attempt of the job</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
       </tbody>
     </table>
 
@@ -4367,11 +4397,11 @@ attempt of the job</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="str">str</span></code>
+                  <code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;ActionRunJob&lt;/span&gt;" href="../../../../models/action_run_job/#pyfj._generated.models.action_run_job.ActionRunJob">ActionRunJob</a></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Plaintext log content.</p>
+                <p>ActionRunJob is a single workflow run job.</p>
               </div>
             </td>
           </tr>
@@ -4426,7 +4456,232 @@ attempt of the job</p>
           </tr>
       </tbody>
     </table>
-        <p>Operation ID: repoGetActionJobLogs</p>
+        <p>Operation ID: repoGetActionJob</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="pyfj._generated.api.repos.ReposActionsJobs.logs" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">logs</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">logs</span><span class="p">(</span>
+    <span class="n">owner</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span>
+    <span class="n">repo</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span>
+    <span class="n">job_id</span><span class="p">:</span> <span class="n"><span title="int">int</span></span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">attempt</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">step</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">q</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">qi</span><span class="p">:</span> <span class="n"><span title="bool">bool</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="nb">format</span><span class="p">:</span> <span class="n"><span title="typing.Literal">Literal</span></span><span class="p">[</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"ndjson"</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="str">str</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <pre><code>    Download the plaintext logs of an action job.
+
+    Returns the plaintext log for the job. By default the log for the most recent attempt is returned
+    (ActionRunJob.TaskID tracks the latest task). Pass `?attempt=N` to fetch the log for a specific historical
+    attempt; the value matches the `attempt` field returned by the job listing endpoints. Pass `?step=N` to narrow
+    to a single step (using the `number` field from `GET /actions/jobs/{job_id}`), `?q=` to substring-filter lines,
+    and `?format=ndjson` for NDJSON output (one `{time, content}` object per line). When `q` or `format=ndjson` is
+    set the response drops `Accept-Ranges` and does not support `Range:` since the total length isn't known until
+    the scan finishes.
+
+    Args:
+        owner: owner of the repo
+        repo: name of the repo
+        job_id: ID of the workflow job
+        attempt: 1-based attempt number matching the value of `attempt` in the job listing; omit to fetch the latest
+            attempt of the job
+        step: Step number to filter to. Use the `number` field from `GET
+            /repos/{owner}/{repo}/actions/jobs/{job_id}` - 0 is the "Set up job" entry, the last index is the
+            "Complete job" entry, real steps are in between. Returns only that step's slice of the log. Range
+            requests still work over the slice.
+        q: Substring filter applied to each line's content (the part after the timestamp prefix). Plain string match
+            - regex is not supported. Setting `q` drops `Accept-Ranges` and disables `Range:` support; the full
+            filtered body is always returned.
+        qi: Case-insensitive substring match (only meaningful when `q` is set).
+        format: Response shape. `text` (default) returns log content as plaintext lines. `ndjson` returns one
+            `{"time":"...","content":"..."}` object per emitted line, separated by `
+</code></pre>
+<p><code>(content-type</code>application/x-ndjson<code>).</code>format=ndjson<code>drops</code>Accept-Ranges<code>and disables</code>Range:` support.</p>
+<pre><code>    Returns:
+        Plaintext log content (or NDJSON when `format=ndjson`).
+
+    Raises:
+        UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
+        ForbiddenError: 403. APIForbiddenError is a forbidden error response.
+        NotFoundError: 404. APINotFound is a not found error response.
+
+    Operation ID: repoGetActionJobLogs
+</code></pre>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="pyfj._generated.api.repos.ReposActionsJobs.rerun" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">rerun</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">rerun</span><span class="p">(</span><span class="n">owner</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">repo</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">job_id</span><span class="p">:</span> <span class="n"><span title="int">int</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Rerun a completed workflow job and its dependent jobs.</p>
+<p>Rerun a particular workflow job and all jobs that depend on it. The workflow job must have completed (succeeded,
+failed, cancelled or skipped) for the operation to succeed. Otherwise, an error is returned.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>owner</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>owner of the repo</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>repo</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>name of the repo</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>job_id</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID of the workflow job</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>No content.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;BadRequestError&lt;/span&gt;" href="../../../../runtime/#pyfj.BadRequestError">BadRequestError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <ol>
+<li>APIError is error format response.</li>
+</ol>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;ForbiddenError&lt;/span&gt;" href="../../../../runtime/#pyfj.ForbiddenError">ForbiddenError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <ol>
+<li>APIForbiddenError is a forbidden error response.</li>
+</ol>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;NotFoundError&lt;/span&gt;" href="../../../../runtime/#pyfj.NotFoundError">NotFoundError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <ol>
+<li>APINotFound is a not found error response.</li>
+</ol>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+        <p>Operation ID: repoRerunActionJob</p>
 
 
     </div>
@@ -4484,20 +4739,21 @@ attempt of the job</p>
 <div class="doc doc-object doc-function">
 
 
-<h3 id="pyfj._generated.api.repos.AsyncReposActionsJobs.logs" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">logs</span>
+<h3 id="pyfj._generated.api.repos.AsyncReposActionsJobs.get" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get</span>
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">logs</span><span class="p">(</span><span class="n">owner</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">repo</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">job_id</span><span class="p">:</span> <span class="n"><span title="int">int</span></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">attempt</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="str">str</span></span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">get</span><span class="p">(</span><span class="n">owner</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">repo</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">job_id</span><span class="p">:</span> <span class="n"><span title="int">int</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;ActionRunJob&lt;/span&gt;" href="../../../../models/action_run_job/#pyfj._generated.models.action_run_job.ActionRunJob">ActionRunJob</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
 
-        <p>Download the plaintext logs of an action job.</p>
-<p>Returns the plaintext log for the job. By default the log for the most recent attempt is returned
-(ActionRunJob.TaskID tracks the latest task). Pass <code>?attempt=N</code> to fetch the log for a specific historical
-attempt; the value matches the <code>attempt</code> field returned by the job listing endpoints.</p>
+        <p>Get a single workflow run job, including its step list.</p>
+<p>Returns the workflow job plus the ordered list of steps that make up its execution. The <code>number</code> field on each
+step is the value accepted by the <code>?step=</code> filter on the job-logs endpoint; <code>number=0</code> is always "Set up job"
+and the last index is always "Complete job", with the workflow's real steps in between. A job that has never
+been picked up by a runner returns the job metadata with <code>steps</code> omitted.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -4559,23 +4815,6 @@ attempt; the value matches the <code>attempt</code> field returned by the job li
                 <em>required</em>
             </td>
           </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>attempt</code>
-            </td>
-            <td>
-                  <code><span title="int">int</span> | None</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>1-based attempt number matching the value of <code>attempt</code> in the job listing; omit to fetch the latest
-attempt of the job</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
       </tbody>
     </table>
 
@@ -4591,11 +4830,11 @@ attempt of the job</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="str">str</span></code>
+                  <code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;ActionRunJob&lt;/span&gt;" href="../../../../models/action_run_job/#pyfj._generated.models.action_run_job.ActionRunJob">ActionRunJob</a></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Plaintext log content.</p>
+                <p>ActionRunJob is a single workflow run job.</p>
               </div>
             </td>
           </tr>
@@ -4650,7 +4889,232 @@ attempt of the job</p>
           </tr>
       </tbody>
     </table>
-        <p>Operation ID: repoGetActionJobLogs</p>
+        <p>Operation ID: repoGetActionJob</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="pyfj._generated.api.repos.AsyncReposActionsJobs.logs" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">logs</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">logs</span><span class="p">(</span>
+    <span class="n">owner</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span>
+    <span class="n">repo</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span>
+    <span class="n">job_id</span><span class="p">:</span> <span class="n"><span title="int">int</span></span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">attempt</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">step</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">q</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">qi</span><span class="p">:</span> <span class="n"><span title="bool">bool</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="nb">format</span><span class="p">:</span> <span class="n"><span title="typing.Literal">Literal</span></span><span class="p">[</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"ndjson"</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="str">str</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <pre><code>    Download the plaintext logs of an action job.
+
+    Returns the plaintext log for the job. By default the log for the most recent attempt is returned
+    (ActionRunJob.TaskID tracks the latest task). Pass `?attempt=N` to fetch the log for a specific historical
+    attempt; the value matches the `attempt` field returned by the job listing endpoints. Pass `?step=N` to narrow
+    to a single step (using the `number` field from `GET /actions/jobs/{job_id}`), `?q=` to substring-filter lines,
+    and `?format=ndjson` for NDJSON output (one `{time, content}` object per line). When `q` or `format=ndjson` is
+    set the response drops `Accept-Ranges` and does not support `Range:` since the total length isn't known until
+    the scan finishes.
+
+    Args:
+        owner: owner of the repo
+        repo: name of the repo
+        job_id: ID of the workflow job
+        attempt: 1-based attempt number matching the value of `attempt` in the job listing; omit to fetch the latest
+            attempt of the job
+        step: Step number to filter to. Use the `number` field from `GET
+            /repos/{owner}/{repo}/actions/jobs/{job_id}` - 0 is the "Set up job" entry, the last index is the
+            "Complete job" entry, real steps are in between. Returns only that step's slice of the log. Range
+            requests still work over the slice.
+        q: Substring filter applied to each line's content (the part after the timestamp prefix). Plain string match
+            - regex is not supported. Setting `q` drops `Accept-Ranges` and disables `Range:` support; the full
+            filtered body is always returned.
+        qi: Case-insensitive substring match (only meaningful when `q` is set).
+        format: Response shape. `text` (default) returns log content as plaintext lines. `ndjson` returns one
+            `{"time":"...","content":"..."}` object per emitted line, separated by `
+</code></pre>
+<p><code>(content-type</code>application/x-ndjson<code>).</code>format=ndjson<code>drops</code>Accept-Ranges<code>and disables</code>Range:` support.</p>
+<pre><code>    Returns:
+        Plaintext log content (or NDJSON when `format=ndjson`).
+
+    Raises:
+        UnauthorizedError: 401. APIUnauthorizedError is a unauthorized error response.
+        ForbiddenError: 403. APIForbiddenError is a forbidden error response.
+        NotFoundError: 404. APINotFound is a not found error response.
+
+    Operation ID: repoGetActionJobLogs
+</code></pre>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="pyfj._generated.api.repos.AsyncReposActionsJobs.rerun" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">rerun</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">rerun</span><span class="p">(</span><span class="n">owner</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">repo</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">job_id</span><span class="p">:</span> <span class="n"><span title="int">int</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Rerun a completed workflow job and its dependent jobs.</p>
+<p>Rerun a particular workflow job and all jobs that depend on it. The workflow job must have completed (succeeded,
+failed, cancelled or skipped) for the operation to succeed. Otherwise, an error is returned.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>owner</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>owner of the repo</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>repo</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>name of the repo</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>job_id</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID of the workflow job</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>No content.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;BadRequestError&lt;/span&gt;" href="../../../../runtime/#pyfj.BadRequestError">BadRequestError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <ol>
+<li>APIError is error format response.</li>
+</ol>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;ForbiddenError&lt;/span&gt;" href="../../../../runtime/#pyfj.ForbiddenError">ForbiddenError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <ol>
+<li>APIForbiddenError is a forbidden error response.</li>
+</ol>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;NotFoundError&lt;/span&gt;" href="../../../../runtime/#pyfj.NotFoundError">NotFoundError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <ol>
+<li>APINotFound is a not found error response.</li>
+</ol>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+        <p>Operation ID: repoRerunActionJob</p>
 
 
     </div>

@@ -1979,6 +1979,8 @@
       
         
       
+        
+      
     
     
     
@@ -2283,6 +2285,59 @@
     
   
   Labels
+
+    
+  </span>
+  
+  
+
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="./lock/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lock
 
     
   </span>
@@ -4013,6 +4068,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#pyfj._generated.api.repos.ReposIssues.lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        lock
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#pyfj._generated.api.repos.ReposIssues.reactions" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4254,6 +4320,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         labels
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pyfj._generated.api.repos.AsyncReposIssues.lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        lock
       </span>
     </span>
   </a>
@@ -4689,6 +4766,8 @@
       
         
       
+        
+      
     
     
     
@@ -4850,6 +4929,24 @@
 
 </h3>
 <div class="doc-signature highlight"><pre><span></span><code><span class="n">labels</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;ReposIssuesLabels&lt;/span&gt;" href="labels/#pyfj._generated.api.repos.ReposIssuesLabels">ReposIssuesLabels</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;ReposIssuesLabels&lt;/span&gt;" href="labels/#pyfj._generated.api.repos.ReposIssuesLabels">ReposIssuesLabels</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.repos.ReposIssues(client)">client</span></span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="pyfj._generated.api.repos.ReposIssues.lock" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">lock</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">lock</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;ReposIssuesLock&lt;/span&gt;" href="lock/#pyfj._generated.api.repos.ReposIssuesLock">ReposIssuesLock</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;ReposIssuesLock&lt;/span&gt;" href="lock/#pyfj._generated.api.repos.ReposIssuesLock">ReposIssuesLock</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.repos.ReposIssues(client)">client</span></span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -5262,7 +5359,7 @@
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">deadline</span><span class="p">(</span><span class="n">owner</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">repo</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="n"><span title="int">int</span></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">due_date</span><span class="p">:</span> <span class="n"><span title="datetime.datetime">datetime</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;IssueDeadline&lt;/span&gt;" href="../../../models/issue_deadline/#pyfj._generated.models.issue_deadline.IssueDeadline">IssueDeadline</a></span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">deadline</span><span class="p">(</span><span class="n">owner</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">repo</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="n"><span title="int">int</span></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">due_date</span><span class="p">:</span> <span class="n"><span title="datetime.datetime">datetime</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;IssueDeadline&lt;/span&gt;" href="../../../models/issue_deadline/#pyfj._generated.models.issue_deadline.IssueDeadline">IssueDeadline</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -5335,7 +5432,7 @@ into account, and time of day ignored.</p>
                 <code>due_date</code>
             </td>
             <td>
-                  <code><span title="datetime.datetime">datetime</span></code>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -5343,7 +5440,7 @@ into account, and time of day ignored.</p>
               </div>
             </td>
             <td>
-                <em>required</em>
+                  <code>None</code>
             </td>
           </tr>
       </tbody>
@@ -7737,6 +7834,24 @@ Non existent milestones are discarded.</p>
 
 
 
+<h3 id="pyfj._generated.api.repos.AsyncReposIssues.lock" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">lock</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">lock</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;AsyncReposIssuesLock&lt;/span&gt;" href="lock/#pyfj._generated.api.repos.AsyncReposIssuesLock">AsyncReposIssuesLock</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;AsyncReposIssuesLock&lt;/span&gt;" href="lock/#pyfj._generated.api.repos.AsyncReposIssuesLock">AsyncReposIssuesLock</a></span><span class="p">(</span><span class="n"><span title="pyfj._generated.api.repos.AsyncReposIssues(client)">client</span></span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
 <h3 id="pyfj._generated.api.repos.AsyncReposIssues.reactions" class="doc doc-heading">
             <span class="doc doc-object-name doc-attribute-name">reactions</span>
 
@@ -8137,7 +8252,7 @@ Non existent milestones are discarded.</p>
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">deadline</span><span class="p">(</span><span class="n">owner</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">repo</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="n"><span title="int">int</span></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">due_date</span><span class="p">:</span> <span class="n"><span title="datetime.datetime">datetime</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;IssueDeadline&lt;/span&gt;" href="../../../models/issue_deadline/#pyfj._generated.models.issue_deadline.IssueDeadline">IssueDeadline</a></span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">deadline</span><span class="p">(</span><span class="n">owner</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">repo</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="n"><span title="int">int</span></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">due_date</span><span class="p">:</span> <span class="n"><span title="datetime.datetime">datetime</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;IssueDeadline&lt;/span&gt;" href="../../../models/issue_deadline/#pyfj._generated.models.issue_deadline.IssueDeadline">IssueDeadline</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -8210,7 +8325,7 @@ into account, and time of day ignored.</p>
                 <code>due_date</code>
             </td>
             <td>
-                  <code><span title="datetime.datetime">datetime</span></code>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -8218,7 +8333,7 @@ into account, and time of day ignored.</p>
               </div>
             </td>
             <td>
-                <em>required</em>
+                  <code>None</code>
             </td>
           </tr>
       </tbody>

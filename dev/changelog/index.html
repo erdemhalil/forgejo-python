@@ -439,6 +439,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#changed" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -467,7 +478,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added" class="md-nav__link">
+  <a href="#added_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Added
@@ -685,6 +696,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#changed" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -713,7 +735,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added" class="md-nav__link">
+  <a href="#added_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Added
@@ -764,14 +786,23 @@
 
 <h1 id="changelog">Changelog</h1>
 <h2 id="unreleased">[Unreleased]</h2>
+<h3 id="added">Added</h3>
+<ul>
+<li>Forgejo 17 API coverage (Spec bumped from 16.0.4 to 17.0.4, vendored from the v17.0.4 release). Six new operations: <code>client.repos.actions.runs.rerun(...)</code>, <code>client.repos.actions.jobs.get(...)</code>, <code>client.repos.actions.jobs.rerun(...)</code>, <code>client.repos.issues.lock.update(...)</code> / <code>client.repos.issues.lock.delete(...)</code>, and <code>client.user.actions.secrets.list(...)</code>; two new models, <code>ActionRunJobStep</code> (job steps on <code>ActionRunJob</code>) and <code>IssueLockOption</code>.</li>
+</ul>
 <h3 id="changed">Changed</h3>
 <ul>
+<li><strong>Breaking:</strong> creating an OAuth2 application (<code>POST /user/applications/oauth2</code>) no longer returns the created application per the Forgejo 17 Spec; the method now returns <code>None</code>. List applications with <code>client.user.applications.oauth2.list(...)</code> to find the new id.</li>
+<li><strong>Breaking:</strong> <code>admin.users.tokens.create(...)</code> and <code>client.users.tokens.create(...)</code> now return <code>None</code> where the Spec previously documented an <code>AccessToken</code> body.</li>
+<li><code>admin.users.create(...)</code> no longer requires <code>email</code> (optional in the Forgejo 17 Spec).</li>
+<li>Integration suite now targets the <code>forgejo:17</code> container image.</li>
+<li>Dev dependencies bumped to current versions (<code>pytest 9.2</code>, <code>pytest-asyncio 1.5</code>, <code>ruff 0.17</code>, <code>ty 1.5</code>). Ruff lint selection now uses <code>extend-select</code> (defaults plus the curated set); ty is strict by default (<code>all = "error"</code>) with the soundness rules it gained in 1.x active, <code>possibly-unresolved-reference</code> at warn, and <code>str | None</code> truthiness relaxed only in the codegen tooling and tests.</li>
 <li><strong>Breaking:</strong> HTTP transport moved from <code>httpx</code> to <code>httpx2</code>. Requires <code>httpx2 2.0+</code>. Injected clients, raw <code>request(...)</code> responses, and <code>APIError.response</code> / <code>decode(...)</code> inputs are now <code>httpx2</code> types; rebuild injected <code>httpx.Client</code> / <code>AsyncClient</code> objects as <code>httpx2.Client</code> / <code>httpx2.AsyncClient</code> and update <code>except httpx.*</code> clauses. TLS verification now uses the OS trust store via <code>truststore</code> (<code>SSL_CERT_FILE</code>/<code>SSL_CERT_DIR</code> honored; <code>verify=</code> still explicit); network loggers are <code>httpx2</code> and <code>httpcore2.*</code>.</li>
 <li>Dev dependencies bumped to current versions (<code>pytest 9.2</code>, <code>pytest-asyncio 1.5</code>, <code>ruff 0.17</code>, <code>ty 1.5</code>). Ruff lint selection now uses <code>extend-select</code> (defaults plus the curated set); ty is strict by default (<code>all = "error"</code>) with the soundness rules it gained in 1.x active, <code>possibly-unresolved-reference</code> at warn, and <code>str | None</code> truthiness relaxed only in the codegen tooling and tests.</li>
 </ul>
 <h2 id="010-2026-09-14"><a href="https://github.com/erdemhalil/forgejo-python/releases/tag/v0.1.0">0.1.0</a> - 2026-09-14</h2>
 <p>Initial release. Requires Python 3.11+, pydantic 2.7+, and httpx 0.28.1+.</p>
-<h3 id="added">Added</h3>
+<h3 id="added_1">Added</h3>
 <ul>
 <li>Full Forgejo 16 API coverage from <code>spec/openapi.json</code> — one Actions operation is excluded because it needs the job token.</li>
 <li>Sync (<code>Forgejo</code>) and async (<code>AsyncForgejo</code>) clients over httpx with identical surfaces.</li>

@@ -304,6 +304,9 @@
         <loc>https://erdemhalil.github.io/forgejo-python/dev/reference/namespaces/repos/issues/labels/</loc>
       </url>
       <url>
+        <loc>https://erdemhalil.github.io/forgejo-python/dev/reference/namespaces/repos/issues/lock/</loc>
+      </url>
+      <url>
         <loc>https://erdemhalil.github.io/forgejo-python/dev/reference/namespaces/repos/issues/reactions/</loc>
       </url>
       <url>
