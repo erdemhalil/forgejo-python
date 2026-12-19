@@ -1,25 +1,7 @@
 """Namespace and method naming for the generated API surface.
 
-The algorithm is specified in ``docs/development/codegen.md``: namespaces come from the
-path's static segments; parameter segments contribute method parameters, not
-namespaces; the method name comes from the HTTP method and the path shape,
-with action-style endpoints taking their name from the operationId's verb.
-``mapping.toml`` overrides names; unresolved collisions fail the build.
-
-Names are derived structurally, not from the Spec's tags:
-
-- Top-level paths in :data:`TOP_LEVEL_NAMESPACES` keep their group name
-  (``repos``, ``user``, ...); everything else is rooted at ``misc``.
-- A trailing static segment is part of the namespace when it is a resource:
-  it has child paths (``.../comments`` in ``.../comments/{id}``) or sibling
-  operations on the same path (``.../forks`` with GET + POST). Otherwise it
-  names the method (``.../{index}/merge`` -> ``merge``).
-- A path ending in a parameter is item access: GET -> ``get``, PUT/PATCH ->
-  ``update``, DELETE -> ``delete``; POST takes its verb from the operationId
-  (``adminCronRun`` -> ``run``).
-- A path ending in a resource segment derives the method from the HTTP
-  method: GET -> ``list``, POST -> ``create`` (or the operationId's action
-  verb), PUT/PATCH -> ``update``, DELETE -> ``delete``.
+The algorithm and its design choices are specified in ``docs/development/codegen.md``
+("Naming"); ``mapping.toml`` overrides names and unresolved collisions fail the build.
 """
 
 from __future__ import annotations

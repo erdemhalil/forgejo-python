@@ -15,18 +15,15 @@ theme:
   icon:
     logo: lucide/braces
   palette:
-    # Automatic (system preference)
     - media: "(prefers-color-scheme)"
       toggle:
         icon: lucide/sun-moon
         name: Switch to light mode
-    # Light mode
     - media: "(prefers-color-scheme: light)"
       scheme: default
       toggle:
         icon: lucide/sun
         name: Switch to dark mode
-    # Dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
       toggle:

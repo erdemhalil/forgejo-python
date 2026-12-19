@@ -17,7 +17,15 @@ from typing import TYPE_CHECKING
 import pytest
 
 from codegen.__main__ import generate
-from codegen.emit_api import _doc_returns, _strip_html, _wrap_docstring, emit_api, plan_endpoints, render_report
+from codegen.emit_api import (
+    _doc_returns,
+    _restates_type,
+    _strip_html,
+    _wrap_docstring,
+    emit_api,
+    plan_endpoints,
+    render_report,
+)
 from codegen.ir import build_ir
 from codegen.naming import Overrides, Registry, assign_names
 from codegen.spec import load_spec
@@ -107,19 +115,47 @@ def test_paginated_list(api_plans: tuple[EndpointPlan, ...]) -> None:
 
 
 def test_doc_returns_describes_the_response_without_the_type(api_plans: tuple[EndpointPlan, ...]) -> None:
-    assert _doc_returns(_plan(api_plans, "widgetList")) == ["A page of things."]
     assert _doc_returns(_plan(api_plans, "widgetDelete")) == ["No content."]
     assert _doc_returns(_plan(api_plans, "widgetDownload")) == ["Rendered bytes."]
+
+
+def test_type_name_restating_returns_sections_are_dropped(api_plans: tuple[EndpointPlan, ...]) -> None:
+    """``widgetList``'s response is the ``ThingList`` alias with description "ThingList."."""
+    plan = _plan(api_plans, "widgetList")
+    assert plan.response.schema_name == "ThingList"
+    assert _doc_returns(plan) == []
+
+
+def test_restates_type_rules() -> None:
+    from codegen.emit_api import ResponsePlan
+
+    def plan(schema_name: str | None = None, named_reusable: bool = False, annotation: str = "Thing") -> ResponsePlan:
+        return ResponsePlan(
+            annotation=annotation,
+            decode=annotation,
+            description=None,
+            schema_name=schema_name,
+            named_reusable=named_reusable,
+        )
+
+    assert _restates_type("Thing", plan(schema_name="Thing"))
+    assert _restates_type("userlist", plan(schema_name="UserList", annotation="builtins.list[User]"))
+    assert _restates_type("UserList", plan(schema_name="UserList", annotation="builtins.list[User]"))
+    assert _restates_type("PullComment", plan(schema_name="PullReviewComment", named_reusable=True))
+    assert _restates_type("Thing", plan(annotation="Paginated[Thing]"))
+    assert not _restates_type("A page of things", plan(schema_name="ThingList", annotation="Paginated[Thing]"))
+    assert not _restates_type("Rendered bytes", plan())
+    assert not _restates_type("success", plan())
 
 
 def test_return_types_stay_out_of_the_docstring(api_ir: IR, api_naming: Naming, tmp_path: Path) -> None:
     text = _rendered(api_ir, api_naming, "widgetList", tmp_path)
     sync_class, async_class = text.split("class AsyncMiscWidgets", 1)
-    assert "A page of things." in sync_class
+    assert "ThingList." not in text
     assert "-> Paginated[Thing]:" in sync_class
     assert "-> AsyncPaginated[Thing]:" in async_class
-    assert "Paginated[Thing]. A page of things." not in text
-    assert "AsyncPaginated[Thing]. A page of things." not in text
+    assert "Paginated[Thing]. ThingList." not in text
+    assert "AsyncPaginated[Thing]. ThingList." not in text
 
 
 def test_non_list_page_limit_stays_a_query_parameter(api_plans: tuple[EndpointPlan, ...]) -> None:

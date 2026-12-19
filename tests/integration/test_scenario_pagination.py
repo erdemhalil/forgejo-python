@@ -153,7 +153,7 @@ def test_page_numbers_are_validated(admin_client: pyfj.Forgejo, seed: Seed) -> N
 
 
 def test_total_count_is_present_for_standard_lists(admin_client: pyfj.Forgejo, seed: Seed) -> None:
-    assert seed.issue_index >= 1  # make sure the baseline repository has at least one issue
+    assert seed.issue_index >= 1
     issues = admin_client.repos.issues.list(*seed.repo.args)
     assert issues.total_count is not None
     assert issues.total_count >= 1

@@ -78,9 +78,6 @@ class Users:
         Args:
             username: username of user to get
 
-        Returns:
-            User.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -98,9 +95,6 @@ class Users:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            UserList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -117,9 +111,6 @@ class Users:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            GPGKeyList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -133,9 +124,6 @@ class Users:
 
         Args:
             username: username of user to get
-
-        Returns:
-            UserHeatmapData.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -162,9 +150,6 @@ class Users:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            PublicKeyList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -185,9 +170,6 @@ class Users:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            RepositoryList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -203,9 +185,6 @@ class Users:
             username: username of user
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            RepositoryList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -228,9 +207,6 @@ class Users:
             username: username of the user
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            RepositoryList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -289,9 +265,6 @@ class AsyncUsers:
         Args:
             username: username of user to get
 
-        Returns:
-            User.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -315,9 +288,6 @@ class AsyncUsers:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            UserList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -340,9 +310,6 @@ class AsyncUsers:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            GPGKeyList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -356,9 +323,6 @@ class AsyncUsers:
 
         Args:
             username: username of user to get
-
-        Returns:
-            UserHeatmapData.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -384,9 +348,6 @@ class AsyncUsers:
             fingerprint: fingerprint of the key
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            PublicKeyList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -414,9 +375,6 @@ class AsyncUsers:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            RepositoryList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -438,9 +396,6 @@ class AsyncUsers:
             username: username of user
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            RepositoryList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -465,9 +420,6 @@ class AsyncUsers:
             username: username of the user
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            RepositoryList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -503,9 +455,6 @@ class UsersActivities:
             date: the date of the activities to be found
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            ActivityFeedsList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -547,9 +496,6 @@ class AsyncUsersActivities:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            ActivityFeedsList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -579,9 +525,6 @@ class UsersFollowing:
             username: username of user
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            UserList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -624,9 +567,6 @@ class AsyncUsersFollowing:
             username: username of user
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            UserList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -688,9 +628,6 @@ class UsersOrgs:
             username: username of user
             org: name of the organization
 
-        Returns:
-            OrganizationPermissions.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -742,9 +679,6 @@ class AsyncUsersOrgs:
             username: username of user
             org: name of the organization
 
-        Returns:
-            OrganizationPermissions.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -769,9 +703,6 @@ class UsersTokens:
             username: username of user
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            AccessTokenList.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -859,9 +790,6 @@ class AsyncUsersTokens:
             username: username of user
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            AccessTokenList.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.

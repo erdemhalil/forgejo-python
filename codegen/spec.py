@@ -17,7 +17,7 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Iterator, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Final, Literal, TypeAlias, cast
 
@@ -200,11 +200,18 @@ class Parameter:
 
 @dataclass(frozen=True, slots=True)
 class Response:
-    """A response; ``status`` is ``None`` for ``default`` and top-level entries."""
+    """A response; ``status`` is ``None`` for ``default`` and top-level entries.
+
+    ``ref_name`` records the reusable-response name (``EmailList``) when the
+    operation referenced ``#/responses/<Name>``; the reusable response's own
+    ``description`` is that name in the vendored Spec, so generated docstrings
+    can drop it as type-name boilerplate.
+    """
 
     description: str | None = None
     schema: Schema | None = None
     status: int | None = None
+    ref_name: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -520,7 +527,9 @@ def _parse_operation(value: object, path: str, method: str, context: _Context) -
             message = f"{where}.responses.{code}: expected a 3-digit status code or 'default'"
             raise SpecError(message)
         parsed = _parse_response(entry, f"{where}.responses.{code}", context.responses)
-        responses.append(Response(description=parsed.description, schema=parsed.schema, status=status))
+        responses.append(
+            Response(description=parsed.description, schema=parsed.schema, status=status, ref_name=parsed.ref_name)
+        )
     return Operation(
         path=path,
         method=method.upper(),
@@ -627,7 +636,7 @@ def _parse_response(value: object, path: str, reusable_responses: Mapping[str, R
         ref = _required_string(node, "$ref", path)
         name = _ref_name(ref, "responses")
         try:
-            return reusable_responses[name]
+            return replace(reusable_responses[name], ref_name=name)
         except KeyError:
             message = f"{path}: dangling $ref {ref!r}: no reusable response named {name!r}"
             raise SpecError(message) from None

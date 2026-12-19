@@ -47,9 +47,6 @@ class ActivitypubActor:
         """
         Returns the instance's Actor.
 
-        Returns:
-            ActivityPub.
-
         Operation ID: activitypubInstanceActor
         """
         _response = self._client._request("GET", "/activitypub/actor")
@@ -71,9 +68,6 @@ class ActivitypubActor:
         """
         Display the outbox (always empty).
 
-        Returns:
-            Outbox.
-
         Operation ID: activitypubInstanceActorOutbox
         """
         _response = self._client._request("POST", "/activitypub/actor/outbox")
@@ -89,9 +83,6 @@ class AsyncActivitypubActor:
     async def get(self) -> ActivityPub:
         """
         Returns the instance's Actor.
-
-        Returns:
-            ActivityPub.
 
         Operation ID: activitypubInstanceActor
         """
@@ -114,9 +105,6 @@ class AsyncActivitypubActor:
         """
         Display the outbox (always empty).
 
-        Returns:
-            Outbox.
-
         Operation ID: activitypubInstanceActorOutbox
         """
         _response = await self._client._request("POST", "/activitypub/actor/outbox")
@@ -136,9 +124,6 @@ class ActivitypubPerson:
 
         Args:
             user_id: user ID of the user
-
-        Returns:
-            ActivityPub.
 
         Operation ID: activitypubPerson
         """
@@ -167,9 +152,6 @@ class ActivitypubPerson:
         Args:
             user_id: user ID of the user
 
-        Returns:
-            Outbox.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
 
@@ -192,9 +174,6 @@ class AsyncActivitypubPerson:
 
         Args:
             user_id: user ID of the user
-
-        Returns:
-            ActivityPub.
 
         Operation ID: activitypubPerson
         """
@@ -223,9 +202,6 @@ class AsyncActivitypubPerson:
         Args:
             user_id: user ID of the user
 
-        Returns:
-            Outbox.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
 
@@ -249,9 +225,6 @@ class ActivitypubPersonActivities:
             user_id: user ID of the user
             activity_id: activity ID of the sought activity
 
-        Returns:
-            ActivityPub.
-
         Operation ID: activitypubPersonActivityNote
         """
         _response = self._client._request("GET", f"/activitypub/user-id/{user_id}/activities/{activity_id}")
@@ -264,9 +237,6 @@ class ActivitypubPersonActivities:
         Args:
             user_id: user ID of the user
             activity_id: activity ID of the sought activity
-
-        Returns:
-            ActivityPub.
 
         Operation ID: activitypubPersonActivity
         """
@@ -288,9 +258,6 @@ class AsyncActivitypubPersonActivities:
             user_id: user ID of the user
             activity_id: activity ID of the sought activity
 
-        Returns:
-            ActivityPub.
-
         Operation ID: activitypubPersonActivityNote
         """
         _response = await self._client._request("GET", f"/activitypub/user-id/{user_id}/activities/{activity_id}")
@@ -303,9 +270,6 @@ class AsyncActivitypubPersonActivities:
         Args:
             user_id: user ID of the user
             activity_id: activity ID of the sought activity
-
-        Returns:
-            ActivityPub.
 
         Operation ID: activitypubPersonActivity
         """
@@ -327,9 +291,6 @@ class ActivitypubRepository:
 
         Args:
             repository_id: repository ID of the repo
-
-        Returns:
-            ActivityPub.
 
         Operation ID: activitypubRepository
         """
@@ -361,9 +322,6 @@ class ActivitypubRepository:
         Args:
             repository_id: repository ID of the repo
 
-        Returns:
-            Outbox.
-
         Operation ID: activitypubRepositoryOutbox
         """
         _response = self._client._request("POST", f"/activitypub/repository-id/{repository_id}/outbox")
@@ -382,9 +340,6 @@ class AsyncActivitypubRepository:
 
         Args:
             repository_id: repository ID of the repo
-
-        Returns:
-            ActivityPub.
 
         Operation ID: activitypubRepository
         """
@@ -417,9 +372,6 @@ class AsyncActivitypubRepository:
 
         Args:
             repository_id: repository ID of the repo
-
-        Returns:
-            Outbox.
 
         Operation ID: activitypubRepositoryOutbox
         """

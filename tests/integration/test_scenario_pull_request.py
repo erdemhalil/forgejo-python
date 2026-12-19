@@ -54,7 +54,6 @@ def test_pull_request_flow(admin_client: pyfj.Forgejo, user_client: pyfj.Forgejo
     comparison = admin_client.repos.compare(repo.owner, repo.name, "main...scenario-pull")
     assert comparison.total_commits == 1
 
-    # Reviews: the regular user approves, the admin dismisses and un-dismisses.
     admin_client.repos.pulls.requested_reviewers.create(repo.owner, repo.name, pull.number, reviewers=[seed.user])
     admin_client.repos.collaborators.add(
         repo.owner,
@@ -87,7 +86,6 @@ def test_pull_request_flow(admin_client: pyfj.Forgejo, user_client: pyfj.Forgejo
     assert undismissed.dismissed is False
     admin_client.repos.pulls.requested_reviewers.delete(repo.owner, repo.name, pull.number, reviewers=[seed.user])
 
-    # Review comments on a pending review.
     pending = admin_client.repos.pulls.reviews.create(
         repo.owner,
         repo.name,
@@ -110,7 +108,6 @@ def test_pull_request_flow(admin_client: pyfj.Forgejo, user_client: pyfj.Forgejo
     admin_client.repos.pulls.reviews.comments.delete(repo.owner, repo.name, pull.number, pending.id, comment.id)
     admin_client.repos.pulls.reviews.delete(repo.owner, repo.name, pull.number, pending.id)
 
-    # Merge and confirm the state.
     admin_client.repos.pulls.merge(
         repo.owner,
         repo.name,

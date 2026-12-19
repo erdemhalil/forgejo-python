@@ -18,8 +18,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Twice-monthly approximation of a biweekly check: cron cannot express
-      # "every two weeks", so this runs on the 1st and 15th instead.
       - name: Detect newer Forgejo release
         shell: bash
         env:

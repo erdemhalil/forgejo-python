@@ -251,9 +251,6 @@ class Repos:
             uid: deprecated (only for backwards compatibility)
             wiki:
 
-        Returns:
-            Repository.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             ConflictError: 409. The repository with the same name already exists.
@@ -334,9 +331,6 @@ class Repos:
             page: page number of results to return (1-based)
             limit: page size of results
 
-        Returns:
-            SearchResults.
-
         Raises:
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
 
@@ -372,9 +366,6 @@ class Repos:
         Args:
             owner: owner of the repo
             repo: name of the repo
-
-        Returns:
-            Repository.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -474,9 +465,6 @@ class Repos:
             template: either `true` to make this repository a template or `false` to make it a normal repository
             website: a URL with more information about the repository.
             wiki_branch: sets the branch used for this repository's wiki.
-
-        Returns:
-            Repository.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -591,9 +579,6 @@ class Repos:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            UserList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -638,9 +623,6 @@ class Repos:
         Args:
             owner: owner of the repo to convert
             repo: name of the repo to convert
-
-        Returns:
-            Repository.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -688,9 +670,6 @@ class Repos:
             sha: sha is the SHA for the file that already exists
             signoff: Add a Signed-off-by trailer by the committer at the end of the commit log message.
 
-        Returns:
-            FileResponse.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             PayloadTooLargeError: 413. QuotaExceeded.
@@ -723,9 +702,6 @@ class Repos:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            IssueTemplates.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -741,9 +717,6 @@ class Repos:
         Args:
             owner: owner of the repo
             repo: name of the repo
-
-        Returns:
-            LanguageStatistics.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -782,9 +755,6 @@ class Repos:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            RepoNewIssuePinsAllowed.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -822,9 +792,6 @@ class Repos:
         Args:
             owner: owner of the repo
             repo: name of the repo
-
-        Returns:
-            UserList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -867,9 +834,6 @@ class Repos:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            UserList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -893,9 +857,6 @@ class Repos:
             repo: name of the repo
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            UserList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -922,9 +883,6 @@ class Repos:
             team_ids: ID of the team or teams to add to the repository. Teams can only be added to organization-owned
                 repositories.
 
-        Returns:
-            Repository.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -949,9 +907,6 @@ class Repos:
             owner: owner of the repo to transfer
             repo: name of the repo to transfer
 
-        Returns:
-            Repository.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -969,9 +924,6 @@ class Repos:
         Args:
             owner: owner of the repo to transfer
             repo: name of the repo to transfer
-
-        Returns:
-            Repository.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -1018,9 +970,6 @@ class Repos:
             protected_branch: include protected branches in template repo
             topics: include topics in template repo
             webhooks: include webhooks in template repo
-
-        Returns:
-            Repository.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -1139,9 +1088,6 @@ class AsyncRepos:
             uid: deprecated (only for backwards compatibility)
             wiki:
 
-        Returns:
-            Repository.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             ConflictError: 409. The repository with the same name already exists.
@@ -1222,9 +1168,6 @@ class AsyncRepos:
             page: page number of results to return (1-based)
             limit: page size of results
 
-        Returns:
-            SearchResults.
-
         Raises:
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
 
@@ -1260,9 +1203,6 @@ class AsyncRepos:
         Args:
             owner: owner of the repo
             repo: name of the repo
-
-        Returns:
-            Repository.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -1362,9 +1302,6 @@ class AsyncRepos:
             template: either `true` to make this repository a template or `false` to make it a normal repository
             website: a URL with more information about the repository.
             wiki_branch: sets the branch used for this repository's wiki.
-
-        Returns:
-            Repository.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -1479,9 +1416,6 @@ class AsyncRepos:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            UserList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -1526,9 +1460,6 @@ class AsyncRepos:
         Args:
             owner: owner of the repo to convert
             repo: name of the repo to convert
-
-        Returns:
-            Repository.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -1576,9 +1507,6 @@ class AsyncRepos:
             sha: sha is the SHA for the file that already exists
             signoff: Add a Signed-off-by trailer by the committer at the end of the commit log message.
 
-        Returns:
-            FileResponse.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             PayloadTooLargeError: 413. QuotaExceeded.
@@ -1611,9 +1539,6 @@ class AsyncRepos:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            IssueTemplates.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -1629,9 +1554,6 @@ class AsyncRepos:
         Args:
             owner: owner of the repo
             repo: name of the repo
-
-        Returns:
-            LanguageStatistics.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -1670,9 +1592,6 @@ class AsyncRepos:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            RepoNewIssuePinsAllowed.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -1710,9 +1629,6 @@ class AsyncRepos:
         Args:
             owner: owner of the repo
             repo: name of the repo
-
-        Returns:
-            UserList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -1755,9 +1671,6 @@ class AsyncRepos:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            UserList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -1783,9 +1696,6 @@ class AsyncRepos:
             repo: name of the repo
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            UserList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -1814,9 +1724,6 @@ class AsyncRepos:
             team_ids: ID of the team or teams to add to the repository. Teams can only be added to organization-owned
                 repositories.
 
-        Returns:
-            Repository.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -1841,9 +1748,6 @@ class AsyncRepos:
             owner: owner of the repo to transfer
             repo: name of the repo to transfer
 
-        Returns:
-            Repository.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -1861,9 +1765,6 @@ class AsyncRepos:
         Args:
             owner: owner of the repo to transfer
             repo: name of the repo to transfer
-
-        Returns:
-            Repository.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -1910,9 +1811,6 @@ class AsyncRepos:
             protected_branch: include protected branches in template repo
             topics: include topics in template repo
             webhooks: include webhooks in template repo
-
-        Returns:
-            Repository.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -1980,9 +1878,6 @@ class ReposActions:
             status: Returns workflow tasks with the check run status or conclusion that is specified. For example, a
                 conclusion can be success or a status can be in_progress.
 
-        Returns:
-            TasksList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2034,9 +1929,6 @@ class AsyncReposActions:
             status: Returns workflow tasks with the check run status or conclusion that is specified. For example, a
                 conclusion can be success or a status can be in_progress.
 
-        Returns:
-            TasksList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2077,9 +1969,6 @@ class ReposActionsArtifacts:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            ActionArtifactList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2105,9 +1994,6 @@ class ReposActionsArtifacts:
             owner: owner of the repo
             repo: name of the repo
             artifact_id: ID of the artifact
-
-        Returns:
-            ActionArtifact.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -2192,9 +2078,6 @@ class AsyncReposActionsArtifacts:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            ActionArtifactList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2220,9 +2103,6 @@ class AsyncReposActionsArtifacts:
             owner: owner of the repo
             repo: name of the repo
             artifact_id: ID of the artifact
-
-        Returns:
-            ActionArtifact.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -2889,9 +2769,6 @@ class ReposActionsRuns:
             ref: Only return workflow runs that involve the given Git reference, for example, `refs/heads/main`.
             workflow_id: Only return workflow runs that involve the given workflow ID.
 
-        Returns:
-            ActionRunList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -2920,9 +2797,6 @@ class ReposActionsRuns:
             owner: owner of the repo
             repo: name of the repo
             run_id: id of the action run
-
-        Returns:
-            ActionRun.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -2980,9 +2854,6 @@ class ReposActionsRuns:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            ActionArtifactList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -3034,9 +2905,6 @@ class ReposActionsRuns:
             owner: owner of the repo
             repo: name of the repo
             run_id: ID of the workflow run
-
-        Returns:
-            ActionRunJobList.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -3141,9 +3009,6 @@ class AsyncReposActionsRuns:
             ref: Only return workflow runs that involve the given Git reference, for example, `refs/heads/main`.
             workflow_id: Only return workflow runs that involve the given workflow ID.
 
-        Returns:
-            ActionRunList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -3172,9 +3037,6 @@ class AsyncReposActionsRuns:
             owner: owner of the repo
             repo: name of the repo
             run_id: id of the action run
-
-        Returns:
-            ActionRun.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -3232,9 +3094,6 @@ class AsyncReposActionsRuns:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            ActionArtifactList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -3286,9 +3145,6 @@ class AsyncReposActionsRuns:
             owner: owner of the repo
             repo: name of the repo
             run_id: ID of the workflow run
-
-        Returns:
-            ActionRunJobList.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -3367,9 +3223,6 @@ class ReposActionsSecrets:
             repo: name of the repository
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            SecretList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -3451,9 +3304,6 @@ class AsyncReposActionsSecrets:
             repo: name of the repository
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            SecretList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -3538,9 +3388,6 @@ class ReposActionsVariables:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            VariableList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -3559,9 +3406,6 @@ class ReposActionsVariables:
             owner: name of the owner
             repo: name of the repository
             variablename: name of the variable
-
-        Returns:
-            ActionVariable.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -3680,9 +3524,6 @@ class AsyncReposActionsVariables:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            VariableList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -3701,9 +3542,6 @@ class AsyncReposActionsVariables:
             owner: name of the owner
             repo: name of the repository
             variablename: name of the variable
-
-        Returns:
-            ActionVariable.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -3920,9 +3758,6 @@ class ReposActivities:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            ActivityFeedsList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -3959,9 +3794,6 @@ class AsyncReposActivities:
             date: the date of the activities to be found
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            ActivityFeedsList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -4145,9 +3977,6 @@ class ReposBranchProtections:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            BranchProtectionList.
-
         Operation ID: repoListBranchProtection
         """
         _response = self._client._request("GET", f"/repos/{owner}/{repo}/branch_protections")
@@ -4215,9 +4044,6 @@ class ReposBranchProtections:
             rule_name:
             status_check_contexts:
             unprotected_file_patterns:
-
-        Returns:
-            BranchProtection.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -4296,9 +4122,6 @@ class ReposBranchProtections:
             repo: name of the repo
             name: name of protected branch
 
-        Returns:
-            BranchProtection.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -4367,9 +4190,6 @@ class ReposBranchProtections:
             required_approvals:
             status_check_contexts:
             unprotected_file_patterns:
-
-        Returns:
-            BranchProtection.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -4469,9 +4289,6 @@ class AsyncReposBranchProtections:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            BranchProtectionList.
-
         Operation ID: repoListBranchProtection
         """
         _response = await self._client._request("GET", f"/repos/{owner}/{repo}/branch_protections")
@@ -4539,9 +4356,6 @@ class AsyncReposBranchProtections:
             rule_name:
             status_check_contexts:
             unprotected_file_patterns:
-
-        Returns:
-            BranchProtection.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -4620,9 +4434,6 @@ class AsyncReposBranchProtections:
             repo: name of the repo
             name: name of protected branch
 
-        Returns:
-            BranchProtection.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -4691,9 +4502,6 @@ class AsyncReposBranchProtections:
             required_approvals:
             status_check_contexts:
             unprotected_file_patterns:
-
-        Returns:
-            BranchProtection.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -4797,9 +4605,6 @@ class ReposBranches:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            BranchList.
-
         Operation ID: repoListBranches
         """
         return self._client._paginate("GET", f"/repos/{owner}/{repo}/branches", model=Branch, page=page, limit=limit)
@@ -4822,9 +4627,6 @@ class ReposBranches:
             new_branch_name: Name of the branch to create
             old_branch_name: Name of the old branch to create from
             old_ref_name: Name of the old branch/tag/commit to create from
-
-        Returns:
-            Branch.
 
         Raises:
             ForbiddenError: 403. The branch is archived or a mirror.
@@ -4852,9 +4654,6 @@ class ReposBranches:
             owner: owner of the repo
             repo: name of the repo
             branch: branch to get
-
-        Returns:
-            Branch.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -4937,9 +4736,6 @@ class AsyncReposBranches:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            BranchList.
-
         Operation ID: repoListBranches
         """
         return await self._client._paginate(
@@ -4964,9 +4760,6 @@ class AsyncReposBranches:
             new_branch_name: Name of the branch to create
             old_branch_name: Name of the old branch to create from
             old_ref_name: Name of the old branch/tag/commit to create from
-
-        Returns:
-            Branch.
 
         Raises:
             ForbiddenError: 403. The branch is archived or a mirror.
@@ -4994,9 +4787,6 @@ class AsyncReposBranches:
             owner: owner of the repo
             repo: name of the repo
             branch: branch to get
-
-        Returns:
-            Branch.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -5071,9 +4861,6 @@ class ReposCollaborators:
             repo: name of the repo
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            UserList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -5172,9 +4959,6 @@ class ReposCollaborators:
             repo: name of the repo
             collaborator: username of the collaborator
 
-        Returns:
-            RepoCollaboratorPermission.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -5207,9 +4991,6 @@ class AsyncReposCollaborators:
             repo: name of the repo
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            UserList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -5312,9 +5093,6 @@ class AsyncReposCollaborators:
             repo: name of the repo
             collaborator: username of the collaborator
 
-        Returns:
-            RepoCollaboratorPermission.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -5360,9 +5138,6 @@ class ReposCommits:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            CommitList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             ConflictError: 409. EmptyRepository.
@@ -5401,9 +5176,6 @@ class ReposCommits:
             page: page number of results to return (1-based)
             limit: page size of results
 
-        Returns:
-            CombinedStatus.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -5438,9 +5210,6 @@ class ReposCommits:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            CommitStatusList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -5466,9 +5235,6 @@ class ReposCommits:
             owner: owner of the repo
             repo: name of the repo
             sha: SHA of the commit to get
-
-        Returns:
-            PullRequest.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -5514,9 +5280,6 @@ class AsyncReposCommits:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            CommitList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             ConflictError: 409. EmptyRepository.
@@ -5555,9 +5318,6 @@ class AsyncReposCommits:
             page: page number of results to return (1-based)
             limit: page size of results
 
-        Returns:
-            CombinedStatus.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -5592,9 +5352,6 @@ class AsyncReposCommits:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            CommitStatusList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -5621,9 +5378,6 @@ class AsyncReposCommits:
             repo: name of the repo
             sha: SHA of the commit to get
 
-        Returns:
-            PullRequest.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -5647,9 +5401,6 @@ class ReposContents:
             owner: owner of the repo
             repo: name of the repo
             ref: The name of the commit/branch/tag. Default the repository's default branch (usually master)
-
-        Returns:
-            ContentsListResponse.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -5692,9 +5443,6 @@ class ReposContents:
             new_branch: new_branch (optional) will make a new branch from `branch` before creating the file
             signoff: Add a Signed-off-by trailer by the committer at the end of the commit log message.
 
-        Returns:
-            FilesResponse.
-
         Raises:
             ForbiddenError: 403. APIError is error format response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -5729,9 +5477,6 @@ class ReposContents:
             repo: name of the repo
             filepath: path of the dir, file, symlink or submodule in the repo
             ref: The name of the commit/branch/tag. Default the repository's default branch (usually master)
-
-        Returns:
-            ContentsResponse.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -5775,9 +5520,6 @@ class ReposContents:
             message: message (optional) for the commit of this file. if not supplied, a default message will be used
             new_branch: new_branch (optional) will make a new branch from `branch` before creating the file
             signoff: Add a Signed-off-by trailer by the committer at the end of the commit log message.
-
-        Returns:
-            FileResponse.
 
         Raises:
             ForbiddenError: 403. APIError is error format response.
@@ -5842,9 +5584,6 @@ class ReposContents:
             sha: sha is the SHA for the file that already exists
             signoff: Add a Signed-off-by trailer by the committer at the end of the commit log message.
 
-        Returns:
-            FileResponse.
-
         Raises:
             ForbiddenError: 403. APIError is error format response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -5905,9 +5644,6 @@ class ReposContents:
             sha: sha is the SHA for the file that already exists
             signoff: Add a Signed-off-by trailer by the committer at the end of the commit log message.
 
-        Returns:
-            FileDeleteResponse.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             ForbiddenError: 403. APIError is error format response.
@@ -5947,9 +5683,6 @@ class AsyncReposContents:
             owner: owner of the repo
             repo: name of the repo
             ref: The name of the commit/branch/tag. Default the repository's default branch (usually master)
-
-        Returns:
-            ContentsListResponse.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -5992,9 +5725,6 @@ class AsyncReposContents:
             new_branch: new_branch (optional) will make a new branch from `branch` before creating the file
             signoff: Add a Signed-off-by trailer by the committer at the end of the commit log message.
 
-        Returns:
-            FilesResponse.
-
         Raises:
             ForbiddenError: 403. APIError is error format response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -6029,9 +5759,6 @@ class AsyncReposContents:
             repo: name of the repo
             filepath: path of the dir, file, symlink or submodule in the repo
             ref: The name of the commit/branch/tag. Default the repository's default branch (usually master)
-
-        Returns:
-            ContentsResponse.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -6075,9 +5802,6 @@ class AsyncReposContents:
             message: message (optional) for the commit of this file. if not supplied, a default message will be used
             new_branch: new_branch (optional) will make a new branch from `branch` before creating the file
             signoff: Add a Signed-off-by trailer by the committer at the end of the commit log message.
-
-        Returns:
-            FileResponse.
 
         Raises:
             ForbiddenError: 403. APIError is error format response.
@@ -6142,9 +5866,6 @@ class AsyncReposContents:
             sha: sha is the SHA for the file that already exists
             signoff: Add a Signed-off-by trailer by the committer at the end of the commit log message.
 
-        Returns:
-            FileResponse.
-
         Raises:
             ForbiddenError: 403. APIError is error format response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -6204,9 +5925,6 @@ class AsyncReposContents:
             new_branch: new_branch (optional) will make a new branch from `branch` before creating the file
             sha: sha is the SHA for the file that already exists
             signoff: Add a Signed-off-by trailer by the committer at the end of the commit log message.
-
-        Returns:
-            FileDeleteResponse.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -6306,9 +6024,6 @@ class ReposFlags:
         Args:
             owner: owner of the repo
             repo: name of the repo
-
-        Returns:
-            StringSlice.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -6442,9 +6157,6 @@ class AsyncReposFlags:
         Args:
             owner: owner of the repo
             repo: name of the repo
-
-        Returns:
-            StringSlice.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -6588,9 +6300,6 @@ class ReposForks:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            RepositoryList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -6607,9 +6316,6 @@ class ReposForks:
             repo: name of the repo to fork
             name: name of the forked repository
             organization: organization name, if forking into an organization
-
-        Returns:
-            Repository.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -6654,9 +6360,6 @@ class AsyncReposForks:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            RepositoryList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -6682,9 +6385,6 @@ class AsyncReposForks:
             repo: name of the repo to fork
             name: name of the forked repository
             organization: organization name, if forking into an organization
-
-        Returns:
-            Repository.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -6747,9 +6447,6 @@ class ReposGitBlobs:
             repo: name of the repo
             shas: a comma separated list of blob-sha (mind the overall URL-length limit of ~2,083 chars)
 
-        Returns:
-            GitBlobList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
 
@@ -6768,9 +6465,6 @@ class ReposGitBlobs:
             owner: owner of the repo
             repo: name of the repo
             sha: sha of the blob to retrieve
-
-        Returns:
-            GitBlob.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -6797,9 +6491,6 @@ class AsyncReposGitBlobs:
             repo: name of the repo
             shas: a comma separated list of blob-sha (mind the overall URL-length limit of ~2,083 chars)
 
-        Returns:
-            GitBlobList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
 
@@ -6818,9 +6509,6 @@ class AsyncReposGitBlobs:
             owner: owner of the repo
             repo: name of the repo
             sha: sha of the blob to retrieve
-
-        Returns:
-            GitBlob.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -6858,9 +6546,6 @@ class ReposGitCommits:
             stat: include diff stats for every commit (disable for speedup, default 'true')
             verification: include verification for every commit (disable for speedup, default 'true')
             files: include a list of affected files for every commit (disable for speedup, default 'true')
-
-        Returns:
-            Commit.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -6922,9 +6607,6 @@ class AsyncReposGitCommits:
             verification: include verification for every commit (disable for speedup, default 'true')
             files: include a list of affected files for every commit (disable for speedup, default 'true')
 
-        Returns:
-            Commit.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -6983,9 +6665,6 @@ class ReposGitNotes:
             verification: include verification for every commit (disable for speedup, default 'true')
             files: include a list of affected files for every commit (disable for speedup, default 'true')
 
-        Returns:
-            Note.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -7006,9 +6685,6 @@ class ReposGitNotes:
             repo: name of the repo
             sha: a git ref or commit sha
             message:
-
-        Returns:
-            Note.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -7071,9 +6747,6 @@ class AsyncReposGitNotes:
             verification: include verification for every commit (disable for speedup, default 'true')
             files: include a list of affected files for every commit (disable for speedup, default 'true')
 
-        Returns:
-            Note.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -7094,9 +6767,6 @@ class AsyncReposGitNotes:
             repo: name of the repo
             sha: a git ref or commit sha
             message:
-
-        Returns:
-            Note.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -7148,9 +6818,6 @@ class ReposGitRefs:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            ReferenceList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -7167,9 +6834,6 @@ class ReposGitRefs:
             owner: owner of the repo
             repo: name of the repo
             ref: part or full name of the ref
-
-        Returns:
-            ReferenceList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -7194,9 +6858,6 @@ class AsyncReposGitRefs:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            ReferenceList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -7213,9 +6874,6 @@ class AsyncReposGitRefs:
             owner: owner of the repo
             repo: name of the repo
             ref: part or full name of the ref
-
-        Returns:
-            ReferenceList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -7241,9 +6899,6 @@ class ReposGitTags:
             repo: name of the repo
             sha: sha of the tag. The Git tags API only supports annotated tag objects, not lightweight tags.
 
-        Returns:
-            AnnotatedTag.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -7268,9 +6923,6 @@ class AsyncReposGitTags:
             owner: owner of the repo
             repo: name of the repo
             sha: sha of the tag. The Git tags API only supports annotated tag objects, not lightweight tags.
-
-        Returns:
-            AnnotatedTag.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -7309,9 +6961,6 @@ class ReposGitTrees:
             page: page number; the 'truncated' field in the response will be true if there are still more items after
                 this page, false if the last page
             per_page: number of items per page
-
-        Returns:
-            GitTreeResponse.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -7353,9 +7002,6 @@ class AsyncReposGitTrees:
                 this page, false if the last page
             per_page: number of items per page
 
-        Returns:
-            GitTreeResponse.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -7384,9 +7030,6 @@ class ReposHooks:
             repo: name of the repo
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            HookList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -7420,9 +7063,6 @@ class ReposHooks:
             events:
             type:
 
-        Returns:
-            Hook.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -7448,9 +7088,6 @@ class ReposHooks:
             owner: owner of the repo
             repo: name of the repo
             id: id of the hook to get
-
-        Returns:
-            Hook.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -7484,9 +7121,6 @@ class ReposHooks:
             branch_filter:
             config:
             events:
-
-        Returns:
-            Hook.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -7581,9 +7215,6 @@ class AsyncReposHooks:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            HookList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -7616,9 +7247,6 @@ class AsyncReposHooks:
             events:
             type:
 
-        Returns:
-            Hook.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -7644,9 +7272,6 @@ class AsyncReposHooks:
             owner: owner of the repo
             repo: name of the repo
             id: id of the hook to get
-
-        Returns:
-            Hook.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -7680,9 +7305,6 @@ class AsyncReposHooks:
             branch_filter:
             config:
             events:
-
-        Returns:
-            Hook.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -7767,9 +7389,6 @@ class ReposHooksGit:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            GitHookList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -7786,9 +7405,6 @@ class ReposHooksGit:
             owner: owner of the repo
             repo: name of the repo
             id: id of the hook to get
-
-        Returns:
-            GitHook.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -7807,9 +7423,6 @@ class ReposHooksGit:
             repo: name of the repo
             id: id of the hook to get
             content:
-
-        Returns:
-            GitHook.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -7859,9 +7472,6 @@ class AsyncReposHooksGit:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            GitHookList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -7878,9 +7488,6 @@ class AsyncReposHooksGit:
             owner: owner of the repo
             repo: name of the repo
             id: id of the hook to get
-
-        Returns:
-            GitHook.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -7899,9 +7506,6 @@ class AsyncReposHooksGit:
             repo: name of the repo
             id: id of the hook to get
             content:
-
-        Returns:
-            GitHook.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -7951,9 +7555,6 @@ class ReposIssueConfig:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            RepoIssueConfig.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -7969,9 +7570,6 @@ class ReposIssueConfig:
         Args:
             owner: owner of the repo
             repo: name of the repo
-
-        Returns:
-            RepoIssueConfigValidation.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -7996,9 +7594,6 @@ class AsyncReposIssueConfig:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            RepoIssueConfig.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -8014,9 +7609,6 @@ class AsyncReposIssueConfig:
         Args:
             owner: owner of the repo
             repo: name of the repo
-
-        Returns:
-            RepoIssueConfigValidation.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -8101,9 +7693,6 @@ class ReposIssues:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            IssueList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -8183,9 +7772,6 @@ class ReposIssues:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            IssueList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -8241,9 +7827,6 @@ class ReposIssues:
             ref:
             title:
 
-        Returns:
-            Issue.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -8296,9 +7879,6 @@ class ReposIssues:
             repo: name of the repo
             index: index of the issue to get
 
-        Returns:
-            Issue.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -8341,9 +7921,6 @@ class ReposIssues:
             title:
             unset_due_date:
             updated_at:
-
-        Returns:
-            Issue.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -8413,9 +7990,6 @@ class ReposIssues:
             repo: name of the repo
             index: index of the issue to create or update a deadline on
             due_date:
-
-        Returns:
-            IssueDeadline.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -8518,9 +8092,6 @@ class ReposIssues:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            TimelineList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -8617,9 +8188,6 @@ class AsyncReposIssues:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            IssueList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -8701,9 +8269,6 @@ class AsyncReposIssues:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            IssueList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -8759,9 +8324,6 @@ class AsyncReposIssues:
             ref:
             title:
 
-        Returns:
-            Issue.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -8814,9 +8376,6 @@ class AsyncReposIssues:
             repo: name of the repo
             index: index of the issue to get
 
-        Returns:
-            Issue.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -8859,9 +8418,6 @@ class AsyncReposIssues:
             title:
             unset_due_date:
             updated_at:
-
-        Returns:
-            Issue.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -8931,9 +8487,6 @@ class AsyncReposIssues:
             repo: name of the repo
             index: index of the issue to create or update a deadline on
             due_date:
-
-        Returns:
-            IssueDeadline.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -9036,9 +8589,6 @@ class AsyncReposIssues:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            TimelineList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -9076,9 +8626,6 @@ class ReposIssuesAssets:
             repo: name of the repo
             index: index of the issue
 
-        Returns:
-            AttachmentList.
-
         Raises:
             NotFoundError: 404. APIError is error format response.
 
@@ -9107,9 +8654,6 @@ class ReposIssuesAssets:
             name: name of the attachment
             updated_at: time of the attachment's creation. This is a timestamp in RFC 3339 format
             attachment: attachment to upload
-
-        Returns:
-            Attachment.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -9140,9 +8684,6 @@ class ReposIssuesAssets:
             index: index of the issue
             attachment_id: id of the attachment to get
 
-        Returns:
-            Attachment.
-
         Raises:
             NotFoundError: 404. APIError is error format response.
 
@@ -9171,9 +8712,6 @@ class ReposIssuesAssets:
             attachment_id: id of the attachment to edit
             browser_download_url: (Can only be set if existing attachment is of external type)
             name:
-
-        Returns:
-            Attachment.
 
         Raises:
             NotFoundError: 404. APIError is error format response.
@@ -9232,9 +8770,6 @@ class AsyncReposIssuesAssets:
             repo: name of the repo
             index: index of the issue
 
-        Returns:
-            AttachmentList.
-
         Raises:
             NotFoundError: 404. APIError is error format response.
 
@@ -9263,9 +8798,6 @@ class AsyncReposIssuesAssets:
             name: name of the attachment
             updated_at: time of the attachment's creation. This is a timestamp in RFC 3339 format
             attachment: attachment to upload
-
-        Returns:
-            Attachment.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -9296,9 +8828,6 @@ class AsyncReposIssuesAssets:
             index: index of the issue
             attachment_id: id of the attachment to get
 
-        Returns:
-            Attachment.
-
         Raises:
             NotFoundError: 404. APIError is error format response.
 
@@ -9327,9 +8856,6 @@ class AsyncReposIssuesAssets:
             attachment_id: id of the attachment to edit
             browser_download_url: (Can only be set if existing attachment is of external type)
             name:
-
-        Returns:
-            Attachment.
 
         Raises:
             NotFoundError: 404. APIError is error format response.
@@ -9433,9 +8959,6 @@ class ReposIssuesBlocks:
             body_owner: Wire field ``owner``.
             body_repo: Wire field ``repo``.
 
-        Returns:
-            Issue.
-
         Raises:
             NotFoundError: 404. the issue does not exist.
 
@@ -9470,9 +8993,6 @@ class ReposIssuesBlocks:
             body_index: Wire field ``index``.
             body_owner: Wire field ``owner``.
             body_repo: Wire field ``repo``.
-
-        Returns:
-            Issue.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -9547,9 +9067,6 @@ class AsyncReposIssuesBlocks:
             body_owner: Wire field ``owner``.
             body_repo: Wire field ``repo``.
 
-        Returns:
-            Issue.
-
         Raises:
             NotFoundError: 404. the issue does not exist.
 
@@ -9584,9 +9101,6 @@ class AsyncReposIssuesBlocks:
             body_index: Wire field ``index``.
             body_owner: Wire field ``owner``.
             body_repo: Wire field ``repo``.
-
-        Returns:
-            Issue.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -9632,9 +9146,6 @@ class ReposIssuesComments:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            CommentList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -9659,9 +9170,6 @@ class ReposIssuesComments:
             owner: owner of the repo
             repo: name of the repo
             id: id of the comment
-
-        Returns:
-            Comment.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -9691,9 +9199,6 @@ class ReposIssuesComments:
             id: id of the comment to edit
             body: The body of the comment
             updated_at: The time of the comment's update, needs admin or repository owner permission
-
-        Returns:
-            Comment.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -9751,9 +9256,6 @@ class ReposIssuesComments:
             since: if provided, only comments updated since the specified time are returned.
             before: if provided, only comments updated before the provided time are returned.
 
-        Returns:
-            CommentList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -9779,9 +9281,6 @@ class ReposIssuesComments:
             index: index of the issue
             body: The body of the comment
             updated_at: The time of the comment's update, needs admin or repository owner permission
-
-        Returns:
-            Comment.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -9819,9 +9318,6 @@ class ReposIssuesComments:
             id: id of the comment to edit
             body: The body of the comment
             updated_at: The time of the comment's update, needs admin or repository owner permission
-
-        Returns:
-            Comment.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -9896,9 +9392,6 @@ class AsyncReposIssuesComments:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            CommentList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -9923,9 +9416,6 @@ class AsyncReposIssuesComments:
             owner: owner of the repo
             repo: name of the repo
             id: id of the comment
-
-        Returns:
-            Comment.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -9955,9 +9445,6 @@ class AsyncReposIssuesComments:
             id: id of the comment to edit
             body: The body of the comment
             updated_at: The time of the comment's update, needs admin or repository owner permission
-
-        Returns:
-            Comment.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -10015,9 +9502,6 @@ class AsyncReposIssuesComments:
             since: if provided, only comments updated since the specified time are returned.
             before: if provided, only comments updated before the provided time are returned.
 
-        Returns:
-            CommentList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -10051,9 +9535,6 @@ class AsyncReposIssuesComments:
             index: index of the issue
             body: The body of the comment
             updated_at: The time of the comment's update, needs admin or repository owner permission
-
-        Returns:
-            Comment.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -10091,9 +9572,6 @@ class AsyncReposIssuesComments:
             id: id of the comment to edit
             body: The body of the comment
             updated_at: The time of the comment's update, needs admin or repository owner permission
-
-        Returns:
-            Comment.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -10156,9 +9634,6 @@ class ReposIssuesCommentsAssets:
             repo: name of the repo
             id: id of the comment
 
-        Returns:
-            AttachmentList.
-
         Raises:
             NotFoundError: 404. APIError is error format response.
 
@@ -10187,9 +9662,6 @@ class ReposIssuesCommentsAssets:
             name: name of the attachment
             updated_at: time of the attachment's creation. This is a timestamp in RFC 3339 format
             attachment: attachment to upload
-
-        Returns:
-            Attachment.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -10220,9 +9692,6 @@ class ReposIssuesCommentsAssets:
             id: id of the comment
             attachment_id: id of the attachment to get
 
-        Returns:
-            Attachment.
-
         Raises:
             NotFoundError: 404. APIError is error format response.
 
@@ -10251,9 +9720,6 @@ class ReposIssuesCommentsAssets:
             attachment_id: id of the attachment to edit
             browser_download_url: (Can only be set if existing attachment is of external type)
             name:
-
-        Returns:
-            Attachment.
 
         Raises:
             NotFoundError: 404. APIError is error format response.
@@ -10314,9 +9780,6 @@ class AsyncReposIssuesCommentsAssets:
             repo: name of the repo
             id: id of the comment
 
-        Returns:
-            AttachmentList.
-
         Raises:
             NotFoundError: 404. APIError is error format response.
 
@@ -10346,9 +9809,6 @@ class AsyncReposIssuesCommentsAssets:
             updated_at: time of the attachment's creation. This is a timestamp in RFC 3339 format
             attachment: attachment to upload
 
-        Returns:
-            Attachment.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             NotFoundError: 404. APIError is error format response.
@@ -10377,9 +9837,6 @@ class AsyncReposIssuesCommentsAssets:
             repo: name of the repo
             id: id of the comment
             attachment_id: id of the attachment to get
-
-        Returns:
-            Attachment.
 
         Raises:
             NotFoundError: 404. APIError is error format response.
@@ -10411,9 +9868,6 @@ class AsyncReposIssuesCommentsAssets:
             attachment_id: id of the attachment to edit
             browser_download_url: (Can only be set if existing attachment is of external type)
             name:
-
-        Returns:
-            Attachment.
 
         Raises:
             NotFoundError: 404. APIError is error format response.
@@ -10495,9 +9949,6 @@ class ReposIssuesCommentsReactions:
             repo: name of the repo
             id: id of the comment to edit
             content:
-
-        Returns:
-            Reaction.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -10581,9 +10032,6 @@ class AsyncReposIssuesCommentsReactions:
             repo: name of the repo
             id: id of the comment to edit
             content:
-
-        Returns:
-            Reaction.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -10689,9 +10137,6 @@ class ReposIssuesDependencies:
             body_owner: Wire field ``owner``.
             body_repo: Wire field ``repo``.
 
-        Returns:
-            Issue.
-
         Raises:
             NotFoundError: 404. the issue does not exist.
             LockedError: 423. APIRepoArchivedError is an error that is raised when an archived repo should be modified.
@@ -10727,9 +10172,6 @@ class ReposIssuesDependencies:
             body_index: Wire field ``index``.
             body_owner: Wire field ``owner``.
             body_repo: Wire field ``repo``.
-
-        Returns:
-            Issue.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -10805,9 +10247,6 @@ class AsyncReposIssuesDependencies:
             body_owner: Wire field ``owner``.
             body_repo: Wire field ``repo``.
 
-        Returns:
-            Issue.
-
         Raises:
             NotFoundError: 404. the issue does not exist.
             LockedError: 423. APIRepoArchivedError is an error that is raised when an archived repo should be modified.
@@ -10845,9 +10284,6 @@ class AsyncReposIssuesDependencies:
             body_index: Wire field ``index``.
             body_owner: Wire field ``owner``.
             body_repo: Wire field ``repo``.
-
-        Returns:
-            Issue.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -11348,9 +10784,6 @@ class ReposIssuesReactions:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            ReactionList.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -11370,9 +10803,6 @@ class ReposIssuesReactions:
             repo: name of the repo
             index: index of the issue
             content:
-
-        Returns:
-            Reaction.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -11441,9 +10871,6 @@ class AsyncReposIssuesReactions:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            ReactionList.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -11463,9 +10890,6 @@ class AsyncReposIssuesReactions:
             repo: name of the repo
             index: index of the issue
             content:
-
-        Returns:
-            Reaction.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -11684,9 +11108,6 @@ class ReposIssuesSubscriptions:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            UserList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -11704,9 +11125,6 @@ class ReposIssuesSubscriptions:
             owner: owner of the repo
             repo: name of the repo
             index: index of the issue
-
-        Returns:
-            WatchInfo.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -11786,9 +11204,6 @@ class AsyncReposIssuesSubscriptions:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            UserList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -11806,9 +11221,6 @@ class AsyncReposIssuesSubscriptions:
             owner: owner of the repo
             repo: name of the repo
             index: index of the issue
-
-        Returns:
-            WatchInfo.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -11894,9 +11306,6 @@ class ReposIssuesTimes:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            TrackedTimeList.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -11939,9 +11348,6 @@ class ReposIssuesTimes:
             created:
             time: time in seconds
             user_name: User who spent the time (optional)
-
-        Returns:
-            TrackedTime.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -12036,9 +11442,6 @@ class AsyncReposIssuesTimes:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            TrackedTimeList.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -12081,9 +11484,6 @@ class AsyncReposIssuesTimes:
             created:
             time: time in seconds
             user_name: User who spent the time (optional)
-
-        Returns:
-            TrackedTime.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -12174,9 +11574,6 @@ class ReposKeys:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            DeployKeyList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -12198,9 +11595,6 @@ class ReposKeys:
             key: An armored SSH key to add
             read_only: Describe if the key has only read access or read/write
             title: Title of the key to add
-
-        Returns:
-            DeployKey.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -12225,9 +11619,6 @@ class ReposKeys:
             owner: owner of the repo
             repo: name of the repo
             id: id of the key to get
-
-        Returns:
-            DeployKey.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -12286,9 +11677,6 @@ class AsyncReposKeys:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            DeployKeyList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -12310,9 +11698,6 @@ class AsyncReposKeys:
             key: An armored SSH key to add
             read_only: Describe if the key has only read access or read/write
             title: Title of the key to add
-
-        Returns:
-            DeployKey.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -12337,9 +11722,6 @@ class AsyncReposKeys:
             owner: owner of the repo
             repo: name of the repo
             id: id of the key to get
-
-        Returns:
-            DeployKey.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -12396,9 +11778,6 @@ class ReposLabels:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            LabelList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -12433,9 +11812,6 @@ class ReposLabels:
             is_archived:
             name:
 
-        Returns:
-            Label.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -12461,9 +11837,6 @@ class ReposLabels:
             owner: owner of the repo
             repo: name of the repo
             id: id of the label to get
-
-        Returns:
-            Label.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -12497,9 +11870,6 @@ class ReposLabels:
             exclusive:
             is_archived:
             name:
-
-        Returns:
-            Label.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -12569,9 +11939,6 @@ class AsyncReposLabels:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            LabelList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -12606,9 +11973,6 @@ class AsyncReposLabels:
             is_archived:
             name:
 
-        Returns:
-            Label.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -12634,9 +11998,6 @@ class AsyncReposLabels:
             owner: owner of the repo
             repo: name of the repo
             id: id of the label to get
-
-        Returns:
-            Label.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -12670,9 +12031,6 @@ class AsyncReposLabels:
             exclusive:
             is_archived:
             name:
-
-        Returns:
-            Label.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -12804,9 +12162,6 @@ class ReposMilestones:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            MilestoneList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -12839,9 +12194,6 @@ class ReposMilestones:
             state:
             title:
 
-        Returns:
-            Milestone.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -12865,9 +12217,6 @@ class ReposMilestones:
             owner: owner of the repo
             repo: name of the repo
             id: the milestone to get, identified by ID and if not available by name
-
-        Returns:
-            Milestone.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -12899,9 +12248,6 @@ class ReposMilestones:
             due_on:
             state:
             title:
-
-        Returns:
-            Milestone.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -12966,9 +12312,6 @@ class AsyncReposMilestones:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            MilestoneList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -13001,9 +12344,6 @@ class AsyncReposMilestones:
             state:
             title:
 
-        Returns:
-            Milestone.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -13027,9 +12367,6 @@ class AsyncReposMilestones:
             owner: owner of the repo
             repo: name of the repo
             id: the milestone to get, identified by ID and if not available by name
-
-        Returns:
-            Milestone.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -13061,9 +12398,6 @@ class AsyncReposMilestones:
             due_on:
             state:
             title:
-
-        Returns:
-            Milestone.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -13134,9 +12468,6 @@ class ReposNotifications:
             before: Only show notifications updated before the given time. This is a timestamp in RFC 3339 format
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            NotificationThreadList.
 
         Operation ID: notifyGetRepoList
         """
@@ -13229,9 +12560,6 @@ class AsyncReposNotifications:
             before: Only show notifications updated before the given time. This is a timestamp in RFC 3339 format
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            NotificationThreadList.
 
         Operation ID: notifyGetRepoList
         """
@@ -13332,9 +12660,6 @@ class ReposPulls:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            PullRequestList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -13387,9 +12712,6 @@ class ReposPulls:
             milestone:
             title:
 
-        Returns:
-            PullRequest.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             ConflictError: 409. APIError is error format response.
@@ -13435,9 +12757,6 @@ class ReposPulls:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            PullRequestList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -13456,9 +12775,6 @@ class ReposPulls:
             base: base of the pull request to get
             head: head of the pull request to get
 
-        Returns:
-            PullRequest.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -13475,9 +12791,6 @@ class ReposPulls:
             owner: owner of the repo
             repo: name of the repo
             index: index of the pull request to get
-
-        Returns:
-            PullRequest.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -13523,9 +12836,6 @@ class ReposPulls:
             state:
             title:
             unset_due_date:
-
-        Returns:
-            PullRequest.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -13623,9 +12933,6 @@ class ReposPulls:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            CommitList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -13659,9 +12966,6 @@ class ReposPulls:
             whitespace: whitespace behavior
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            ChangedFileListWithPagination.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -13854,9 +13158,6 @@ class AsyncReposPulls:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            PullRequestList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -13909,9 +13210,6 @@ class AsyncReposPulls:
             milestone:
             title:
 
-        Returns:
-            PullRequest.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             ConflictError: 409. APIError is error format response.
@@ -13957,9 +13255,6 @@ class AsyncReposPulls:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            PullRequestList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -13978,9 +13273,6 @@ class AsyncReposPulls:
             base: base of the pull request to get
             head: head of the pull request to get
 
-        Returns:
-            PullRequest.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -13997,9 +13289,6 @@ class AsyncReposPulls:
             owner: owner of the repo
             repo: name of the repo
             index: index of the pull request to get
-
-        Returns:
-            PullRequest.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -14045,9 +13334,6 @@ class AsyncReposPulls:
             state:
             title:
             unset_due_date:
-
-        Returns:
-            PullRequest.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -14147,9 +13433,6 @@ class AsyncReposPulls:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            CommitList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -14183,9 +13466,6 @@ class AsyncReposPulls:
             whitespace: whitespace behavior
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            ChangedFileListWithPagination.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -14533,9 +13813,6 @@ class ReposPullsReviews:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            PullReviewList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -14568,9 +13845,6 @@ class ReposPullsReviews:
             commit_id:
             event:
 
-        Returns:
-            PullReview.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -14596,9 +13870,6 @@ class ReposPullsReviews:
             repo: name of the repo
             index: index of the pull request
             id: id of the review
-
-        Returns:
-            PullReview.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -14628,9 +13899,6 @@ class ReposPullsReviews:
             id: id of the review
             body:
             event:
-
-        Returns:
-            PullReview.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -14689,9 +13957,6 @@ class ReposPullsReviews:
             message:
             priors:
 
-        Returns:
-            PullReview.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -14718,9 +13983,6 @@ class ReposPullsReviews:
             repo: name of the repo
             index: index of the pull request
             id: id of the review
-
-        Returns:
-            PullReview.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -14759,9 +14021,6 @@ class AsyncReposPullsReviews:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            PullReviewList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -14794,9 +14053,6 @@ class AsyncReposPullsReviews:
             commit_id:
             event:
 
-        Returns:
-            PullReview.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -14822,9 +14078,6 @@ class AsyncReposPullsReviews:
             repo: name of the repo
             index: index of the pull request
             id: id of the review
-
-        Returns:
-            PullReview.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -14854,9 +14107,6 @@ class AsyncReposPullsReviews:
             id: id of the review
             body:
             event:
-
-        Returns:
-            PullReview.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -14917,9 +14167,6 @@ class AsyncReposPullsReviews:
             message:
             priors:
 
-        Returns:
-            PullReview.
-
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -14946,9 +14193,6 @@ class AsyncReposPullsReviews:
             repo: name of the repo
             index: index of the pull request
             id: id of the review
-
-        Returns:
-            PullReview.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -14978,9 +14222,6 @@ class ReposPullsReviewsComments:
             repo: name of the repo
             index: index of the pull request
             id: id of the review
-
-        Returns:
-            PullCommentList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -15017,9 +14258,6 @@ class ReposPullsReviewsComments:
             old_position: if comment to old file line or 0
             path: the tree path
 
-        Returns:
-            PullComment.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -15049,9 +14287,6 @@ class ReposPullsReviewsComments:
             index: index of the pull request
             id: id of the review
             comment: id of the comment
-
-        Returns:
-            PullComment.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -15104,9 +14339,6 @@ class AsyncReposPullsReviewsComments:
             index: index of the pull request
             id: id of the review
 
-        Returns:
-            PullCommentList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -15142,9 +14374,6 @@ class AsyncReposPullsReviewsComments:
             old_position: if comment to old file line or 0
             path: the tree path
 
-        Returns:
-            PullComment.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             UnprocessableEntityError: 422. APIValidationError is error format response related to input validation.
@@ -15174,9 +14403,6 @@ class AsyncReposPullsReviewsComments:
             index: index of the pull request
             id: id of the review
             comment: id of the comment
-
-        Returns:
-            PullComment.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -15238,9 +14464,6 @@ class ReposPushMirrors:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            PushMirrorList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -15278,9 +14501,6 @@ class ReposPushMirrors:
             remote_username:
             sync_on_commit:
             use_ssh:
-
-        Returns:
-            PushMirror.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -15322,9 +14542,6 @@ class ReposPushMirrors:
             owner: owner of the repo
             repo: name of the repo
             name: remote name of push mirror
-
-        Returns:
-            PushMirror.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -15381,9 +14598,6 @@ class AsyncReposPushMirrors:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            PushMirrorList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -15421,9 +14635,6 @@ class AsyncReposPushMirrors:
             remote_username:
             sync_on_commit:
             use_ssh:
-
-        Returns:
-            PushMirror.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -15465,9 +14676,6 @@ class AsyncReposPushMirrors:
             owner: owner of the repo
             repo: name of the repo
             name: remote name of push mirror
-
-        Returns:
-            PushMirror.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -15592,9 +14800,6 @@ class ReposReleases:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            ReleaseList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -15633,9 +14838,6 @@ class ReposReleases:
             tag_name:
             target_commitish:
 
-        Returns:
-            Release.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             ConflictError: 409. APIError is error format response.
@@ -15664,9 +14866,6 @@ class ReposReleases:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            Release.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -15683,9 +14882,6 @@ class ReposReleases:
             owner: owner of the repo
             repo: name of the repo
             id: id of the release to get
-
-        Returns:
-            Release.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -15723,9 +14919,6 @@ class ReposReleases:
             prerelease:
             tag_name:
             target_commitish:
-
-        Returns:
-            Release.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -15809,9 +15002,6 @@ class AsyncReposReleases:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            ReleaseList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -15850,9 +15040,6 @@ class AsyncReposReleases:
             tag_name:
             target_commitish:
 
-        Returns:
-            Release.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             ConflictError: 409. APIError is error format response.
@@ -15881,9 +15068,6 @@ class AsyncReposReleases:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            Release.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -15900,9 +15084,6 @@ class AsyncReposReleases:
             owner: owner of the repo
             repo: name of the repo
             id: id of the release to get
-
-        Returns:
-            Release.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -15940,9 +15121,6 @@ class AsyncReposReleases:
             prerelease:
             tag_name:
             target_commitish:
-
-        Returns:
-            Release.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -16010,9 +15188,6 @@ class ReposReleasesAssets:
             repo: name of the repo
             id: id of the release
 
-        Returns:
-            AttachmentList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -16041,9 +15216,6 @@ class ReposReleasesAssets:
             name: name of the attachment
             attachment: attachment to upload (this parameter is incompatible with `external_url`)
             external_url: url to external asset (this parameter is incompatible with `attachment`)
-
-        Returns:
-            Attachment.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -16076,9 +15248,6 @@ class ReposReleasesAssets:
             id: id of the release
             attachment_id: id of the attachment to get
 
-        Returns:
-            Attachment.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -16107,9 +15276,6 @@ class ReposReleasesAssets:
             attachment_id: id of the attachment to edit
             browser_download_url: (Can only be set if existing attachment is of external type)
             name:
-
-        Returns:
-            Attachment.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -16166,9 +15332,6 @@ class AsyncReposReleasesAssets:
             repo: name of the repo
             id: id of the release
 
-        Returns:
-            AttachmentList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -16197,9 +15360,6 @@ class AsyncReposReleasesAssets:
             name: name of the attachment
             attachment: attachment to upload (this parameter is incompatible with `external_url`)
             external_url: url to external asset (this parameter is incompatible with `attachment`)
-
-        Returns:
-            Attachment.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -16232,9 +15392,6 @@ class AsyncReposReleasesAssets:
             id: id of the release
             attachment_id: id of the attachment to get
 
-        Returns:
-            Attachment.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -16263,9 +15420,6 @@ class AsyncReposReleasesAssets:
             attachment_id: id of the attachment to edit
             browser_download_url: (Can only be set if existing attachment is of external type)
             name:
-
-        Returns:
-            Attachment.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -16322,9 +15476,6 @@ class ReposReleasesTags:
             repo: name of the repo
             tag: tag name of the release to get
 
-        Returns:
-            Release.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -16369,9 +15520,6 @@ class AsyncReposReleasesTags:
             owner: owner of the repo
             repo: name of the repo
             tag: tag name of the release to get
-
-        Returns:
-            Release.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -16432,9 +15580,6 @@ class ReposStatuses:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            CommitStatusList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -16469,9 +15614,6 @@ class ReposStatuses:
             description:
             state:
             target_url:
-
-        Returns:
-            CommitStatus.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -16519,9 +15661,6 @@ class AsyncReposStatuses:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            CommitStatusList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -16557,9 +15696,6 @@ class AsyncReposStatuses:
             state:
             target_url:
 
-        Returns:
-            CommitStatus.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -16591,9 +15727,6 @@ class ReposSubscription:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            WatchInfo.
-
         Raises:
             NotFoundError: 404. User is not watching this repo or repo do not exist.
 
@@ -16609,9 +15742,6 @@ class ReposSubscription:
         Args:
             owner: owner of the repo
             repo: name of the repo
-
-        Returns:
-            WatchInfo.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -16655,9 +15785,6 @@ class AsyncReposSubscription:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            WatchInfo.
-
         Raises:
             NotFoundError: 404. User is not watching this repo or repo do not exist.
 
@@ -16673,9 +15800,6 @@ class AsyncReposSubscription:
         Args:
             owner: owner of the repo
             repo: name of the repo
-
-        Returns:
-            WatchInfo.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -16719,9 +15843,6 @@ class ReposSyncFork:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            SyncForkInfo.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -16759,9 +15880,6 @@ class ReposSyncFork:
             owner: owner of the repo
             repo: name of the repo
             branch: The branch
-
-        Returns:
-            SyncForkInfo.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -16808,9 +15926,6 @@ class AsyncReposSyncFork:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            SyncForkInfo.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             NotFoundError: 404. APINotFound is a not found error response.
@@ -16848,9 +15963,6 @@ class AsyncReposSyncFork:
             owner: owner of the repo
             repo: name of the repo
             branch: The branch
-
-        Returns:
-            SyncForkInfo.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -16897,9 +16009,6 @@ class ReposTagProtections:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            TagProtectionList.
-
         Operation ID: repoListTagProtection
         """
         _response = self._client._request("GET", f"/repos/{owner}/{repo}/tag_protections")
@@ -16923,9 +16032,6 @@ class ReposTagProtections:
             name_pattern:
             whitelist_teams:
             whitelist_usernames:
-
-        Returns:
-            TagProtection.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -16953,9 +16059,6 @@ class ReposTagProtections:
             owner: owner of the repo
             repo: name of the repo
             id: id of the tag protect to get
-
-        Returns:
-            TagProtection.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -16985,9 +16088,6 @@ class ReposTagProtections:
             name_pattern:
             whitelist_teams:
             whitelist_usernames:
-
-        Returns:
-            TagProtection.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -17041,9 +16141,6 @@ class AsyncReposTagProtections:
             owner: owner of the repo
             repo: name of the repo
 
-        Returns:
-            TagProtectionList.
-
         Operation ID: repoListTagProtection
         """
         _response = await self._client._request("GET", f"/repos/{owner}/{repo}/tag_protections")
@@ -17067,9 +16164,6 @@ class AsyncReposTagProtections:
             name_pattern:
             whitelist_teams:
             whitelist_usernames:
-
-        Returns:
-            TagProtection.
 
         Raises:
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -17097,9 +16191,6 @@ class AsyncReposTagProtections:
             owner: owner of the repo
             repo: name of the repo
             id: id of the tag protect to get
-
-        Returns:
-            TagProtection.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -17129,9 +16220,6 @@ class AsyncReposTagProtections:
             name_pattern:
             whitelist_teams:
             whitelist_usernames:
-
-        Returns:
-            TagProtection.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -17187,9 +16275,6 @@ class ReposTags:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            TagList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -17215,9 +16300,6 @@ class ReposTags:
             message:
             tag_name:
             target:
-
-        Returns:
-            Tag.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -17246,9 +16328,6 @@ class ReposTags:
             owner: owner of the repo
             repo: name of the repo
             tag: name of tag
-
-        Returns:
-            Tag.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -17306,9 +16385,6 @@ class AsyncReposTags:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            TagList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -17334,9 +16410,6 @@ class AsyncReposTags:
             message:
             tag_name:
             target:
-
-        Returns:
-            Tag.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -17365,9 +16438,6 @@ class AsyncReposTags:
             owner: owner of the repo
             repo: name of the repo
             tag: name of tag
-
-        Returns:
-            Tag.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -17436,9 +16506,6 @@ class ReposTeams:
             owner: owner of the repo
             repo: name of the repo
             team: team name
-
-        Returns:
-            Team.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -17529,9 +16596,6 @@ class AsyncReposTeams:
             repo: name of the repo
             team: team name
 
-        Returns:
-            Team.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
             MethodNotAllowedError: 405. APIError is error format response.
@@ -17615,9 +16679,6 @@ class ReposTimes:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            TrackedTimeList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -17691,9 +16752,6 @@ class AsyncReposTimes:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            TrackedTimeList.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -17753,9 +16811,6 @@ class ReposTopics:
             repo: name of the repo
             page: page number of results to return (1-based)
             limit: page size of results
-
-        Returns:
-            TopicNames.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -17851,9 +16906,6 @@ class AsyncReposTopics:
             repo: name of the repo
             page: page number of results to return (1-based)
             limit: page size of results
-
-        Returns:
-            TopicNames.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -17961,9 +17013,6 @@ class ReposWiki:
             message: optional commit message summarizing the change
             title: page title. leave empty to keep unchanged
 
-        Returns:
-            WikiPage.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -17999,9 +17048,6 @@ class ReposWiki:
             repo: name of the repo
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            WikiPageList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -18040,9 +17086,6 @@ class AsyncReposWiki:
             message: optional commit message summarizing the change
             title: page title. leave empty to keep unchanged
 
-        Returns:
-            WikiPage.
-
         Raises:
             BadRequestError: 400. APIError is error format response.
             ForbiddenError: 403. APIForbiddenError is a forbidden error response.
@@ -18079,9 +17122,6 @@ class AsyncReposWiki:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            WikiPageList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -18106,9 +17146,6 @@ class ReposWikiPage:
             owner: owner of the repo
             repo: name of the repo
             page_name: name of the page
-
-        Returns:
-            WikiPage.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
@@ -18138,9 +17175,6 @@ class ReposWikiPage:
             content_base64: content must be base64 encoded
             message: optional commit message summarizing the change
             title: page title. leave empty to keep unchanged
-
-        Returns:
-            WikiPage.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -18199,9 +17233,6 @@ class AsyncReposWikiPage:
             repo: name of the repo
             page_name: name of the page
 
-        Returns:
-            WikiPage.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -18230,9 +17261,6 @@ class AsyncReposWikiPage:
             content_base64: content must be base64 encoded
             message: optional commit message summarizing the change
             title: page title. leave empty to keep unchanged
-
-        Returns:
-            WikiPage.
 
         Raises:
             BadRequestError: 400. APIError is error format response.
@@ -18292,9 +17320,6 @@ class ReposWikiRevisions:
             page_name: name of the page
             page: page number of results to return (1-based)
 
-        Returns:
-            WikiCommitList.
-
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.
 
@@ -18321,9 +17346,6 @@ class AsyncReposWikiRevisions:
             repo: name of the repo
             page_name: name of the page
             page: page number of results to return (1-based)
-
-        Returns:
-            WikiCommitList.
 
         Raises:
             NotFoundError: 404. APINotFound is a not found error response.

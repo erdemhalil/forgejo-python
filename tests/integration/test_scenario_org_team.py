@@ -52,7 +52,6 @@ def test_org_and_team_lifecycle(admin_client: pyfj.Forgejo, seed: Seed) -> None:
         with admin_client.sudo_as(member):
             admin_client.orgs.public_members.conceal(org, member)
 
-        # Blocking and unblocking.
         member_id = admin_client.users.get(member).id
         assert member_id is not None
         admin_client.orgs.block(org, member)

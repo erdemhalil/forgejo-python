@@ -42,7 +42,6 @@ def test_issue_lifecycle(admin_client: pyfj.Forgejo, seed: Seed) -> None:
     edited = admin_client.repos.issues.update(repo.owner, repo.name, issue.number, body="edited body")
     assert edited.body == "edited body"
 
-    # Comments, listing and timeline.
     comment = admin_client.repos.issues.comments.create(repo.owner, repo.name, issue.number, body="a comment")
     assert comment.id is not None
     comments = admin_client.repos.issues.comments.list(repo.owner, repo.name, issue.number)
@@ -53,7 +52,6 @@ def test_issue_lifecycle(admin_client: pyfj.Forgejo, seed: Seed) -> None:
     timeline = admin_client.repos.issues.timeline(repo.owner, repo.name, issue.number)
     assert any(entry.id == comment.id for entry in timeline.page(1))
 
-    # Labels: add, replace, clear.
     second_label = admin_client.repos.labels.create(repo.owner, repo.name, name="scenario-feature", color="#0e8a16")
     assert second_label.id is not None
     added = admin_client.repos.issues.labels.add(repo.owner, repo.name, issue.number, labels=[second_label.id])
@@ -63,7 +61,6 @@ def test_issue_lifecycle(admin_client: pyfj.Forgejo, seed: Seed) -> None:
     admin_client.repos.issues.labels.clear(repo.owner, repo.name, issue.number)
     assert admin_client.repos.issues.labels.list(repo.owner, repo.name, issue.number) == []
 
-    # Tracked time.
     entry = admin_client.repos.issues.times.add(repo.owner, repo.name, issue.number, time=90)
     assert entry.time == 90
     assert entry.id is not None
@@ -80,7 +77,6 @@ def test_issue_lifecycle(admin_client: pyfj.Forgejo, seed: Seed) -> None:
     assert [item.content for item in reactions.page(1)] == ["+1"]
     admin_client.repos.issues.reactions.delete(repo.owner, repo.name, issue.number, content="+1")
 
-    # Subscription check for the acting user.
     login = admin_client.user.get().login
     assert login is not None
     admin_client.repos.issues.subscriptions.add(repo.owner, repo.name, issue.number, login)
@@ -90,7 +86,6 @@ def test_issue_lifecycle(admin_client: pyfj.Forgejo, seed: Seed) -> None:
     after = admin_client.repos.issues.subscriptions.check(repo.owner, repo.name, issue.number)
     assert after.subscribed is False
 
-    # Deadline and pinning.
     deadline = admin_client.repos.issues.deadline(
         repo.owner,
         repo.name,
@@ -103,7 +98,6 @@ def test_issue_lifecycle(admin_client: pyfj.Forgejo, seed: Seed) -> None:
     assert any(item.number == issue.number for item in pinned)
     admin_client.repos.issues.unpin(repo.owner, repo.name, issue.number)
 
-    # Close and delete.
     closed = admin_client.repos.issues.update(repo.owner, repo.name, issue.number, state="closed")
     assert closed.state == "closed"
     admin_client.repos.issues.delete(repo.owner, repo.name, issue.number)

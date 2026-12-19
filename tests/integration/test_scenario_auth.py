@@ -42,7 +42,7 @@ def test_sudo_as_switches_the_actor(admin_client: pyfj.Forgejo, seed: Seed) -> N
         repo = admin_client.user.repos.create(name=name, auto_init=False)
     assert repo.owner is not None
     assert repo.owner.login == USER_USERNAME
-    # The override is context-local and restored outside the scope.
+    # The override is context-local.
     assert admin_client.user.get().login == ADMIN_USERNAME
     admin_client.repos.delete(USER_USERNAME, name)
 
@@ -50,12 +50,10 @@ def test_sudo_as_switches_the_actor(admin_client: pyfj.Forgejo, seed: Seed) -> N
 def test_client_level_sudo_applies_to_every_request(server: ForgejoServer) -> None:
     with pyfj.Forgejo(server.base_url, token=server.admin_token, sudo=USER_USERNAME) as client:
         assert client.user.get().login == USER_USERNAME
-        # The property overrides the client default, and clearing restores it.
         client.sudo = ADMIN_USERNAME
         assert client.user.get().login == ADMIN_USERNAME
         client.sudo = None
         assert client.user.get().login == USER_USERNAME
-        # The context manager scopes the same override to a block.
         with client.sudo_as(ADMIN_USERNAME):
             assert client.user.get().login == ADMIN_USERNAME
         assert client.user.get().login == USER_USERNAME

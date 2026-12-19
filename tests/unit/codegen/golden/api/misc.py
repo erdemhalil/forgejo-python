@@ -93,9 +93,6 @@ class MiscWidgets:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
 
-        Returns:
-            A page of things.
-
         Operation ID: widgetList
         """
         _query: dict[str, object] = {"state": state}
@@ -378,9 +375,6 @@ class AsyncMiscWidgets:
             state:
             page: 1-based page to start iteration at.
             limit: Page size; the instance caps it server-side.
-
-        Returns:
-            A page of things.
 
         Operation ID: widgetList
         """
